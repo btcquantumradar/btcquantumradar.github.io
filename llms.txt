@@ -37,9 +37,9 @@ answers one question — where is the public key right now.
 
 ## Current figures
 
-- Snapshot date: 2026-11-29
-- Bitcoin already exposed: 7,223,596 BTC (35.9% of the 20,121,270 BTC supply) sits in outputs whose public keys are already visible on-chain.
-- Source of the figure: https://chainquery.com/reports/data/quantum_exposure.json — recomputed by a scheduled build, so the number on the site is the number in this file.
+- Snapshot date: 2026-12-05
+- Bitcoin already exposed: 7,186,941 BTC (35.7% of the 20,121,470 BTC supply) sits in outputs whose public keys are already visible on-chain.
+- Source of the figure: Bitcoin Years, from Bitview data (https://bitcoinyears.com/), https://bitcoinyears.com/data/quantum/daily.json — recomputed by a scheduled build, so the number on the site is the number in this file.
 
 ## Reference facts
 
@@ -91,7 +91,7 @@ answers one question — where is the public key right now.
 - Ethereum: `ethereum-rpc.publicnode.com`
 - BNB Smart Chain: `bsc-rpc.publicnode.com` (use `bnb:0x…`; bare EVM addresses default to Ethereum)
 - Solana: `solana-rpc.publicnode.com`
-- Exposure dashboard: `chainquery.com/reports/data/quantum_exposure.json`
+- Exposure dashboard: `https://bitcoinyears.com/data/quantum/daily.json`
 
 ## Command line
 

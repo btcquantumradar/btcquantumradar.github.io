@@ -40,7 +40,7 @@
       },
       {
         "q": "¿Por qué tomar en serio la estimación de un tercio?",
-        "a": "Porque tres recuentos de fuentes distintas, con métodos distintos, llegan al mismo orden de magnitud.\n\n- La propuesta BIP-361 cita más del 34% a marzo de 2026.\n- El proyecto independiente Wicked Smart Bitcoin contó 34–35% durante 2026.\n- El panel de este sitio usa un tercer conjunto de datos, ChainQuery.\n\nNo miden exactamente lo mismo, así que las diferencias pequeñas son normales. Pero que tres fuentes lleguen a alrededor de un tercio es una prueba sólida de que la escala es real, no un error en una hoja de cálculo."
+        "a": "Porque tres recuentos de fuentes distintas, con métodos distintos, llegan al mismo orden de magnitud.\n\n- La propuesta BIP-361 cita más del 34% a marzo de 2026.\n- El proyecto independiente Wicked Smart Bitcoin contó 34–35% durante 2026.\n- El panel de este sitio usa un tercer conjunto de datos, Bitcoin Years.\n\nNo miden exactamente lo mismo, así que las diferencias pequeñas son normales. Pero que tres fuentes lleguen a alrededor de un tercio es una prueba sólida de que la escala es real, no un error en una hoja de cálculo."
       },
       {
         "q": "¿Por qué no mover hoy todas las monedas expuestas?",
@@ -95,6 +95,15 @@
         "a": "Del todo no, no con las herramientas actuales. Ninguna cartera ni tipo de dirección en Bitcoin, Ethereum o Solana usa todavía una firma resistente a la cuántica.\n\nLo que sí puedes hacer es reducir la exposición: usar direcciones nuevas, evitar el almacenamiento a largo plazo en Taproot, mover monedas muy antiguas cuando sea seguro y seguir las guías de migración del fabricante de tu cartera. Cuando lleguen direcciones resistentes, las carteras lo anunciarán. Moverse por tu cuenta antes de tiempo suele ser más arriesgado que usar herramientas con soporte."
       }
     ]
+  },
+  "news": {
+    "title": "Novedades de fuentes oficiales",
+    "sub": "Recogemos anuncios de los proyectos, propuestas e informes de investigación con enlaces a las fuentes originales.",
+    "read": "Leer más en {source}",
+    "detail": "Ver los detalles",
+    "show_all": "Ver las {n} novedades",
+    "show_less": "Mostrar menos",
+    "empty": "Todavía no hay novedades."
   },
   "meta": {
     "title": "BTC Radar Cuántico — ¿está tu dirección expuesta a un ataque cuántico?",
@@ -181,10 +190,10 @@
     "snapshot": "Instantánea",
     "weekly": "variación semanal",
     "of_exposure": "del total expuesto",
-    "source": "Fuente: conjunto de datos de exposición cuántica de ChainQuery. Las cifras son una estimación, no un recuento del libro mayor en tiempo real.",
+    "source": "Las cifras son una estimación, no un recuento del libro mayor en tiempo real.",
     "copy_citation": "Copiar cita",
     "copied": "Cita copiada",
-    "citation": "Exposición cuántica de Bitcoin al {date}: {btc} BTC ({share} del suministro en circulación). Fuente: BTC Quantum Radar ({site}), a partir de los datos de ChainQuery.",
+    "citation": "Exposición cuántica de Bitcoin al {date}: {btc} BTC ({share} del suministro en circulación). Fuente: BTC Quantum Radar ({site}) · {credit}",
     "stale": "los datos pueden estar desactualizados",
     "other_kind": "Otras causas",
     "btc_count": "BTC en riesgo",

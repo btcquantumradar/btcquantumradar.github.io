@@ -1,7 +1,6 @@
 name: Refresh exposure dashboard
 
 # The dashboard numbers are baked into the HTML so crawlers see them.
-# chainquery.com sends no CORS header, so this cannot be done in the browser.
 #
 # Committing requires write access. If the organisation caps GITHUB_TOKEN at
 # read-only, the push step degrades to a warning instead of failing the run —
@@ -10,7 +9,7 @@ name: Refresh exposure dashboard
 
 on:
   schedule:
-    - cron: '17 5 * * *'   # daily; the source updates weekly on Sundays
+    - cron: '0 1 * * *'    # 09:00 Asia/Shanghai daily (01:00 UTC)
   workflow_dispatch:
   push:
     branches: [main]

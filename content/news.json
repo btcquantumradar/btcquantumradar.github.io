@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "date": "2026-12-06",
+      "url": "#faq",
+      "source": "BTC Quantum Radar",
+      "avatar": "assets/logo.svg",
+      "text": {
+        "en": "The FAQ is now written in plain language in all seven languages. It answers what people actually search for, from Taproot and bc1p vs bc1q to Ledger, MetaMask, address reuse and Satoshi-era coins.",
+        "zh-Hans": "常见问题已在七个语种中全部改成大白话，直接回答大家真正会搜的问题：Taproot 与 bc1p、bc1q 的区别，Ledger、MetaMask，地址复用，以及中本聪时期的早期币。",
+        "zh-Hant": "常見問題已在七個語種中全部改成白話，直接回答大家真正會搜的問題：Taproot 與 bc1p、bc1q 的差別，Ledger、MetaMask，地址復用，以及中本聰時期的早期幣。",
+        "ja": "よくある質問を7言語すべてで平易な言葉に書き直しました。Taproot と bc1p・bc1q の違い、Ledger や MetaMask、アドレスの使い回し、サトシ期のコインなど、実際に検索される疑問に答えています。",
+        "ko": "자주 묻는 질문을 7개 언어 모두 쉬운 말로 다시 썼습니다. 탭루트와 bc1p·bc1q의 차이, Ledger와 MetaMask, 주소 재사용, 사토시 시기 코인처럼 실제로 검색되는 질문에 답합니다.",
+        "ru": "Раздел вопросов и ответов переписан простым языком на всех семи языках. Он отвечает на то, что люди действительно ищут: Taproot и разница между bc1p и bc1q, Ledger и MetaMask, повторное использование адресов, монеты эпохи Сатоши.",
+        "es": "Hemos reescrito las preguntas frecuentes en lenguaje sencillo en los siete idiomas. Responden a lo que la gente busca de verdad: Taproot y la diferencia entre bc1p y bc1q, Ledger y MetaMask, la reutilización de direcciones y las monedas de la época de Satoshi."
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "url": "/taproot-quantum-risk/",
+      "source": "BTC Quantum Radar",
+      "avatar": "assets/logo.svg",
+      "text": {
+        "en": "Taproot, Ethereum, and Solana checkers now have their own pages in every language, each explaining what that address type reveals.",
+        "zh-Hans": "Taproot、以太坊和 Solana检查器现在都有各语种的独立页面，分别说明这类地址会公开什么。",
+        "zh-Hant": "Taproot、以太坊和 Solana檢查器現在都有各語種的獨立頁面，分別說明這類地址會公開什麼。",
+        "ja": "Taproot、Ethereum、Solana のチェッカーに、各言語の専用ページができました。それぞれのアドレスが何を公開するかを説明しています。",
+        "ko": "탭루트, 이더리움, 솔라나 검사기에 언어별 전용 페이지가 생겼습니다. 각 주소 유형이 무엇을 드러내는지 설명합니다.",
+        "ru": "У проверок Taproot, Ethereum и Solana появились отдельные страницы на каждом языке. На них объясняется, что раскрывает каждый тип адреса.",
+        "es": "Los comprobadores de Taproot, Ethereum y Solana ya tienen páginas propias en cada idioma, con una explicación de lo que revela cada tipo de dirección."
+      }
+    },
+    {
+      "date": "2026-10-11",
+      "url": "https://chainquery.com/reports/data/quantum_exposure.json",
+      "source": "ChainQuery",
+      "text": {
+        "en": "The October snapshot counted 7.1 million BTC across 14 million addresses. A parser fix added early P2PK rewards that earlier counts had missed.",
+        "zh-Hans": "10 月快照统计到 710 万枚 BTC，分布在 1400 万个地址上。一次解析修正补回了此前漏算的早期 P2PK 挖矿收益。",
+        "zh-Hant": "10 月快照統計到 710 萬枚 BTC，分布在 1400 萬個地址上。一次解析修正補回了先前漏算的早期 P2PK 挖礦收益。",
+        "ja": "10月のスナップショットでは、710万BTCが1400万アドレスに分散していました。解析の修正で、以前は漏れていた初期のP2PKマイニング報酬が加わりました。",
+        "ko": "10월 스냅샷에서는 710만 BTC가 1,400만 개 주소에 있었습니다. 파서 수정으로 이전에 빠졌던 초기 P2PK 채굴 보상이 추가됐습니다.",
+        "ru": "В октябрьском снимке насчитали 7,1 млн BTC на 14 млн адресов. Исправление парсера добавило ранние награды P2PK, которые прежние подсчёты пропускали.",
+        "es": "La instantánea de octubre contó 7,1 millones de BTC en 14 millones de direcciones. Una corrección del analizador añadió recompensas P2PK antiguas que los recuentos anteriores pasaban por alto."
+      }
+    },
+    {
+      "date": "2026-03-01",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
+      "source": "Bitcoin BIPs",
+      "text": {
+        "en": "BIP-361, which proposes a multi-year migration away from vulnerable outputs, cited more than 34% of supply with a public key already on-chain.",
+        "zh-Hans": "BIP-361 提出用多年时间迁出脆弱输出；提案引用的数据是：超过 34% 的供应量，其公钥已经在链上公开。",
+        "zh-Hant": "BIP-361 提出用多年時間遷出脆弱輸出；提案引用的數據是：超過 34% 的供應量，其公鑰已經在鏈上公開。",
+        "ja": "脆弱な出力からの多年移行を提案する BIP-361 は、供給量の34%超で公開鍵がすでにオンチェーンにあると引用しています。",
+        "ko": "취약한 출력에서 수년에 걸쳐 이전하는 방안을 제안한 BIP-361은 공급량의 34% 이상에서 공개키가 이미 온체인에 있다고 인용합니다.",
+        "ru": "BIP-361, предлагающий многолетний переход с уязвимых выходов, ссылается на более 34% предложения с уже опубликованным в блокчейне открытым ключом.",
+        "es": "BIP-361, que propone una migración de varios años desde las salidas vulnerables, cita más del 34% del suministro con la clave pública ya en la cadena."
+      }
+    }
+  ]
+}

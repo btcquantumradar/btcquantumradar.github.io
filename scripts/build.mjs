@@ -3,10 +3,7 @@
  * Builds every locale's static page from template.html + i18n/*.json, and bakes
  * the BTC exposure dashboard into each one.
  *
- * Two reasons the dashboard is baked rather than fetched in the browser:
- *   1. chainquery.com sends no Access-Control-Allow-Origin, so a cross-origin
- *      fetch would be blocked by CORS.
- *   2. Static numbers mean crawlers and no-JS readers get real content.
+ * Static numbers are readable without JavaScript.
  *
  *   node scripts/build.mjs            # write all pages
  *   node scripts/build.mjs --check    # exit 1 if any page is stale
@@ -28,15 +25,15 @@ const TOPICS = Object.keys(TOPIC_EXAMPLES);
 const topicPath = (locale, key) => `${locale.homePath}${key}-quantum-risk/`;
 
 const SITE = 'https://btcquantumradar.com';
-const SOURCE = 'https://chainquery.com/reports/data/quantum_exposure.json';
+const SOURCE = 'https://bitcoinyears.com/data/quantum/daily.json';
+
+const CREDIT = 'Bitcoin Years, from Bitview data';
+const PUBLISHER = 'https://bitcoinyears.com/';
 
 /* Shared chrome, so the homepage and 404.html cannot drift apart. */
 const PARTIALS = join(ROOT, 'partials');
 let HEADER_TPL = '';
 let FOOTER_TPL = '';
-
-/** Circulating supply the exposure share is computed against. */
-const SUPPLY = 20_121_270;
 
 /** Fixed display order for the language switcher and hreflang block. */
 const ORDER = ['en', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'ru', 'es'];
@@ -79,30 +76,31 @@ async function getJson(url) {
 
 async function loadSeries() {
   const data = await getJson(SOURCE);
-  const labels = data.labels;
-  const series = data.datasets.map((d) => ({
-    label: d.label,
-    color: d.borderColor || '#888',
-    last: d.data[d.data.length - 1],
-    prev: d.data[d.data.length - 2] ?? d.data[d.data.length - 1],
-  }));
-
-  const total = series.reduce((s, d) => s + d.last, 0);
-  const prevTotal = series.reduce((s, d) => s + d.prev, 0);
-
-  return {
-    series,
-    total,
-    delta: total - prevTotal,
-    share: (total / SUPPLY) * 100,
-    unexposed: SUPPLY - total,
-    asOf: labels[labels.length - 1],
-  };
+  const { start, end, exposed, addresses, supply } = data;
+  const days = (Date.parse(end) - Date.parse(start)) / 86400000 + 1;
+  if (![start, end].every(date => /^\d{4}-\d{2}-\d{2}$/.test(date)) || !Number.isInteger(days) || days < 8) {
+    throw new Error('Invalid Bitcoin Years date range');
+  }
+  function value(series, ago = 0) {
+    const n = series?.[days - 1 - ago];
+    if (!Array.isArray(series) || series.length !== days || !Number.isSafeInteger(n) || n < 0) {
+      throw new Error('Incomplete Bitcoin Years daily series');
+    }
+    return n;
+  }
+  // Match the six exposure categories in the publisher's headline total.
+  const structural = ['p2pk', 'p2tr'];
+  const operational = ['p2pkh', 'p2sh', 'p2wpkh', 'p2wsh'];
+  const types = [...structural, ...operational];
+  const sum = (keys, source, ago = 0) => keys.reduce((acc, key) => acc + value(source[key], ago), 0);
+  const total = sum(types, exposed);
+  const circulating = value(supply);
+  if (!circulating || total > circulating) throw new Error('Invalid Bitcoin Years exposure share');
+  return { asOf: end, total, supply: circulating, share: total / circulating * 100,
+    delta: total - sum(types, exposed, 7), addresses: sum(types, addresses),
+    groups: { always_kind: sum(structural, exposed), reuse_kind: sum(operational, exposed) } };
 }
 
-// Independent observations: the weekly balance series contains neither addresses nor prices.
-// https://chainquery.com/reports/quantum-exposure (block 978029)
-const addressSnapshot = { count: 14_096_812, date: '2026-11-29' };
 // Coinbase Exchange BTC-USD daily candle, UTC close; never presented as a live quote.
 const referenceQuote = { usd: 59_938.80, date: '2026-11-29' };
 
@@ -113,13 +111,8 @@ function dashBlock(s, t) {
     ...(compact ? { notation: 'compact', maximumFractionDigits: 1 } : { maximumFractionDigits: 2 }) });
   const btc = n(Math.round(s.total));
   const share = n(s.share / 100, {style:'percent', maximumFractionDigits:1});
-  const citation = d.citation.replace('{btc}', btc).replace('{share}', share).replace('{date}', s.asOf).replace('{site}', SITE);
-  const groups = { always_kind: 0, reuse_kind: 0, other_kind: 0 };
-  for (const row of s.series) {
-    const reason = row.label.split(' · ')[0];
-    groups[reason === 'always' ? 'always_kind' : reason === 'reuse' ? 'reuse_kind' : 'other_kind'] += row.last;
-  }
-  const legend = Object.entries(groups).filter(([, amount]) => amount > 0).map(([key, amount]) => {
+  const citation = d.citation.replace('{btc}', btc).replace('{share}', share).replace('{date}', s.asOf).replace('{site}', SITE).replace('{credit}', `${CREDIT} (${PUBLISHER})`);
+  const legend = Object.entries(s.groups).filter(([, amount]) => amount > 0).map(([key, amount]) => {
     const pct = amount / s.total;
     return `<li><span>${esc(d[key])}</span><span class="legend-value">${n(Math.round(amount))} BTC · ${n(pct, {style:'percent', maximumFractionDigits:1})}</span>
       <span class="reason-track" aria-hidden="true"><i style="width:${(100 * pct).toFixed(3)}%"></i></span></li>`;
@@ -138,11 +131,54 @@ function dashBlock(s, t) {
         <p class="headline-formula">${n(Math.round(s.total))} BTC × <b data-unit-price>${dollars(referenceQuote.usd)}</b> <small data-quote-label data-market="${esc(d.market_price)}">(${esc(d.price_reference)} · ${referenceQuote.date})</small></p>
         <p class="headline-sub" data-asof="${s.asOf}" data-stale="${esc(d.stale)}">${esc(d.snapshot)} ${s.asOf} · ${esc(d.weekly)} <b>${signed(s.delta)} BTC</b></p>
       </div>
-      <div class="stats">${card(d.btc_count, n(Math.round(s.total)) + ' BTC')}${card(d.pct, n(s.share / 100, {style:'percent', maximumFractionDigits:1}))}${card(d.address_count, n(addressSnapshot.count), `<a href="https://chainquery.com/reports/quantum-exposure">${esc(d.snapshot)} ${addressSnapshot.date}</a>`)}</div>
+      <div class="stats">${card(d.btc_count, n(Math.round(s.total)) + ' BTC')}${card(d.pct, n(s.share / 100, {style:'percent', maximumFractionDigits:1}))}${card(d.address_count, n(s.addresses))}</div>
       <div class="composition"><p class="eyebrow">${esc(d.composition)}</p><ul class="reason-list">${legend}</ul><p class="fine">${esc(d.always_note)}</p></div>
-      <p class="fine">${esc(d.source)} <button type="button" class="copy-btn" data-citation data-copied="${esc(d.copied)}" hidden>${esc(d.copy_citation)}</button> <span role="status" data-copy-status></span></p>
+      <p class="fine">${esc(d.source)} · <a href="${PUBLISHER}">${CREDIT}</a> · <time datetime="${s.asOf}">${s.asOf}</time> <button type="button" class="copy-btn" data-citation data-copied="${esc(d.copied)}" hidden>${esc(d.copy_citation)}</button> <span role="status" data-copy-status></span></p>
       <p class="fine" data-citation-text tabindex="-1" hidden>${esc(citation)}</p>
     </div>`;
+}
+
+/* ------------------------------------------------------------------ *
+ * News
+ * ------------------------------------------------------------------ */
+
+/**
+ * Renders the news feed. The first three items stay visible; the rest are
+ * shipped hidden and revealed by assets/js/news.js, so a no-JS reader still
+ * gets the default three. Items without an avatar fall back to the first
+ * letter of the source name.
+ */
+function newsBlock(t, root, items) {
+  const n = t.news;
+  const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
+  if (!sorted.length) return `<p class="section-sub">${esc(n.empty)}</p>`;
+  const dateFormat = new Intl.DateTimeFormat(t.htmlLang, {
+    year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
+  });
+  const initial = (value) => Array.from(String(value).trim())[0] || '•';
+  const cards = sorted.map((item) => {
+    const avatar = item.avatar
+      ? `<img src="${root}${esc(item.avatar)}" alt="" width="52" height="52" loading="lazy">`
+      : `${esc(initial(item.source))}`;
+    const external = /^https?:\/\//.test(item.url || '');
+    const label = !external ? `${item.source} · ${n.detail}` : n.read.replace('{source}', item.source);
+    const link = item.url
+      ? `<a class="news-link" href="${esc(item.url.startsWith('/') ? root + t.path + item.url.slice(1) : item.url)}"${external ? ' target="_blank" rel="noopener"' : ''}>${esc(label)} <span aria-hidden="true">→</span></a>`
+      : '';
+    const date = new Date(`${item.date}T00:00:00Z`);
+    return `<li class="news-item">
+        <span class="news-avatar" aria-hidden="true">${avatar}</span>
+        <article class="news-bubble brut rounded-2xl bg-card">
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="${item.date}" data-news-date>${esc(dateFormat.format(date))}</time>${link}</div>
+          <p class="news-text">${esc(item.text[t.lang])}</p>
+        </article>
+      </li>`;
+  });
+  const more = cards.length > 3
+    ? `<details class="news-more"><summary class="btn"><span class="news-closed-label">${esc(n.show_all.replace('{n}', cards.length))}</span><span class="news-open-label">${esc(n.show_less)}</span> <span class="news-chev" aria-hidden="true">↓</span></summary>
+<ol class="news-list" start="4">${cards.slice(3).join('\n')}</ol></details>`
+    : '';
+  return `<ol class="news-list">${cards.slice(0, 3).join('\n')}</ol>${more}`;
 }
 
 /* ------------------------------------------------------------------ *
@@ -225,7 +261,7 @@ function answerHTML(answer) {
 const exposureOct11 = [['P2WPKH', 2081021], ['P2PK', 1714876], ['P2SH', 1193585], ['P2PKH', 1187424], ['P2WSH', 710566], ['P2TR', 217771]];
 function exposureFigure(t, caption) {
   const max = exposureOct11[0][1];
-  return `<figure class="faq-chart"><figcaption>${esc(caption)} · <a href="${SOURCE}">ChainQuery</a></figcaption><table><tbody>${exposureOct11.map(([type, n]) => {
+  return `<figure class="faq-chart"><figcaption>${esc(caption)} · <a href="https://chainquery.com/reports/data/quantum_exposure.json">ChainQuery</a></figcaption><table><tbody>${exposureOct11.map(([type, n]) => {
     const value = new Intl.NumberFormat(t.htmlLang).format(n);
     return `<tr title="${type}: ${value} BTC"><th scope="row">${type}</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="${100 * n / max}" height="8" rx="1"/></svg></td><td>${value} BTC</td></tr>`;
   }).join('')}</tbody></table></figure>`;
@@ -254,11 +290,12 @@ ${TOPICS.map(key => `<a href="/${topicPath(t, key)}"${key === t.topic ? ' aria-c
   </nav>`;
 }
 
-function renderPage(tpl, t, locales, series) {
+function renderPage(tpl, t, locales, series, news) {
   const root = '../'.repeat(t.path.split('/').filter(Boolean).length);
   const copy = t.topic && t.topics[t.topic];
   return resolve(tpl, t, {
     FAQ: t.faq.items.map(({ q, a, exposureChart }) => `<details><summary>${esc(q)}</summary>${answerHTML(a)}${exposureChart ? exposureFigure(t, exposureChart) : ''}</details>`).join('\n'),
+    NEWS: newsBlock(t, root, news),
     typetable: typeTable(t),
     bullets: t.method.bullets.map((b) => `      <li>${b}</li>`).join('\n'),
     todo: t.method.todo.map((b) => `      <li>${b}</li>`).join('\n'),
@@ -406,8 +443,8 @@ answers one question — where is the public key right now.
 ## Current figures
 
 - Snapshot date: ${s.asOf}
-- Bitcoin already exposed: ${num(s.total, 0)} BTC (${s.share.toFixed(1)}% of the ${num(SUPPLY, 0)} BTC supply) sits in outputs whose public keys are already visible on-chain.
-- Source of the figure: https://chainquery.com/reports/data/quantum_exposure.json — recomputed by a scheduled build, so the number on the site is the number in this file.
+- Bitcoin already exposed: ${num(s.total, 0)} BTC (${s.share.toFixed(1)}% of the ${num(s.supply, 0)} BTC supply) sits in outputs whose public keys are already visible on-chain.
+- Source of the figure: ${CREDIT} (${PUBLISHER}), ${SOURCE} — recomputed by a scheduled build, so the number on the site is the number in this file.
 
 ## Reference facts
 
@@ -433,7 +470,7 @@ ${topicGroups.flatMap(group => group.map(t => `- [${t.topics[t.topic].link}](${S
 - Ethereum: \`ethereum-rpc.publicnode.com\`
 - BNB Smart Chain: \`bsc-rpc.publicnode.com\` (use \`bnb:0x…\`; bare EVM addresses default to Ethereum)
 - Solana: \`solana-rpc.publicnode.com\`
-- Exposure dashboard: \`chainquery.com/reports/data/quantum_exposure.json\`
+- Exposure dashboard: \`${SOURCE}\`
 
 ## Command line
 
@@ -493,6 +530,19 @@ async function main() {
   const series = await loadSeries();
 
   const topics = JSON.parse(await readFile(join(ROOT, 'content/topics.json'), 'utf8'));
+  const news = JSON.parse(await readFile(join(ROOT, 'content/news.json'), 'utf8')).items;
+  for (const item of news) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(item.date) || Number.isNaN(Date.parse(`${item.date}T00:00:00Z`))) {
+      throw new Error(`Invalid news date: ${item.date}`);
+    }
+    if (!item.source?.trim()) throw new Error(`News item ${item.date} has no source`);
+    if (item.url && !/^(https:\/\/|#|\/)/.test(item.url)) throw new Error(`Invalid news URL: ${item.url}`);
+    for (const lang of ORDER) {
+      if (typeof item.text?.[lang] !== 'string' || !item.text[lang].trim()) {
+        throw new Error(`Missing news text: ${lang} / ${item.date}`);
+      }
+    }
+  }
   const homes = locales.map(l => ({ ...l, homePath: l.path, topics: topics[l.lang] }));
   const groups = [homes, ...TOPICS.map(topic => homes.map(l => {
     const copy = l.topics?.[topic];
@@ -505,7 +555,7 @@ async function main() {
   const expected = groups.flatMap(group => group.map(t => ({
     file: join(ROOT, t.path, 'index.html'),
     label: `${t.path || './'}index.html`,
-    html: renderPage(tpl, t, group, series),
+    html: renderPage(tpl, t, group, series, news),
   })));
   expected.push({ file: join(ROOT, 'sitemap.xml'), label: 'sitemap.xml', html: sitemapXml(groups, series.asOf) });
   expected.push({ file: join(ROOT, 'robots.txt'), label: 'robots.txt', html: robotsTxt() });

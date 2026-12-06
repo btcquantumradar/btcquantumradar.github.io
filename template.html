@@ -135,6 +135,12 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
     </ul>
   </section>
 
+  <section class="news" id="news" aria-labelledby="news-title">
+    <h2 class="section-title" id="news-title">{{news.title}}</h2>
+    <p class="section-sub">{{news.sub}}</p>
+    {{NEWS}}
+  </section>
+
   <section class="method faq" id="faq" aria-labelledby="faq-title">
     <h2 class="section-title" id="faq-title">{{faq.title}}</h2>
     {{FAQ}}
@@ -144,6 +150,7 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
 {{FOOTER}}
 
 <script type="module" src="{{root}}assets/js/app.js"></script>
+<script type="module" src="{{root}}assets/js/news.js"></script>
 <script type="module" src="{{root}}assets/js/plea.js"></script>
 </body>
 </html>

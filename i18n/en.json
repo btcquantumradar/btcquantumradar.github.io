@@ -40,7 +40,7 @@
       },
       {
         "q": "Why should I take the one-third estimate seriously?",
-        "a": "Because three separate counts, from different sources, land in the same range.\n\n- A Bitcoin proposal, BIP-361, cites more than 34% as of March 2026.\n- An independent project, Wicked Smart Bitcoin, counted 34–35% during 2026.\n- This site's dashboard uses a third dataset, ChainQuery.\n\nThey do not measure exactly the same thing, so small differences are expected. Three separate sources pointing to about one-third is strong evidence that the scale is real, not a mistake in one spreadsheet."
+        "a": "Because three separate counts, from different sources, land in the same range.\n\n- A Bitcoin proposal, BIP-361, cites more than 34% as of March 2026.\n- An independent project, Wicked Smart Bitcoin, counted 34–35% during 2026.\n- This site's dashboard uses a third dataset, Bitcoin Years.\n\nThey do not measure exactly the same thing, so small differences are expected. Three separate sources pointing to about one-third is strong evidence that the scale is real, not a mistake in one spreadsheet."
       },
       {
         "q": "Why not move every exposed coin to a new address today?",
@@ -95,6 +95,15 @@
         "a": "Not completely, not with today's tools. No wallet or address type on Bitcoin, Ethereum or Solana uses a quantum-safe signature yet.\n\nYou can still cut your exposure: use fresh addresses, avoid long-term storage in Taproot, move very old coins when you can do it safely, and follow your wallet maker's migration guidance. When quantum-resistant address types ship, the wallets will announce it. Moving early on your own is usually riskier than using supported tools."
       }
     ]
+  },
+  "news": {
+    "title": "Updates from official sources",
+    "sub": "Project announcements, proposals and research reports, with links to the original sources.",
+    "read": "Read more on {source}",
+    "detail": "See the details",
+    "show_all": "Show all {n} updates",
+    "show_less": "Show fewer",
+    "empty": "No updates yet."
   },
   "meta": {
     "title": "BTC Quantum Radar — Is your address exposed to quantum attack?",
@@ -181,10 +190,10 @@
     "snapshot": "Snapshot",
     "weekly": "week-over-week",
     "of_exposure": "of the exposed total",
-    "source": "Source: ChainQuery quantum-exposure dataset. Figures are an estimate, not a real-time ledger count.",
+    "source": "Figures are an estimate, not a real-time ledger count.",
     "copy_citation": "Copy citation",
     "copied": "Copied",
-    "citation": "Bitcoin quantum exposure: {btc} BTC ({share} of circulating supply) as of {date}. Source: BTC Quantum Radar ({site}), based on ChainQuery dataset.",
+    "citation": "Bitcoin quantum exposure: {btc} BTC ({share} of circulating supply) as of {date}. Source: BTC Quantum Radar ({site}) · {credit}",
     "stale": "data may be stale",
     "other_kind": "Other exposure",
     "btc_count": "BTC at risk",

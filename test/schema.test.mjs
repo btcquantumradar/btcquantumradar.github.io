@@ -32,7 +32,7 @@ for (const t of locales) for (const topic of ['', 'ethereum', 'solana', 'taproot
     const snapshot = html.match(/data-asof="([^"]+)"/)[1];
     const stats = [...html.matchAll(/class="stat-value">([^<]+)/g)];
     const citation = html.match(/data-citation-text[^>]*>([^<]+)/)[1];
-    for (const value of [stats[0][1], stats[1][1], snapshot, 'https://btcquantumradar.com', 'ChainQuery']) assert.ok(citation.includes(value));
+    for (const value of [stats[0][1], stats[1][1], snapshot, 'https://btcquantumradar.com', 'Bitcoin Years, from Bitview data', 'https://bitcoinyears.com/']) assert.ok(citation.includes(value));
     assert.equal(page.dateModified, [t.contentModified, snapshot].sort().at(-1));
     const url = sitemap.split('<url>').find(s => s.includes(`<loc>${page.url}</loc>`));
     assert.ok(url.includes(`<lastmod>${page.dateModified}</lastmod>`));

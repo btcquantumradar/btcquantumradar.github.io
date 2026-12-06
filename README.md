@@ -71,11 +71,9 @@ The build also emits `assets/js/lang/<locale>.js`, one client dictionary per loc
 
 ## The dashboard
 
-Numbers come from `https://chainquery.com/reports/data/quantum_exposure.json` and are **baked into the HTML** by `scripts/build.mjs`.
+The dashboard reads the [daily JSON](https://bitcoinyears.com/data/quantum/daily.json) from [Bitcoin Years, from Bitview data](https://bitcoinyears.com/). Each page credits the publisher and prints the dataset’s end date, not the build date. The total, circulating supply, address counts and seven-day change are baked into the HTML for crawlers and no-JS readers.
 
-They are not fetched in the browser because chainquery.com sends no `Access-Control-Allow-Origin` header, so a cross-origin `fetch` would be blocked. Baking also means crawlers and no-JS readers see real values instead of an empty `<div>`.
-
-A scheduled GitHub Action runs the build daily and commits if the numbers moved. The source itself updates weekly.
+A scheduled GitHub Action checks for new data every morning at 09:00 Beijing time (01:00 UTC) and commits changed pages.
 
 **If the commit step cannot push**, the organisation has capped `GITHUB_TOKEN` at read-only (Settings → Actions → General → Workflow permissions will be greyed out). The run then finishes with a warning instead of failing. Two ways forward:
 
@@ -145,6 +143,7 @@ template.html                 page skeleton, one {{placeholder}} per string
 partials/header.html          shared header, so pages cannot drift
 partials/footer.html          shared footer
 i18n/*.json                   seven locales
+content/news.json             news feed: date, source, link, optional avatar, per-locale text
 scripts/build.mjs             template + locales -> static pages + dashboard
 .github/workflows/            daily dashboard refresh
 sitemap.xml                   generated, with hreflang alternates
@@ -156,6 +155,7 @@ assets/style.css              design system
 assets/og/<lang>.png          localized 1200×630 homepage social cards
 assets/js/
   app.js                      form handling + result rendering
+  news.js                     news feed: optional relative date labels
   chrome.js                   theme toggle + language popover, shared by every page
   lang/<locale>.js            generated client dictionary, one per locale
   core/address.js             bech32, bech32m, base58check, Ed25519 on-curve
@@ -172,6 +172,15 @@ bin/check.mjs                 CLI
 test/decode.test.mjs          decoder tests against real Ed25519 keys
 test/engine.test.mjs          engine tests with a stubbed fetch
 ```
+
+### News feed
+
+`content/news.json` holds the entries shown in the "Updates from official sources" section. Each item has a `date` (`YYYY-MM-DD`), a `source`, an optional `url` and optional `avatar`, plus a `text` object with one string per locale. The build fails if a locale is missing, so a new entry cannot ship half-translated.
+
+- Entries are sorted newest first. All text, dates and links are generated as static HTML. The first three entries stay visible; native `<details>` lets readers open older entries even without JavaScript.
+- `avatar` may be omitted. The avatar circle then shows the first character of `source`.
+- An `https://` link opens in a new tab; an in-page `#anchor` links to that section. A `/topic/` path links to that topic in the current language.
+- The "today / 2 months ago" label is computed in the browser from `date`, so it does not go stale between builds.
 
 ### SEO
 
