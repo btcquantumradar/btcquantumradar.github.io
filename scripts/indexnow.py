@@ -3,7 +3,6 @@ import argparse
 import hashlib
 import json
 import re
-import subprocess
 import time
 from pathlib import Path
 from urllib.error import HTTPError
@@ -53,11 +52,9 @@ def snapshot(read):
             for url, path in pages(read('sitemap.xml')).items()}
 
 
-def bootstrap(root):
-    # Last published revision before IndexNow rollout: never silently consume
-    # rollout changes or blindly submit every sitemap URL on a cold start.
-    rev = '119c3a3c7411a7212080e9642ee8d1ec5a01a505'
-    return snapshot(lambda path: subprocess.check_output(['git', 'show', rev + ':' + path], cwd=root))
+def acknowledged(state):
+    # Without a saved acknowledgement, confirm every page live before posting.
+    return json.loads(state.read_text()) if state.exists() else {}
 
 
 def local_snapshot(root):
@@ -91,7 +88,7 @@ if __name__ == '__main__':
     if state is None:
         print('Local key and sitemap routes validated:', *current, sep='\n')
     else:
-        previous = json.loads(state.read_text()) if state.exists() else bootstrap(root)
+        previous = acknowledged(state)
         for delay in [5, 15, 45, None]:
             try:
                 reconcile(current, previous)

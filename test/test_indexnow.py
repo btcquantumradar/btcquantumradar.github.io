@@ -3,6 +3,7 @@ import json
 import runpy
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import Mock
 
 ix = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'scripts/indexnow.py'))
@@ -19,14 +20,18 @@ class IndexNowTests(unittest.TestCase):
         ix['reconcile']({url: digest}, {url: digest, root: 'deleted'}, fetch)
         fetch.assert_not_called()
 
-    def test_bootstrap_notifies_changed_pages_only_after_live_confirmation(self):
-        previous = ix['bootstrap'](Path(__file__).resolve().parents[1])
-        self.assertEqual(len(previous), 7)
-        xml = ('<urlset xmlns="' + ix['LOC'][1:-1] + '">' + ''.join(
-            f'<url><loc>{u}</loc></url>' for u in previous) + '</urlset>').encode()
-        fetch = Mock(side_effect=[key, xml, *([b'page'] * 7), b''])
-        ix['reconcile'](dict.fromkeys(previous, digest), previous, fetch)
-        self.assertEqual(set(json.loads(fetch.call_args.args[1])['urlList']), set(previous))
+    def test_first_run_then_restored_state(self):
+        with TemporaryDirectory() as directory:
+            state = Path(directory) / 'state.json'
+            current = {url: digest}
+            fetch = Mock(side_effect=[key, sitemap, b'page', b''])
+            ix['reconcile'](current, ix['acknowledged'](state), fetch)
+            self.assertEqual(json.loads(fetch.call_args.args[1])['urlList'], [url])
+
+            state.write_text(json.dumps(current))
+            fetch.reset_mock()
+            ix['reconcile'](current, ix['acknowledged'](state), fetch)
+            fetch.assert_not_called()
 
     def test_only_changed_url_submitted(self):
         fetch = Mock(side_effect=[key, sitemap, b'page', b''])
