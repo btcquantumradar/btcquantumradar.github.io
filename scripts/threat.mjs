@@ -7,6 +7,8 @@
  * dataset's own `asOf`, so a stale file cannot look fresher than it is.
  */
 
+import { sourceLinks } from './threat-sources.mjs';
+
 const esc = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -147,7 +149,8 @@ function dimensions(t, data) {
     const d = data.dimensions[key], m = d.metric;
     const events = d.events.map(e => `<p class="threat-event"><time>${esc(e.date)}</time> · ${esc(e.delta)}<br>${esc(e.title[lang])}</p>`).join('');
     const history = d.history.map(h => `<tr><th scope="row">${esc(h.date)}</th><td>${fmt(lang,h.metric)}</td><td>${h.value}</td></tr>`).join('');
-    const links = d.sources.map(s => `<li><a href="${esc(s.url)}">${esc(s.label)}</a></li>`).join('');
+    const links = d.sources.flatMap(s => sourceLinks(key, s, lang))
+      .map(s => `<li><a href="${esc(s.url)}">${esc(s.label)}</a></li>`).join('');
     return `<li class="threat-dim band-${bandOfScore(d.value)}">
       <div class="threat-dim-head"><span class="eyebrow">0${i+1}</span><span class="threat-dim-tag">${esc(c.bands[bandOfScore(d.value)].name)}</span></div>
       <h3>${esc(d.name[lang])}</h3>

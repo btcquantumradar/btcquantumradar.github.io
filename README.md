@@ -161,7 +161,7 @@ content/threat.json           threat index: level, five scores, sources
 scripts/build.mjs             template + locales -> static pages + dashboard
 scripts/threat.mjs            threat level card + five-dimension page
 .github/workflows/            daily dashboard refresh
-sitemap.xml                   generated, with hreflang alternates
+sitemap.xml                   generated index → dashboard, quantum-threat and topics sitemaps
 robots.txt                    generated
 llms.txt                      generated: the site described for language models
 index.html, ja/, zh/, ...     generated — do not edit by hand
@@ -202,7 +202,7 @@ test/threat.test.mjs          threat data + generated page checks
 ### SEO
 
 - Every page is static HTML; only check results are rendered at runtime.
-- Reciprocal `hreflang` across the seven translations of each route, plus a route-specific English `x-default`, mirrored in `sitemap.xml`.
+- Reciprocal `hreflang` across the seven translations of each route, plus a route-specific English `x-default`, mirrored in the three child sitemaps linked from `sitemap.xml`. All pages display daily dashboard data. The optional `daily` hint and priorities (dashboard 1.0, threat index 0.9, topic guides 0.8) are language-neutral; Google ignores both hints.
 - Regenerate only the seven Open Graph / Twitter PNGs with `python3 scripts/generate-og.py` after changing `brand`, `hero.tagline` or `assets/logo.svg` (macOS font and dependency setup at the top of the script). Check them with `node --test test/og.test.mjs`; neither command builds pages.
 - Localized Open Graph / Twitter cards. Each page describes the shared `WebApplication`, its own `WebPage`, and the FAQ actually shown on the page. The translated homepages are peers, not a breadcrumb hierarchy.
 - On a substantive content or feature change, bump `contentModified` in each affected `i18n/*.json` (all seven for a shared change). The newer of this date and the displayed dashboard snapshot supplies both `WebPage.dateModified` and sitemap `lastmod`. A routine rebuild does not advance either date.

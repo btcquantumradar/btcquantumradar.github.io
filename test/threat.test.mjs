@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 const read = (name) => readFileSync(new URL('../' + name, import.meta.url), 'utf8');
 const locales = readdirSync(new URL('../i18n/', import.meta.url)).map((f) => JSON.parse(read('i18n/' + f)));
 const data = JSON.parse(read('content/threat.json'));
-const sitemap = read('sitemap.xml');
+const sitemap = read('sitemap-quantum-threat.xml');
 const base = 'https://btcquantumradar.com/';
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const langs = ['en', 'es', 'ja', 'ko', 'ru', 'zh-Hans', 'zh-Hant'];
@@ -95,7 +95,7 @@ for (const t of locales) {
   test(`${t.lang}: sitemap and llms.txt list the threat page`, () => {
     const url = sitemap.split('<url>').find((s) => s.includes(`<loc>${base}${path}</loc>`));
     assert.ok(url, 'sitemap entry');
-    assert.ok(url.includes(`<lastmod>${[t.contentModified, data.updatedAt].sort().at(-1)}</lastmod>`));
+    assert.ok(url.includes(`<lastmod>${[t.contentModified, data.updatedAt, read(t.path + 'index.html').match(/data-asof="([^"]+)"/)[1]].sort().at(-1)}</lastmod>`));
     assert.ok(url.includes(`hreflang="${t.htmlLang}" href="${base}${path}"`));
     const txt = read('llms.txt');
     assert.ok(txt.includes(`L${data.level.current} of ${data.level.scale}`));

@@ -84,7 +84,7 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
       <p class="eyebrow" id="threat-now-title">当前全网威胁等级</p>
       <div class="threat-readout-head">
         <span class="threat-badge threat-badge-lg">L3 <small>/ 10</small></span>
-        <span class="threat-readout-name">警戒</span>
+        <span class="threat-readout-name">关注</span>
       </div>
       <dl class="threat-facts"><div><dt>综合分</dt><dd>28.7 / 100</dd></div><div><dt>上季度</dt><dd>L3</dd></div><div><dt>去年同期</dt><dd>L2</dd></div></dl>
       <p class="threat-readout-copy">技术持续推进，建议开始了解迁移方案。</p>
@@ -115,7 +115,7 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
       <details><summary>依据与历史记录</summary><p>已核实 · 高置信度</p>
       <dl class="threat-facts"><div><dt>当前值</dt><dd>≈1,121</dd></div><div><dt>目标值</dt><dd>&lt;500,000</dd></div></dl><p class="threat-event"><time>2023-12</time> · +8<br>IBM 发布 1,121 比特的 Condor</p><p>IBM Condor，1,121 个超导量子比特（2023 年 12 月）。更大的原子阵列已经出现（6,100 个原子，Caltech 2025），但尚未运行门操作，不计入。</p>
       <table><thead><tr><th>日期</th><th>指标值</th><th>评分</th></tr></thead><tbody><tr><th scope="row">2019-10</th><td>53</td><td>30</td></tr><tr><th scope="row">2022-11</th><td>433</td><td>46</td></tr><tr><th scope="row">2023-12</th><td>1,121</td><td>54</td></tr></tbody></table>
-      <h4>资料来源</h4><ul class="threat-sources"><li><a href="https://quantumunzipped.com/q-day">IBM Condor announcement (2023)</a></li></ul></details></li><li class="threat-dim band-watch">
+      <h4>资料来源</h4><ul class="threat-sources"><li><a href="https://www.ibm.com/quantum/blog/quantum-roadmap-2033">IBM 公告：Condor 的 1,121 个超导量子比特</a></li><li><a href="https://quantumunzipped.com/q-day">第三方报道 · Quantum Unzipped</a></li></ul></details></li><li class="threat-dim band-watch">
       <div class="threat-dim-head"><span class="eyebrow">02</span><span class="threat-dim-tag">警戒</span></div>
       <h3>逻辑量子比特</h3>
       <p class="threat-dim-value">43%</p>
@@ -123,9 +123,9 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
       <p class="threat-dim-metric"><b>48 · 逻辑量子比特</b></p>
       <p class="threat-dim-copy">一台机器上同时运行的、经过纠错的逻辑量子比特数纪录。</p>
       <details><summary>依据与历史记录</summary><p>已核实 · 高置信度</p>
-      <dl class="threat-facts"><div><dt>当前值</dt><dd>48</dd></div><div><dt>目标值</dt><dd>1,200</dd></div></dl><p class="threat-event"><time>2025-11</time> · +7<br>Helios 发布，带 48 个纠错逻辑量子比特</p><p>Quantinuum Helios 以 98 个物理量子比特运行 48 个纠错逻辑量子比特（2025 年 11 月）。目标值取已发表的最低需求：破解一枚比特币密钥所需（Google，2026）。</p>
+      <dl class="threat-facts"><div><dt>当前值</dt><dd>48</dd></div><div><dt>目标值</dt><dd>1,200</dd></div></dl><p class="threat-event"><time>2025-11</time> · +7<br>Helios 发布，带 48 个纠错逻辑量子比特</p><p>Quantinuum Helios 以 98 个物理量子比特运行 48 个纠错逻辑量子比特（2025 年 11 月），此后没有机器超过这一数字。分数低于纯对数比例，因为已演示的逻辑比特尚不能支撑深层算法。目标值取已发表的最低需求：破解一枚比特币密钥所需（Google，2026）。</p>
       <table><thead><tr><th>日期</th><th>指标值</th><th>评分</th></tr></thead><tbody><tr><th scope="row">2024-11</th><td>24</td><td>36</td></tr><tr><th scope="row">2025-11</th><td>48</td><td>43</td></tr></tbody></table>
-      <h4>资料来源</h4><ul class="threat-sources"><li><a href="https://quantumunzipped.com/q-day">Quantinuum Helios launch (2025-11-05)</a></li></ul></details></li><li class="threat-dim band-safe">
+      <h4>资料来源</h4><ul class="threat-sources"><li><a href="https://www.quantinuum.com/press-releases/quantinuum-announces-commercial-launch-of-new-helios-quantum-computer-that-offers-unprecedented-accuracy-to-enable-generative-quantum-ai-genqai">Quantinuum 发布公告：Helios 演示了 48 个经纠错的逻辑量子比特</a></li><li><a href="https://quantumunzipped.com/q-day">第三方报道 · Quantum Unzipped</a></li></ul></details></li><li class="threat-dim band-safe">
       <div class="threat-dim-head"><span class="eyebrow">03</span><span class="threat-dim-tag">安全</span></div>
       <h3>纠错质量</h3>
       <p class="threat-dim-value">15%</p>
@@ -133,9 +133,9 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
       <p class="threat-dim-metric"><b>≈5×10⁻⁶ · 每操作逻辑错误率</b></p>
       <p class="threat-dim-copy">已演示的最佳逻辑错误率，对照破解密钥级计算所需要达到的错误率。</p>
       <details><summary>依据与历史记录</summary><p>草案 · 中等置信度</p>
-      <dl class="threat-facts"><div><dt>当前值</dt><dd>≈5×10⁻⁶</dd></div><div><dt>目标值</dt><dd>10⁻¹⁰</dd></div></dl><p class="threat-event"><time>2026-10</time> · +3<br>Helios 创下 99.9995% 逻辑保真度纪录</p><p>Quantinuum 报告 Helios 创下 99.9995% 的逻辑保真度纪录（2026 年 10 月），约每百万次逻辑操作错 5 次；这是孤立操作的成绩，不是深层电路。目标值是约一亿次连续门操作所需要达到的水平。</p>
+      <dl class="threat-facts"><div><dt>当前值</dt><dd>≈5×10⁻⁶</dd></div><div><dt>目标值</dt><dd>10⁻¹⁰</dd></div></dl><p class="threat-event"><time>2026-10</time> · +3<br>Helios 创下 99.9995% 逻辑保真度纪录</p><p class="threat-event"><time>2026-12-02</time> · +0<br>首个由 GPU 解码引导的通用容错逻辑计算（8 个逻辑比特）</p><p>Quantinuum 报告 Helios 创下 99.9995% 的逻辑保真度纪录（2026 年 10 月），约每百万次逻辑操作错 5 次；这是孤立操作的成绩，不是深层电路。其 2026 年 12 月 2 日的预印本报告了首个由实时 GPU 解码引导的通用容错逻辑计算：8 个逻辑比特，每层逻辑错误率 0.719%，不用 GPU 解码时为 10.79%。可见深层电路的每层错误率仍在 7×10⁻³ 量级，比孤立操作纪录高三个数量级，纪录未变。目标值是约一亿次连续门操作所需要达到的水平。</p>
       <table><thead><tr><th>日期</th><th>指标值</th><th>评分</th></tr></thead><tbody><tr><th scope="row">2024-12</th><td>0.00143</td><td>12</td></tr><tr><th scope="row">2026-10</th><td>0.000005</td><td>15</td></tr></tbody></table>
-      <h4>资料来源</h4><ul class="threat-sources"><li><a href="https://forklog.com/en/quantinuum-demonstrates-fault-tolerant-quantum-computing-with-nvidia-gpus/">Quantinuum logical fidelity record (2026-10)</a></li></ul></details></li><li class="threat-dim band-alert">
+      <h4>资料来源</h4><ul class="threat-sources"><li><a href="https://www.quantinuum.com/blog/quantinuum-closes-in-on-one-million-error-free-operations">Quantinuum 实验：99.9995% 是每个纠错周期的逻辑存储保真度，不是计算门保真度</a></li><li><a href="https://forklog.com/en/quantinuum-demonstrates-fault-tolerant-quantum-computing-with-nvidia-gpus/">第三方报道 · ForkLog</a></li></ul></details></li><li class="threat-dim band-alert">
       <div class="threat-dim-head"><span class="eyebrow">04</span><span class="threat-dim-tag">警戒</span></div>
       <h3>门槛下降</h3>
       <p class="threat-dim-value">56%</p>
@@ -143,7 +143,7 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
       <p class="threat-dim-metric"><b>1,200 · 所需逻辑量子比特</b></p>
       <p class="threat-dim-copy">已发表的、破解一枚比特币密钥所需逻辑量子比特的最低估算。当估算降到现有机器已经能运行的水平时，这一轴闭合。</p>
       <details><summary>依据与历史记录</summary><p>已核实 · 高置信度</p>
-      <dl class="threat-facts"><div><dt>当前值</dt><dd>1,200</dd></div><div><dt>目标值</dt><dd>48</dd></div></dl><p class="threat-event"><time>2026-03</time> · +18<br>Google 把估算降到 1,200 个逻辑量子比特以下</p><p>Google Quantum AI 与合作者（2026 年 3 月）：最多 1,200 个逻辑量子比特、9,000 万个 Toffoli 门，或 1,450 个比特、7,000 万个门；需要不到 50 万个物理量子比特，运行时间以分钟计。</p>
+      <dl class="threat-facts"><div><dt>当前值</dt><dd>1,200</dd></div><div><dt>目标值</dt><dd>48</dd></div></dl><p class="threat-event"><time>2026-03</time> · +18<br>Google 把估算降到 1,200 个逻辑量子比特以下</p><p>Google Quantum AI 与合作者（2026 年 3 月）：最多 1,200 个逻辑量子比特、9,000 万个 Toffoli 门，或 1,450 个比特、7,000 万个门；需要不到 50 万个物理量子比特，运行时间以分钟计。此后的架构估算在逻辑比特上没有更低：IonQ（Häner 等，2026 年 9 月）约 1,457 个逻辑比特、19,397 个离子阱物理比特，约 26 天；Caltech 与 Oratomic（2026 年 3 月）约 10,000–26,000 个中性原子物理比特，约 10 天，只给出物理比特数。</p>
       <table><thead><tr><th>日期</th><th>指标值</th><th>评分</th></tr></thead><tbody><tr><th scope="row">2017</th><td>2,330</td><td>34</td></tr><tr><th scope="row">2020</th><td>2,124</td><td>38</td></tr><tr><th scope="row">2026-03</th><td>1,200</td><td>56</td></tr></tbody></table>
       <h4>资料来源</h4><ul class="threat-sources"><li><a href="https://arxiv.org/abs/1706.06752">Roetteler et al., Quantum resource estimates for computing elliptic curve discrete logarithms (2017)</a></li><li><a href="https://arxiv.org/abs/2001.09565">Häner et al., Improved quantum circuits for elliptic curve discrete logarithms (2020)</a></li><li><a href="https://journals.aps.org/prxquantum/pdf/10.1103/j3xf-bw18">Babbush et al., Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities (2026)</a></li></ul></details></li><li class="threat-dim band-safe">
       <div class="threat-dim-head"><span class="eyebrow">05</span><span class="threat-dim-tag">安全</span></div>
@@ -186,7 +186,7 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
   </section>
   <section class="threat-section"><h2 class="section-title">修订记录</h2>
     <p class="section-sub">更新日期 · <time>2026-12-06</time></p>
-    <ul class="threat-revisions"><li><time>2026-12-06</time><div><b>结构 1.1：所有给人看的文字都改成按语言分键的对象（en、zh-Hans、zh-Hant、ja、ko、ru、es）；数字保持与语言无关。</b><p>站点以七种语言发布。</p></div></li><li><time>2026-12-06</time><div><b>demonstrated 指标更正：22 → 15 位。</b><p>公开纪录是 2026 年 4 月 Q-Day Prize 的 15 位；没有 22 位的纪录在案。</p></div></li></ul>
+    <ul class="threat-revisions"><li><time>2026-09</time><div><b>IonQ（Häner 等）发表离子阱估算：破解一枚比特币密钥约需 1,457 个逻辑比特、19,397 个离子阱物理比特，耗时约 26 天。</b><p>该估算高于 Babbush 等（2026 年 3 月）1,200 个逻辑比特的最低值，因此本轴指标（已发表的最低需求）仍为 1,200。</p></div></li><li><time>2026-12-02</time><div><b>Quantinuum 发表预印本，报告首个由实时 GPU 解码引导的通用容错逻辑计算：8 个逻辑比特，启用 GPU 解码后每层逻辑错误率由 10.79% 降至 0.719%。</b><p>这是深层电路的结果，不是新的最佳错误率：所报的每层 0.719% 约为 7×10⁻³，远高于孤立操作创下的每次操作约 5×10⁻⁶，因此已演示的最佳逻辑错误率不变。</p></div></li></ul>
   </section>
 
   <p class="fine threat-disclaimer">不构成投资建议。</p>

@@ -14,10 +14,12 @@ ROOT = 'https://' + HOST
 KEY = '0352f1a657d7edb24b0b09b0a5a7a555'
 KEY_FILE = KEY + '.txt'
 LOC = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+CHILD_NAMES = ('dashboard', 'quantum-threat', 'topics')
+CHILD_LAYOUTS = [{ROOT + prefix + name + '.xml' for name in CHILD_NAMES}
+                 for prefix in ('/sitemap-', '/sitemaps/')]
 
 
-def pages(xml):
-    tree = ET.fromstring(xml)
+def pages(tree):
     if tree.tag != LOC + 'urlset':
         raise ValueError('Expected sitemap urlset')
     result = {}
@@ -47,9 +49,23 @@ def request(url, data=None):
         return response.read()
 
 
+def sitemap_pages(read):
+    tree = ET.fromstring(read('sitemap.xml'))
+    if tree.tag != LOC + 'sitemapindex':
+        return pages(tree)
+
+    children = [item.findtext(LOC + 'loc', '') for item in tree.findall(LOC + 'sitemap')]
+    if len(children) != len(CHILD_NAMES) or set(children) not in CHILD_LAYOUTS:
+        raise ValueError('Expected exactly the dashboard, quantum-threat and topics sitemaps')
+    result = {}
+    for child in children:
+        result.update(pages(ET.fromstring(read(child[len(ROOT) + 1:]))))
+    return result
+
+
 def snapshot(read):
     return {url: hashlib.sha256(read(path)).hexdigest()
-            for url, path in pages(read('sitemap.xml')).items()}
+            for url, path in sitemap_pages(read).items()}
 
 
 def acknowledged(state):
@@ -70,7 +86,7 @@ def reconcile(current, previous, fetch=request):
         return
     if fetch(ROOT + '/' + KEY_FILE).rstrip(b'\r\n') != KEY.encode():
         raise ValueError('Production key mismatch')
-    live = pages(fetch(ROOT + '/sitemap.xml'))
+    live = sitemap_pages(lambda path: fetch(ROOT + '/' + path))
     for url in candidates:
         if url not in live or hashlib.sha256(fetch(url)).hexdigest() != current[url]:
             raise ValueError(f'Not yet live at expected revision: {url}')

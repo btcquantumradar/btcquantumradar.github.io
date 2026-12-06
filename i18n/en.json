@@ -440,7 +440,7 @@
     "index": "Network threat index",
     "eyebrow": "Network quantum threat level",
     "title": "Bitcoin quantum threat index",
-    "description": "How close is Bitcoin to a quantum computer that can break its keys? Five tracked dimensions, rolled into one 0–10 threat level, with the dates and sources behind it.",
+    "description": "Can a quantum computer break Bitcoin keys today? See the current threat level, how it has changed, and the published evidence behind all five scores.",
     "sub": "How close is the Bitcoin network to being broken by a quantum computer?",
     "levelLabel": "Current network level",
     "meaningTitle": "What this means for you",

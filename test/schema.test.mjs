@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8');
-const sitemap = read('sitemap.xml');
+const dashboards = read('sitemap-dashboard.xml'), guides = read('sitemap-topics.xml');
 const locales = readdirSync(new URL('../i18n/', import.meta.url)).map(f => JSON.parse(read('i18n/' + f)));
 const topics = JSON.parse(read('content/topics.json'));
 const base = 'https://btcquantumradar.com/';
@@ -36,7 +36,7 @@ for (const t of locales) for (const topic of ['', 'ethereum', 'solana', 'taproot
     assert.ok(source.includes(`<time datetime="${snapshot}">${snapshot}</time>`));
     assert.ok(!html.includes('data-citation'));
     assert.equal(page.dateModified, [t.contentModified, snapshot].sort().at(-1));
-    const url = sitemap.split('<url>').find(s => s.includes(`<loc>${page.url}</loc>`));
+    const url = (topic ? guides : dashboards).split('<url>').find(s => s.includes(`<loc>${page.url}</loc>`));
     assert.ok(url.includes(`<lastmod>${page.dateModified}</lastmod>`));
     const faq = graph.find(e => e['@id'] === page.hasPart['@id']);
     const app = graph.find(e => e['@id'] === page.mainEntity['@id']);

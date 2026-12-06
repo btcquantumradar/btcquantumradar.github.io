@@ -360,7 +360,7 @@ function validateThreat(d) {
   }
   check(Array.isArray(d.changelog), 'changelog');
   for (const entry of d.changelog) {
-    check(date(entry.date), 'changelog.date');
+    check(date(entry.date) || /^\d{4}-(0[1-9]|1[0-2])$/.test(entry.date), 'changelog.date');
     text(entry.change, 'changelog.change');
     text(entry.reason, 'changelog.reason');
   }
@@ -427,7 +427,7 @@ function render404(tpl, locales) {
  * Sitemap
  * ------------------------------------------------------------------ */
 
-function sitemapEntries(locales, asOf) {
+function sitemapEntries(locales, asOf, priority) {
   const en = locales.find((l) => l.lang === 'en') || locales[0];
 
   const alternates =
@@ -443,18 +443,18 @@ function sitemapEntries(locales, asOf) {
     .map(
       (l) => `  <url>
     <loc>${SITE}/${l.path}</loc>
-${alternates}
     <lastmod>${pageModified(l, asOf)}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>${l.lang === en.lang ? '1.0' : '0.8'}</priority>
+    <changefreq>daily</changefreq>
+    <priority>${priority}</priority>
+${alternates}
   </url>`,
     )
     .join('\n');
 
 }
 
-function sitemapXml(groups, asOf) {
-  const urls = groups.map(group => sitemapEntries(group, asOf)).join('\n');
+function sitemapXml(groups, asOf, priority) {
+  const urls = groups.map(group => sitemapEntries(group, asOf, priority)).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -636,7 +636,7 @@ async function main() {
   const homes = locales.map(l => ({ ...l, homePath: l.path, topics: topics[l.lang] }));
   const threatPages = homes.map(l => {
     const t = { ...l, path: `${l.path}${THREAT_PATH}`, meta: threatMeta(l),
-      contentModified: pageModified(l, threat.updatedAt) };
+      contentModified: pageModified(l, [threat.updatedAt, series.asOf].sort().at(-1)) };
     if (!t.meta.title?.trim() || !t.meta.description?.trim()) throw new Error(`Missing ${l.lang} threat meta`);
     return t;
   });
@@ -658,7 +658,18 @@ async function main() {
     label: `${t.path}index.html`,
     html: renderThreatPage(tplThreat, t, threatPages, threat, series),
   })));
-  expected.push({ file: join(ROOT, 'sitemap.xml'), label: 'sitemap.xml', html: sitemapXml([...groups, threatPages], series.asOf) });
+  // Keep child files at the site root so all language paths are in scope.
+  const maps = [
+    { name: 'sitemap-dashboard.xml', groups: [homes], priority: '1.0' },
+    { name: 'sitemap-quantum-threat.xml', groups: [threatPages], priority: '0.9' },
+    { name: 'sitemap-topics.xml', groups: groups.slice(1), priority: '0.8' },
+  ];
+  for (const map of maps) {
+    expected.push({ file: join(ROOT, map.name), label: map.name, html: sitemapXml(map.groups, series.asOf, map.priority) });
+  }
+  const index = maps.map(map => `  <sitemap>\n    <loc>${SITE}/${map.name}</loc>\n  </sitemap>`).join('\n');
+  expected.push({ file: join(ROOT, 'sitemap.xml'), label: 'sitemap.xml', html:
+    `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${index}\n</sitemapindex>\n` });
   expected.push({ file: join(ROOT, 'robots.txt'), label: 'robots.txt', html: robotsTxt() });
   expected.push({ file: join(ROOT, 'llms.txt'), label: 'llms.txt', html: llmsTxt(locales, series, groups.slice(1), threat, threatPages) });
   expected.push({ file: join(ROOT, '404.html'), label: '404.html', html: render404(tpl404, locales) });
