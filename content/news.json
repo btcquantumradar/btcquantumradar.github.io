@@ -1,20 +1,6 @@
 {
   "items": [
     {
-      "date": "2026-12-06",
-      "url": "https://chainquery.com/reports/quantum-exposure",
-      "source": "ChainQuery",
-      "text": {
-        "en": "ChainQuery's weekly rescan put exposed bitcoin at 7,185,508 BTC, 35.7% of supply. The total fell 38,088 BTC in a week as Taproot balances and reused SegWit balances shrank, partly because early coins moved to hashed addresses.",
-        "zh-Hans": "ChainQuery 每周重扫的新一期数据：已暴露的比特币为 7,185,508 枚，占供应量 35.7%。一周内总量减少 38,088 枚，Taproot 余额和被复用的 SegWit 余额都在收缩，部分原因是早期币正迁往哈希地址。",
-        "zh-Hant": "ChainQuery 每週重掃的新一期數據：已暴露的比特幣為 7,185,508 枚，佔供應量 35.7%。一週內總量減少 38,088 枚，Taproot 餘額和被複用的 SegWit 餘額都在收縮，部分原因是早期幣正遷往雜湊地址。",
-        "ja": "ChainQuery の週次再スキャンで、公開鍵が露出したビットコインは 7,185,508 BTC、供給量の 35.7% となりました。Taproot の残高と再利用された SegWit の残高が減り、初期のコインの一部がハッシュ化アドレスへ移ったため、総量は 1 週間で 38,088 BTC 減少しました。",
-        "ko": "ChainQuery의 주간 재스캔 결과, 공개키가 노출된 비트코인은 7,185,508 BTC로 전체 공급량의 35.7%였습니다. 탭루트 잔고와 재사용된 세그윗 잔고가 줄고 초기 코인 일부가 해시 주소로 이동하면서, 총량이 일주일 새 38,088 BTC 감소했습니다.",
-        "ru": "Еженедельное повторное сканирование ChainQuery показало 7 185 508 BTC с раскрытым открытым ключом, это 35,7% предложения. За неделю объём снизился на 38 088 BTC: сократились балансы Taproot и повторно используемые SegWit-адреса, отчасти из-за ухода ранних монет на хешированные адреса.",
-        "es": "El nuevo escaneo semanal de ChainQuery situó el bitcoin expuesto en 7.185.508 BTC, el 35,7% del suministro. El total cayó 38.088 BTC en una semana al reducirse los saldos Taproot y los saldos SegWit reutilizados, en parte porque monedas tempranas se movieron a direcciones con hash."
-      }
-    },
-    {
       "date": "2026-12-05",
       "url": "https://www.anthropic.com/news/joint-statement-cryptography",
       "source": "OpenAI / Anthropic",
@@ -96,20 +82,6 @@
         "ko": "NIST가 포스트 양자 표준 전환 로드맵인 IR 8547을 확정했습니다. 양자에 취약한 모든 공개키 알고리즘은 키 길이와 관계없이 2030년 이후 사용 중단 권고, 2035년 이후 금지됩니다. 이 로드맵은 연방 시스템에 전환 기한을 정한 2026년 6월 행정명령을 이행하는 것입니다.",
         "ru": "NIST утвердил IR 8547, дорожную карту перехода на постквантовые стандарты. Все уязвимые к квантовым атакам алгоритмы с открытым ключом, при любой длине ключа, выводятся из обращения после 2030 года и запрещаются после 2035 года. Документ реализует июньский указ 2026 года, задавший обязательные сроки миграции для федеральных систем.",
         "es": "NIST finalizó IR 8547, su hoja de ruta de transición a los estándares postcuánticos. Todo algoritmo de clave pública vulnerable a la computación cuántica, sea cual sea el tamaño de clave, quedará obsoleto después de 2030 y prohibido después de 2035. La hoja de ruta aplica la orden ejecutiva de junio de 2026 que fijó plazos vinculantes de migración para los sistemas federales."
-      }
-    },
-    {
-      "date": "2026-10-11",
-      "url": "https://chainquery.com/reports/data/quantum_exposure.json",
-      "source": "ChainQuery",
-      "text": {
-        "en": "The October snapshot counted 7.1 million BTC across 14 million addresses. A parser fix added early P2PK rewards that earlier counts had missed.",
-        "zh-Hans": "10 月快照统计到 710 万枚 BTC，分布在 1400 万个地址上。一次解析修正补回了此前漏算的早期 P2PK 挖矿收益。",
-        "zh-Hant": "10 月快照統計到 710 萬枚 BTC，分布在 1400 萬個地址上。一次解析修正補回了先前漏算的早期 P2PK 挖礦收益。",
-        "ja": "10月のスナップショットでは、710万BTCが1400万アドレスに分散していました。解析の修正で、以前は漏れていた初期のP2PKマイニング報酬が加わりました。",
-        "ko": "10월 스냅샷에서는 710만 BTC가 1,400만 개 주소에 있었습니다. 파서 수정으로 이전에 빠졌던 초기 P2PK 채굴 보상이 추가됐습니다.",
-        "ru": "В октябрьском снимке насчитали 7,1 млн BTC на 14 млн адресов. Исправление парсера добавило ранние награды P2PK, которые прежние подсчёты пропускали.",
-        "es": "La instantánea de octubre contó 7,1 millones de BTC en 14 millones de direcciones. Una corrección del analizador añadió recompensas P2PK antiguas que los recuentos anteriores pasaban por alto."
       }
     },
     {
