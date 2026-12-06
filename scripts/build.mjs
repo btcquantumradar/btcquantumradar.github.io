@@ -139,7 +139,7 @@ function dashBlock(s, t) {
         <p class="headline-sub" data-asof="${s.asOf}" data-stale="${esc(d.stale)}">${esc(d.snapshot)} ${s.asOf} · ${esc(d.weekly)} <b>${signed(s.delta)} BTC</b></p>
       </div>
       <div class="stats">${card(d.btc_count, n(Math.round(s.total)) + ' BTC')}${card(d.pct, n(s.share / 100, {style:'percent', maximumFractionDigits:1}))}${card(d.address_count, n(addressSnapshot.count), `<a href="https://chainquery.com/reports/quantum-exposure">${esc(d.snapshot)} ${addressSnapshot.date}</a>`)}</div>
-      <div class="composition"><p class="eyebrow">${esc(d.composition)}</p><ul class="reason-list">${legend}</ul></div>
+      <div class="composition"><p class="eyebrow">${esc(d.composition)}</p><ul class="reason-list">${legend}</ul><p class="fine">${esc(d.always_note)}</p></div>
       <p class="fine">${esc(d.source)} <button type="button" class="copy-btn" data-citation data-copied="${esc(d.copied)}" hidden>${esc(d.copy_citation)}</button> <span role="status" data-copy-status></span></p>
       <p class="fine" data-citation-text tabindex="-1" hidden>${esc(citation)}</p>
     </div>`;
@@ -416,6 +416,8 @@ answers one question — where is the public key right now.
 - Solana has no hash layer: an on-curve account address *is* the Ed25519 public key, so every such account is already exposed.
 - A derived Solana token account (ATA) has no key of its own, but its tokens are controlled by an on-curve wallet, so it inherits that wallet's exposure.
 - The verdict is a **lower bound**. It cannot see off-chain signature leaks (published \`personal_sign\`, EIP-712 signatures, shared PSBTs), cross-chain private-key reuse, or keys already broken but not yet spent.
+- BIP-360 would add a new output type (discussed as P2QRH, currently specified as P2MR) that hides spending conditions; BIP-361 proposes a multi-year transition away from vulnerable outputs. Neither is an active rule.
+- Early P2PK mining rewards, including coins widely attributed to Satoshi Nakamoto, have had their public keys on-chain since 2009–10.
 
 ## Pages
 

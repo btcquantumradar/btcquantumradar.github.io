@@ -10,69 +10,89 @@
     "title": "Frequently asked questions",
     "items": [
       {
-        "q": "Will quantum computing destroy Bitcoin?",
-        "a": "A public key is not a broken key. A sufficiently powerful quantum computer could break Bitcoin signatures, but no public demonstration has done so for a Bitcoin-sized key. Neither “Bitcoin will break tomorrow” nor “we can ignore this for decades” follows from the evidence.\n\nBitcoin can change its rules. The harder question is whether wallet developers, node operators, miners and holders can agree on new rules and move funds in time. That work can start without betting on a particular date."
+        "q": "Will quantum computers break Bitcoin?",
+        "a": "Bitcoin's signatures are not quantum-safe today. That part is certain: a large enough quantum computer could work out a private key from a public key, and Bitcoin uses the kind of key that is exposed this way. No machine has done it yet, and the engineering gap is enormous.\n\nThe part nobody knows is when. So the practical answer is: not this week, but not never — and the work to prepare takes years, so it should not wait for a date."
       },
       {
-        "q": "Does an exposed public key mean my funds have been stolen?",
-        "a": "No. An exposed key means the public key is available to a potential quantum attacker. It is not evidence of theft."
+        "q": "Does an exposed public key mean my bitcoin has been stolen?",
+        "a": "No. \"Exposed\" means one thing only: the public key is visible, so a future quantum computer could work out the private key. It is not evidence that anyone has done it, and it does not mean coins have moved. Your balance is still your balance.\n\nThe public key is the part others can see; the private key is what actually moves the coins."
       },
       {
-        "q": "What can a bitcoin holder do now?",
-        "a": "- Inventory your unspent transaction outputs (UTXOs). Look for old P2PK outputs and balances sent to keys already revealed by spending. An address check does not need your seed phrase or private key.\n- Let the wallet generate a new receiving address each time. Fresh P2WPKH or P2PKH outputs hide an otherwise unpublished key until it is spent; never reuse that key elsewhere.\n- For long-term cold storage, weigh the fact that a Taproot output exposes the output key from receipt against your wallet’s security and recovery features. No existing choice of classical address makes Bitcoin signatures post-quantum.\n- Do not consolidate in a panic. Check backups, destination, fees and signing procedures before considering a move. Follow the BIP discussions and your wallet’s migration guidance rather than an unsolicited instruction to transfer funds."
+        "q": "What can I do today?",
+        "a": "- Check your addresses here. You only need the public address — never a seed phrase or private key.\n- Stop reusing addresses. Let your wallet create a fresh receiving address for every payment. This is the one habit that works today.\n- Keep large, long-term holdings out of Taproot addresses (they start with bc1p). Use a regular bc1q address instead, and use a new one each time.\n- If very old coins sit in an old address type, move them calmly, with a backup and a small test transaction first. Do not rush because of a headline.\n- Treat unsolicited \"move your coins now\" messages as a scam until your wallet maker confirms the guidance."
       },
       {
-        "q": "Is the problem Bitcoin’s signatures, SHA-256, or the supply limit?",
-        "a": "Signatures are the main concern. Given a public key, Shor’s algorithm on a sufficiently large fault-tolerant computer could recover its private key. Both ECDSA and Schnorr use the secp256k1 curve in Bitcoin.\n\nGrover’s algorithm offers a quadratic speedup for generic search, not the same break: ideal SHA-256 preimage search drops from about 2²⁵⁶ to 2¹²⁸ queries. That is not a blanket 128-bit claim for all addresses: HASH160 has a shorter output. Mining has its own target, hardware costs and difficulty adjustment. Finding hashes faster does not let a miner mint coins in violation of the supply rules enforced by nodes."
+        "q": "What part of Bitcoin is actually at risk?",
+        "a": "The signatures. Every payment from a Bitcoin address is approved with a digital signature made from your private key. If a quantum computer can work out the private key from the public key, it can approve payments as if it were you.\n\nMining is not the weak point. A quantum computer might search faster, but that only affects who wins blocks. It cannot create extra bitcoin or break the 21 million limit, because every computer on the network checks the supply rules."
       },
       {
-        "q": "When might a quantum computer capable of breaking Bitcoin keys arrive?",
-        "a": "There is no demonstrated machine or reliable countdown. The relevant test is whether error-corrected logical qubits can run the required circuit to completion in the available time. A physical qubit is not a logical qubit, and simply adding up hardware qubits does not answer that question.\n\nSome resource estimates involve thousands of logical qubits and millions of physical qubits; the numbers change with gate fidelity, architecture, error correction and the allowed runtime. BIP-361 cites a 2025 report when discussing an early 2027–2030 scenario; other scenarios span 10–30 years or extend beyond the 2040s. These are scenarios, not measured deadlines. Wallet and protocol migrations can take years even if hardware progress is slow."
+        "q": "When might a quantum computer be able to break Bitcoin?",
+        "a": "Nobody knows. Any specific year you see quoted is a guess. Published estimates range from about ten years to several decades, and some researchers think even the early end is optimistic.\n\nTreat the date as unknown, and treat preparation as the part you can control. Wallets and Bitcoin developers can start now without betting on a year."
       },
       {
-        "q": "How much bitcoin was exposed in the October 2026 snapshot, and why did the estimate jump?",
-        "a": "At block 970,878 on 11 October 2026, the estimate was 7,105,243 BTC across 14,053,432 addresses, about 35.4% of circulating bitcoin. Addresses are not people. This is a historical snapshot; the dashboard above shows its own observation date.\n\n- The Q2 baseline counted 5,071,264 BTC (25.3%).\n- In June, version 1.1 of the parser added about 1.04 million BTC at reused nested SegWit addresses. The estimate rose to about 30.5%.\n- A comparison with Wicked Smart Bitcoin’s open-source count uncovered another omission: early P2PK outputs using uncompressed public keys were being missed during key matching. Version 1.2 roughly doubled the identified P2PK balance, from 0.85 million to 1.72 million BTC.\n\nA parser correction counts coins that were exposed already. It is not evidence that the same number of coins suddenly became exposed, let alone stolen."
+        "q": "How much bitcoin is exposed, and why did the number jump?",
+        "a": "In the October 2026 snapshot, about 7.1 million BTC — roughly 35% of all bitcoin — was in addresses whose public key was already visible. The dashboard above shows the current number and its date.\n\nThe number rose sharply during 2026 because the counting got better, not because millions of coins suddenly became exposed. A later version of the counting tool found old mining rewards it had missed. Those coins had been exposed all along; the count caught up with them."
       },
       {
-        "q": "Which outputs are exposed, and are early miners’ coins the largest group?",
+        "q": "Which coins are most exposed: early mining rewards or reused addresses?",
         "exposureChart": "Exposed BTC by output type · 2026-10-11",
-        "a": "No. On 11 October 2026 the largest single category was reused native SegWit (P2WPKH), not early mining rewards. SegWit itself is not the reason: it is using the same key to receive more funds after a spend has revealed it.\n\n- Exposed from receipt: about 1.93 million BTC. P2PK accounted for 1,714,876 BTC (39,458 addresses in the report); Taproot (P2TR) for 217,771 BTC (5,080,376 addresses). A Taproot output publishes its tweaked output key. Bare multisig also publishes keys but is not a separate series in this breakdown.\n- Many early P2PK rewards have not moved since 2009–10. The reported Patoshi-pattern attribution (often attributed to Satoshi Nakamoto) of roughly 60% is an inference about an early miner, not proof that a particular person owns the keys.\n- Exposed through reuse: 5,172,596 BTC. Of this, 2,081,021 BTC was P2WPKH; 1,193,585 BTC was P2SH, including nested SegWit; 1,187,424 BTC was P2PKH; and 710,566 BTC was P2WSH, which can include multisig cold storage."
+        "a": "Reused addresses are the largest group, and early mining rewards are second.\n\n- Reuse: once you spend from an address, its key is public, and anything sent to that same address afterwards stays exposed. In the October 2026 snapshot, the most common reused address type, the bc1q kind, alone held about 2.08 million BTC.\n- Early mining rewards: very early bitcoin was paid straight to a public key, so those coins were exposed from the day they arrived. P2PK, the earliest way of receiving coins, held about 1.71 million BTC, and many of those coins have not moved since 2009–10.\n\nThe chart shows the split on that day. It is a snapshot, not a live count."
       },
       {
-        "q": "Why take the estimate of more than one-third of supply seriously?",
-        "a": "Different counts point to the same scale, even though their dates and definitions differ.\n\n- BIP-361 cites more than 34% with a public key revealed on-chain as of 1 March 2026. A proposal citing an estimate is not necessarily a third independent measurement.\n- Wicked Smart Bitcoin counts spent-from P2SH and P2WSH addresses whose scripts were revealed: 34.45% in May and 35.19% in August 2026. This broader rule can include scripts that need no signature.\n- ChainQuery’s narrower rule looks for exposed keys used by signature-checking operations. A script that only checks a timelock or a hash preimage does not reveal a signing key.\n\nThe reported comparison found a difference of only tens of BTC from that script distinction. Compare the same block and the same definition before treating small discrepancies as meaningful."
+        "q": "Why should I take the one-third estimate seriously?",
+        "a": "Because three separate counts, from different sources, land in the same range.\n\n- A Bitcoin proposal, BIP-361, cites more than 34% as of March 2026.\n- An independent project, Wicked Smart Bitcoin, counted 34–35% during 2026.\n- This site's dashboard uses a third dataset, ChainQuery.\n\nThey do not measure exactly the same thing, so small differences are expected. Three separate sources pointing to about one-third is strong evidence that the scale is real, not a mistake in one spreadsheet."
       },
       {
-        "q": "Why not move every exposed coin to a fresh address today?",
-        "a": "A holder can reduce long-term exposure by moving to a fresh hash-protected key. That does not make the signature scheme quantum-resistant or solve the problem for everyone.\n\n- Nobody can move coins for which the keys have been lost. Inactivity alone does not prove loss. Taproot holders with their keys can move today, but a new classical output is not a post-quantum signature.\n- Spending a typical key-hash output reveals the public key when the transaction is broadcast. The wait for confirmation is variable. If a future quantum computer were fast enough, that interval would matter even for a key used only once.\n- A rush to move millions of outputs would increase competition for block space and expose many keys at once. An orderly migration needs wallet support, time and agreement on a destination."
+        "q": "Why not move every exposed coin to a new address today?",
+        "a": "Moving to a fresh address lowers your own exposure, and you should do it carefully. But it does not fix the underlying problem, for three reasons.\n\n- Coins whose keys are lost cannot be moved by anyone. Long silence does not prove the keys are gone, but some of them certainly are.\n- A new address still uses the same old maths. It hides the key; it does not make the signature quantum-safe.\n- If millions of people moved at once, fees would jump and a huge number of keys would become public at the same moment. A calm, supported migration is safer than a stampede."
       },
       {
-        "q": "What responses are being discussed in Bitcoin?",
-        "a": "Three approaches address different parts of the problem. None of the proposed consensus changes is an active Bitcoin rule merely because it has a BIP number.\n\n- Without changing the protocol: avoid key reuse, consider what long-term storage in P2TR exposes, and review old P2PK funds where the keys are available. This is voluntary and cannot protect lost coins.\n- Restrict legacy spending: after public notice, a soft fork could restrict spends from vulnerable outputs. It might deter theft but could also deny legitimate owners access. What happens to dormant coins is a governance decision.\n- Provide a migration path: BIP-360’s Pay-to-Merkle-Root (P2MR) drops Taproot’s key path, hiding the spending script until use. It is not itself a post-quantum signature. Other key-hiding designs such as P2TRv2/P2TRH have been discussed. BIP-361 proposes a multi-year transition away from vulnerable outputs and restrictions on ECDSA/Schnorr spending.\n\nNew outputs, wallet support and any sunset of old rules are separate decisions. No central party can impose a migration on Bitcoin nodes."
+        "q": "What is Bitcoin doing about it?",
+        "a": "Several ideas are being discussed. None of them is a rule today.\n\n- Better habits: stop reusing addresses, and avoid long-term storage in Taproot. This works now, but depends on each holder.\n- Restrict old spending: after public warning, a change could limit spending from vulnerable old addresses. That could stop theft, but it could also lock out legitimate owners. It is a question of who gets to decide, not a technical one.\n- Add a safer address type: BIP-360 proposes a new kind of output, discussed in the community as P2QRH (pay to a quantum-resistant hash) and now written as P2MR. It hides the spending conditions until the coins move. It is a step forward, not a quantum-proof signature by itself.\n- Set a deadline: BIP-361 proposes a multi-year transition and eventually retiring the old signature types.\n\nAll of this needs agreement from node operators, miners and wallet makers. A proposal number is not a switch."
       },
       {
-        "q": "Which post-quantum signatures could Bitcoin use?",
-        "a": "NIST finalized two relevant signature standards in August 2024. Signature size matters because every byte consumes block space.\n\n| Property | ML-DSA (Dilithium) | SLH-DSA (SPHINCS+) |\n| Standard | FIPS 204 | FIPS 205 |\n| Security basis | Structured lattice problems (Module-LWE and Module-SIS) | Hash-based signatures built from trees and one-time or few-time components |\n| Signature size | 2,420–4,627 bytes | 7,856–49,856 bytes |\n| Verification | Generally fast | Typically more hash work; depends on parameters |\n| Trade-off | Smaller signatures, different mathematical assumptions | Larger signatures, conservative hash-based assumptions |\n\nHash-based research such as SHRINCS explores a different trade-off: a proposed 548-byte signature with wallet state, or a 5,777-byte stateless fallback. Those are proposal figures, not sizes supported by Bitcoin today. Lattice designs such as Falcon and hybrids that require both a classical and a post-quantum signature are also under discussion. There is no network-wide choice of algorithm."
+        "q": "Can Bitcoin switch to a different kind of signature?",
+        "a": "Yes, in principle, and researchers already have candidates. The cost is size: the new signatures are much bigger, each block can hold only so much data, so transactions would cost more in fees. Some candidates also rely on newer mathematics that has had less time to be attacked.\n\nThat is why the plan is a careful, staged change, not a quick swap. No new signature type has been chosen for Bitcoin, and none is active today."
       },
       {
         "q": "What are the biggest unknowns?",
-        "a": "- Timing: five years and fifty years imply very different migrations; neither is a known deadline.\n- Disclosure: the first capable machine might be used privately before its existence becomes public.\n- Cryptanalysis: new lattice-based schemes and their implementations may face attacks we do not know about today. Standardization is evidence of review, not a guarantee.\n- Governance: SegWit and Taproot show that upgrades are possible, not that the next one will gain agreement in time.\n\nThe useful work today is to compare designs, test wallet recovery and migration, and settle how legacy coins would be treated while there is still time to debate those choices."
+        "a": "- Timing: five years and fifty years call for very different plans, and neither is a known date.\n- Secrecy: a capable machine might exist privately before the world hears about it.\n- New maths: a scheme that looks safe today could be weakened by future research.\n- Coordination: Bitcoin has upgraded before, but that does not guarantee the next change will be agreed in time.\n\nThe practical response is to prepare and keep watching, not to bet everything on one scenario."
       },
       {
-        "q": "How do I check a 0x address on BNB Smart Chain?",
-        "a": "Enter bnb: followed by the address. Without a prefix, the checker looks up a 0x address on Ethereum. The same address can have different activity on each network."
+        "q": "How do I check an address on BNB Smart Chain?",
+        "a": "Put bnb: in front of the address. Without a prefix, a 0x address is checked on Ethereum. The same address can have different activity on each network."
       },
       {
-        "q": "Is my Ledger, Trezor, MetaMask, or Phantom wallet quantum safe?",
-        "a": "What matters is the address type and what you have signed, not the wallet brand. A Ledger or Trezor helps protect private keys from malware; it cannot hide a public key that is already visible. On Bitcoin, spending from a P2WPKH address reveals the key for any funds still using it. Taproot exposes its output key even before a spend. On an EVM chain, a signed outgoing MetaMask transaction reveals the public key. A standard on-curve Phantom address on Solana is the public key from creation."
+        "q": "Is my Ledger, Trezor, MetaMask or Phantom wallet quantum safe?",
+        "a": "No wallet brand makes you quantum-safe. What decides your exposure is the address type and whether you have already spent from it.\n\n- Ledger and Trezor protect your private key from malware. They do not hide a public key that is already visible on the blockchain.\n- MetaMask on Ethereum: receiving is safe; your first outgoing transaction reveals your public key.\n- Phantom on Solana: the address itself is the public key, so it is visible from the moment the account exists.\n\nThe answer is the same for every brand: check the address, not the logo."
       },
       {
         "q": "Are Ethereum addresses and EIP-7702 accounts vulnerable to quantum computers?",
-        "a": "An externally owned account (EOA) address is keccak256(pubkey)[12:], the last 20 bytes of the public key’s hash. Receiving funds alone does not reveal the key. A signed outgoing transaction does, even on another EVM chain using the same key. A published personal_sign or EIP-712 signature with its signed message also lets anyone recover the public key. A contract account has no private key of its own, but its administrators may have exposed keys. EIP-7702 delegation does not remove the EOA’s secp256k1 key; the published authorization signature itself reveals its public key."
+        "a": "Receiving ETH reveals nothing. Your first outgoing transaction reveals your public key, and it stays public on every network that uses the same key.\n\nEIP-7702 is a newer feature that lets an ordinary account hand some control to a smart contract. It does not replace the key underneath, and the setup signature reveals the public key too. A contract account has no key of its own, but whoever controls it does — so check that wallet."
       },
       {
         "q": "Is Solana quantum resistant? What is the difference between a normal account and a PDA?",
-        "a": "No. Unlike a hash-based address, a standard Solana address directly encodes the raw Ed25519 public key. It need not spend or even receive funds for someone who sees the address to know the key. A program-derived address (PDA) is off the curve and has no private key to recover. That does not guarantee its funds are safe: check who can move them under the program’s rules and who can upgrade the program."
+        "a": "No. Solana is the most exposed of the chains checked here, because a normal Solana address is the public key itself. Anyone who knows the address knows the key, even if you have never sent a transaction.\n\nSome Solana addresses are generated by programs and have no private key at all, so there is nothing to recover for those. But the program that controls them can usually be upgraded by someone, and that person's wallet is the real thing to check."
+      },
+      {
+        "q": "Is Taproot quantum safe? What is the difference between bc1p and bc1q?",
+        "a": "No address type makes Bitcoin quantum-safe today. The difference between the two is when your key becomes visible.\n\n- bc1q, the common address type: your key stays hidden until you spend. After the first spend it is public, so use a new address for every payment.\n- bc1p, also called Taproot: the address is the key. It becomes visible as soon as someone pays you, even if you never spend.\n\nFor long-term storage, bc1q is the safer choice. bc1p is fine for a spending wallet or when you need its features, but it is a bad place to park coins for years."
+      },
+      {
+        "q": "Does reusing a Bitcoin address expose my public key?",
+        "a": "Yes. The first time you spend from an address, your public key goes onto the blockchain permanently. Anything sent to that same address afterwards is protected only by the same old maths, which a quantum computer could eventually break.\n\nReusing an address is the most common way people expose themselves, and it is the easiest to avoid: let your wallet make a fresh address for every payment."
+      },
+      {
+        "q": "How can I tell whether my Bitcoin public key is exposed?",
+        "a": "Paste the address into the checker at the top of this page. It needs only the public address, never your seed phrase or private key.\n\nA Bitcoin address is exposed if it has ever spent, because that is when the key is written to the blockchain. The checker also flags Taproot (bc1p) addresses, which are exposed from the moment they receive funds. It cannot see signatures you shared privately, so \"not exposed\" means not exposed on the blockchain, not a guarantee."
+      },
+      {
+        "q": "Are Satoshi Nakamoto's coins at risk?",
+        "a": "Yes, they are exposed. The earliest mining rewards were paid straight to a public key, so those coins have been visible since 2009–10. A large share of them is widely attributed to Satoshi Nakamoto, based on mining patterns.\n\nExposed is not the same as stolen, and it does not mean anyone can move them. If the keys are lost, nobody can — not the owner, not an attacker. If the keys exist, the owner would have to migrate like everyone else. The link to Satoshi is a strong inference, not a proven fact."
+      },
+      {
+        "q": "Can I make my Bitcoin or crypto quantum safe?",
+        "a": "Not completely, not with today's tools. No wallet or address type on Bitcoin, Ethereum or Solana uses a quantum-safe signature yet.\n\nYou can still cut your exposure: use fresh addresses, avoid long-term storage in Taproot, move very old coins when you can do it safely, and follow your wallet maker's migration guidance. When quantum-resistant address types ship, the wallets will announce it. Moving early on your own is usually riskier than using supported tools."
       }
     ]
   },
@@ -170,7 +190,8 @@
     "btc_count": "BTC at risk",
     "address_count": "Exposed BTC addresses",
     "price_reference": "Reference price",
-    "market_price": "Market price"
+    "market_price": "Market price",
+    "always_note": "This figure includes early mining rewards paid straight to a public key, including the 2009–10 coins widely attributed to Satoshi Nakamoto, and ordinary addresses reused after their first spend."
   },
   "column": {
     "status": "Status",

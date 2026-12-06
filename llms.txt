@@ -48,6 +48,8 @@ answers one question — where is the public key right now.
 - Solana has no hash layer: an on-curve account address *is* the Ed25519 public key, so every such account is already exposed.
 - A derived Solana token account (ATA) has no key of its own, but its tokens are controlled by an on-curve wallet, so it inherits that wallet's exposure.
 - The verdict is a **lower bound**. It cannot see off-chain signature leaks (published `personal_sign`, EIP-712 signatures, shared PSBTs), cross-chain private-key reuse, or keys already broken but not yet spent.
+- BIP-360 would add a new output type (discussed as P2QRH, currently specified as P2MR) that hides spending conditions; BIP-361 proposes a multi-year transition away from vulnerable outputs. Neither is an active rule.
+- Early P2PK mining rewards, including coins widely attributed to Satoshi Nakamoto, have had their public keys on-chain since 2009–10.
 
 ## Pages
 

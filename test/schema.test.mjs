@@ -42,7 +42,7 @@ for (const t of locales) for (const topic of ['', 'ethereum', 'solana', 'taproot
     assert.equal(app.operatingSystem, 'Any');
     assert.equal(app.applicationCategory, 'SecurityApplication');
     assert.equal(app.isAccessibleForFree, true);
-    assert.equal(t.faq.items.length, 16);
+    assert.equal(t.faq.items.length, 21);
     const section = html.match(/<section[^>]+id="faq"[\s\S]*?<\/section>/)[0];
     const entries = [...section.matchAll(/<details><summary>(.*?)<\/summary>([\s\S]*?)<\/details>/g)];
     assert.equal(entries.length, t.faq.items.length);
@@ -58,9 +58,7 @@ for (const t of locales) for (const topic of ['', 'ethereum', 'solana', 'taproot
         for (const part of parts) assert.ok(body.includes(escape(part)));
       }
     });
-    const comparison = entries.find((_, i) => t.faq.items[i].a.includes('\n|'));
     const chart = entries.find((_, i) => t.faq.items[i].exposureChart);
-    assert.match(comparison[2], /<th scope="col">/);
     assert.match(chart[2], /<figcaption>[^<]*2026-10-11/);
     assert.equal((chart[2].match(/<rect /g) || []).length, 6);
   });
