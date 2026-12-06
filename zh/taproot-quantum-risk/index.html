@@ -122,8 +122,7 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
       <div class="composition"><p class="eyebrow">这些 BTC 为什么会暴露？</p><ul class="reason-list"><li><span>收款时公钥就已公开</span><span class="legend-value">1,904,698 BTC · 26.5%</span>
       <span class="reason-track" aria-hidden="true"><i style="width:26.502%"></i></span></li><li><span>此前花费时公开了公钥</span><span class="legend-value">5,282,243 BTC · 73.5%</span>
       <span class="reason-track" aria-hidden="true"><i style="width:73.498%"></i></span></li></ul><p class="fine">这个数字既包括直接付给公钥的早期挖矿收益（包括常被归于中本聪的 2009–10 年那批币），也包括花过一次后仍在复用的普通地址。</p></div>
-      <p class="fine">数值为估算值，并非实时账本统计。 · <a href="https://bitcoinyears.com/">Bitcoin Years, from Bitview data</a> · <time datetime="2026-12-05">2026-12-05</time> <button type="button" class="copy-btn" data-citation data-copied="已复制" hidden>复制引用</button> <span role="status" data-copy-status></span></p>
-      <p class="fine" data-citation-text tabindex="-1" hidden>截至 2026-12-05，比特币量子风险敞口为 7,186,941 BTC（占流通量的 35.7%）。来源：BTC Quantum Radar（https://btcquantumradar.com） · Bitcoin Years, from Bitview data (https://bitcoinyears.com/)</p>
+      <p class="fine dash-source"><span class="source-full">数值为估算值，并非实时账本统计。 · </span><span class="source-short">数据 from </span><a href="https://bitcoinyears.com/" target="_blank" rel="noopener">Bitcoin Years<span class="source-full">, from Bitview data</span></a><span class="source-full"> · </span><span class="source-short">, </span><time datetime="2026-12-05">2026-12-05</time></p>
     </div>
   </section>
 
@@ -202,31 +201,66 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
     <h2 class="section-title" id="news-title">官方相关进展</h2>
     <p class="section-sub">只收录项目方发布的公告、提案和研究报告，每条都附原文。</p>
     <ol class="news-list"><li class="news-item">
-        <span class="news-avatar" aria-hidden="true"><img src="../../assets/logo.svg" alt="" width="52" height="52" loading="lazy"></span>
+        <span class="news-avatar" aria-hidden="true">O</span>
         <article class="news-bubble brut rounded-2xl bg-card">
-          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-12-06" data-news-date>2026年12月6日</time><a class="news-link" href="#faq">BTC Quantum Radar · 查看详情 <span aria-hidden="true">→</span></a></div>
-          <p class="news-text">常见问题已在七个语种中全部改成大白话，直接回答大家真正会搜的问题：Taproot 与 bc1p、bc1q 的区别，Ledger、MetaMask，地址复用，以及中本聪时期的早期币。</p>
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-12-05" data-news-date>2026年12月5日</time><a class="news-link" href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">查看 OpenAI / Anthropic 原文 <span aria-hidden="true">→</span></a></div>
+          <p class="news-text">OpenAI 与 Anthropic 发表联合声明：两家各自发现了影响在用密码学的弱点，与近期的格密码论文无关，也不影响 NIST 的后量子标准。两家评估认为没有即时威胁，并把自家的后量子迁移提前到 2027 年上半年。</p>
         </article>
       </li>
 <li class="news-item">
-        <span class="news-avatar" aria-hidden="true"><img src="../../assets/logo.svg" alt="" width="52" height="52" loading="lazy"></span>
+        <span class="news-avatar" aria-hidden="true">B</span>
         <article class="news-bubble brut rounded-2xl bg-card">
-          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-12-06" data-news-date>2026年12月6日</time><a class="news-link" href="../../zh/taproot-quantum-risk/taproot-quantum-risk/">BTC Quantum Radar · 查看详情 <span aria-hidden="true">→</span></a></div>
-          <p class="news-text">Taproot、以太坊和 Solana检查器现在都有各语种的独立页面，分别说明这类地址会公开什么。</p>
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-12-03" data-news-date>2026年12月3日</time><a class="news-link" href="https://cryptonews.com/news/bitcoin-core-devs-post-quantum-proposals-january-2027/" target="_blank" rel="noopener">查看 Bitcoin Core developers 原文 <span aria-hidden="true">→</span></a></div>
+          <p class="news-text">九位比特币核心开发者，包括 Pieter Wuille 和 Matt Corallo，将后量子签名列为最高优先级，承诺在 2027 年 1 月底前拿出提案草案：一套抗量子签名方案、它在比特币脚本中的用法，以及至少一种新输出类型。他们以个人身份签署，并声明不知悉任何具体攻击。</p>
         </article>
       </li>
 <li class="news-item">
         <span class="news-avatar" aria-hidden="true">C</span>
         <article class="news-bubble brut rounded-2xl bg-card">
-          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-10-11" data-news-date>2026年10月11日</time><a class="news-link" href="https://chainquery.com/reports/data/quantum_exposure.json" target="_blank" rel="noopener">查看 ChainQuery 原文 <span aria-hidden="true">→</span></a></div>
-          <p class="news-text">10 月快照统计到 710 万枚 BTC，分布在 1400 万个地址上。一次解析修正补回了此前漏算的早期 P2PK 挖矿收益。</p>
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-12-03" data-news-date>2026年12月3日</time><a class="news-link" href="https://cointicker.com/coinbase-declares-code-red-on-post-quantum-security-following-bitcoin-core-roadmap/" target="_blank" rel="noopener">查看 Coinbase / Cloudflare 原文 <span aria-hidden="true">→</span></a></div>
+          <p class="news-text">Coinbase 首席执行官宣布全公司进入「红色警戒」，把后量子安全列为其托管业务的最高优先级，同时声明不存在即时威胁。Cloudflare 把实现全面后量子的目标从 2029 年提前到 2027 年。</p>
         </article>
-      </li></ol><details class="news-more"><summary class="btn"><span class="news-closed-label">显示全部 4 条</span><span class="news-open-label">收起</span> <span class="news-chev" aria-hidden="true">↓</span></summary>
+      </li></ol><details class="news-more"><summary class="btn"><span class="news-closed-label">显示全部 9 条</span><span class="news-open-label">收起</span> <span class="news-chev" aria-hidden="true">↓</span></summary>
 <ol class="news-list" start="4"><li class="news-item">
+        <span class="news-avatar" aria-hidden="true">O</span>
+        <article class="news-bubble brut rounded-2xl bg-card">
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-12-02" data-news-date>2026年12月2日</time><a class="news-link" href="https://complexdiscovery.com/nsa-cisa-and-the-white-house-cyber-office-say-ai-firms-disclosed-discoveries-affecting-some-cryptography-in-use/" target="_blank" rel="noopener">查看 ONCD / NSA / CISA 原文 <span aria-hidden="true">→</span></a></div>
+          <p class="news-text">白宫网络主任办公室、NSA 与 CISA 表示，美国 AI 公司已披露影响部分在用密码学的发现，评估为不构成即时、广泛的威胁。NSA 要求国家安全系统运营方立即加速后量子迁移，八家科技公司表态支持尽快迁移到 NIST 标准。</p>
+        </article>
+      </li>
+<li class="news-item">
+        <span class="news-avatar" aria-hidden="true">Q</span>
+        <article class="news-bubble brut rounded-2xl bg-card">
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-12-02" data-news-date>2026年12月2日</time><a class="news-link" href="https://forklog.com/en/quantinuum-demonstrates-fault-tolerant-quantum-computing-with-nvidia-gpus/" target="_blank" rel="noopener">查看 Quantinuum 原文 <span aria-hidden="true">→</span></a></div>
+          <p class="news-text">Quantinuum 报告了首个由实时 GPU 解码引导的通用容错逻辑计算，在其 98 量子比特的 Helios 系统上以 8 个逻辑量子比特完成。该成果以预印本形式发表；其保真度离密码学相关机器的要求还很远。</p>
+        </article>
+      </li>
+<li class="news-item">
+        <span class="news-avatar" aria-hidden="true">N</span>
+        <article class="news-bubble brut rounded-2xl bg-card">
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-10-27" data-news-date>2026年10月27日</time><a class="news-link" href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener">查看 NIST 原文 <span aria-hidden="true">→</span></a></div>
+          <p class="news-text">NIST 定稿了 IR 8547，即其后量子标准迁移路线图。所有量子脆弱的公钥算法，不分密钥长度，2030 年后弃用、2035 年后禁用。该路线图落实的是 2026 年 6 月那份为联邦系统设定硬性迁移期限的行政命令。</p>
+        </article>
+      </li>
+<li class="news-item">
         <span class="news-avatar" aria-hidden="true">B</span>
         <article class="news-bubble brut rounded-2xl bg-card">
-          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-03-01" data-news-date>2026年3月1日</time><a class="news-link" href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki" target="_blank" rel="noopener">查看 Bitcoin BIPs 原文 <span aria-hidden="true">→</span></a></div>
-          <p class="news-text">BIP-361 提出用多年时间迁出脆弱输出；提案引用的数据是：超过 34% 的供应量，其公钥已经在链上公开。</p>
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-04-14" data-news-date>2026年4月14日</time><a class="news-link" href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki" target="_blank" rel="noopener">查看 Bitcoin BIPs 原文 <span aria-hidden="true">→</span></a></div>
+          <p class="news-text">BIP-361 已合并进比特币官方提案库。它提出用多年时间迁出脆弱输出、并最终停用旧式签名；提案引用的数据是：超过 34% 的供应量，其公钥已经在链上公开。</p>
+        </article>
+      </li>
+<li class="news-item">
+        <span class="news-avatar" aria-hidden="true">G</span>
+        <article class="news-bubble brut rounded-2xl bg-card">
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-03-30" data-news-date>2026年3月30日</time><a class="news-link" href="https://journals.aps.org/prxquantum/pdf/10.1103/j3xf-bw18" target="_blank" rel="noopener">查看 Google Quantum AI 原文 <span aria-hidden="true">→</span></a></div>
+          <p class="news-text">Google Quantum AI 发表了破解比特币 secp256k1 曲线的新资源估算：最多 1,200 个逻辑量子比特、不到 50 万个物理量子比特，运行时间以分钟计，约为此前估算的二十分之一。这样的机器尚不存在；这篇论文定的是门槛，不是日期。</p>
+        </article>
+      </li>
+<li class="news-item">
+        <span class="news-avatar" aria-hidden="true">B</span>
+        <article class="news-bubble brut rounded-2xl bg-card">
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-02-11" data-news-date>2026年2月11日</time><a class="news-link" href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" target="_blank" rel="noopener">查看 Bitcoin BIPs 原文 <span aria-hidden="true">→</span></a></div>
+          <p class="news-text">BIP-360 已合并进比特币官方提案库。它的 Pay-to-Merkle-Root（P2MR）输出类型类似 Taproot，但去掉了密钥路径花费，币在花出之前公钥不上链。它目前仍是草案，没有激活计划。</p>
         </article>
       </li></ol></details>
   </section>

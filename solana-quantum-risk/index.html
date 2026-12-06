@@ -122,8 +122,7 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
       <div class="composition"><p class="eyebrow">Why these coins are exposed</p><ul class="reason-list"><li><span>Public key visible from receipt</span><span class="legend-value">1,904,698 BTC · 26.5%</span>
       <span class="reason-track" aria-hidden="true"><i style="width:26.502%"></i></span></li><li><span>Public key revealed by an earlier spend</span><span class="legend-value">5,282,243 BTC · 73.5%</span>
       <span class="reason-track" aria-hidden="true"><i style="width:73.498%"></i></span></li></ul><p class="fine">This figure includes early mining rewards paid straight to a public key, including the 2009–10 coins widely attributed to Satoshi Nakamoto, and ordinary addresses reused after their first spend.</p></div>
-      <p class="fine">Figures are an estimate, not a real-time ledger count. · <a href="https://bitcoinyears.com/">Bitcoin Years, from Bitview data</a> · <time datetime="2026-12-05">2026-12-05</time> <button type="button" class="copy-btn" data-citation data-copied="Copied" hidden>Copy citation</button> <span role="status" data-copy-status></span></p>
-      <p class="fine" data-citation-text tabindex="-1" hidden>Bitcoin quantum exposure: 7,186,941 BTC (35.7% of circulating supply) as of 2026-12-05. Source: BTC Quantum Radar (https://btcquantumradar.com) · Bitcoin Years, from Bitview data (https://bitcoinyears.com/)</p>
+      <p class="fine dash-source"><span class="source-full">Figures are an estimate, not a real-time ledger count. · </span><span class="source-short">Data from </span><a href="https://bitcoinyears.com/" target="_blank" rel="noopener">Bitcoin Years<span class="source-full">, from Bitview data</span></a><span class="source-full"> · </span><span class="source-short">, </span><time datetime="2026-12-05">2026-12-05</time></p>
     </div>
   </section>
 
@@ -202,31 +201,66 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
     <h2 class="section-title" id="news-title">Updates from official sources</h2>
     <p class="section-sub">Project announcements, proposals and research reports, with links to the original sources.</p>
     <ol class="news-list"><li class="news-item">
-        <span class="news-avatar" aria-hidden="true"><img src="../assets/logo.svg" alt="" width="52" height="52" loading="lazy"></span>
+        <span class="news-avatar" aria-hidden="true">O</span>
         <article class="news-bubble brut rounded-2xl bg-card">
-          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-12-06" data-news-date>Dec 6, 2026</time><a class="news-link" href="#faq">BTC Quantum Radar · See the details <span aria-hidden="true">→</span></a></div>
-          <p class="news-text">The FAQ is now written in plain language in all seven languages. It answers what people actually search for, from Taproot and bc1p vs bc1q to Ledger, MetaMask, address reuse and Satoshi-era coins.</p>
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-12-05" data-news-date>Dec 5, 2026</time><a class="news-link" href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">Read more on OpenAI / Anthropic <span aria-hidden="true">→</span></a></div>
+          <p class="news-text">OpenAI and Anthropic said in a joint statement that each had found weaknesses affecting cryptography in use, unrelated to recent lattice papers and with no impact on NIST's post-quantum standards. They assessed no immediate threat and moved their own post-quantum migrations forward to the first half of 2027.</p>
         </article>
       </li>
 <li class="news-item">
-        <span class="news-avatar" aria-hidden="true"><img src="../assets/logo.svg" alt="" width="52" height="52" loading="lazy"></span>
+        <span class="news-avatar" aria-hidden="true">B</span>
         <article class="news-bubble brut rounded-2xl bg-card">
-          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-12-06" data-news-date>Dec 6, 2026</time><a class="news-link" href="../solana-quantum-risk/taproot-quantum-risk/">BTC Quantum Radar · See the details <span aria-hidden="true">→</span></a></div>
-          <p class="news-text">Taproot, Ethereum, and Solana checkers now have their own pages in every language, each explaining what that address type reveals.</p>
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-12-03" data-news-date>Dec 3, 2026</time><a class="news-link" href="https://cryptonews.com/news/bitcoin-core-devs-post-quantum-proposals-january-2027/" target="_blank" rel="noopener">Read more on Bitcoin Core developers <span aria-hidden="true">→</span></a></div>
+          <p class="news-text">Nine Bitcoin Core developers, including Pieter Wuille and Matt Corallo, made post-quantum signatures their top priority and committed to draft proposals by the end of January 2027: a quantum-resistant signature scheme, its use in Bitcoin Script, and at least one new output type. They signed as individuals and said they know of no concrete attack.</p>
         </article>
       </li>
 <li class="news-item">
         <span class="news-avatar" aria-hidden="true">C</span>
         <article class="news-bubble brut rounded-2xl bg-card">
-          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-10-11" data-news-date>Oct 11, 2026</time><a class="news-link" href="https://chainquery.com/reports/data/quantum_exposure.json" target="_blank" rel="noopener">Read more on ChainQuery <span aria-hidden="true">→</span></a></div>
-          <p class="news-text">The October snapshot counted 7.1 million BTC across 14 million addresses. A parser fix added early P2PK rewards that earlier counts had missed.</p>
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-12-03" data-news-date>Dec 3, 2026</time><a class="news-link" href="https://cointicker.com/coinbase-declares-code-red-on-post-quantum-security-following-bitcoin-core-roadmap/" target="_blank" rel="noopener">Read more on Coinbase / Cloudflare <span aria-hidden="true">→</span></a></div>
+          <p class="news-text">Coinbase's chief executive declared a company-wide 'Code Red' making post-quantum security the top priority for its custody business, while stating there is no immediate threat. Cloudflare moved its target for being fully post-quantum from 2029 to 2027.</p>
         </article>
-      </li></ol><details class="news-more"><summary class="btn"><span class="news-closed-label">Show all 4 updates</span><span class="news-open-label">Show fewer</span> <span class="news-chev" aria-hidden="true">↓</span></summary>
+      </li></ol><details class="news-more"><summary class="btn"><span class="news-closed-label">Show all 9 updates</span><span class="news-open-label">Show fewer</span> <span class="news-chev" aria-hidden="true">↓</span></summary>
 <ol class="news-list" start="4"><li class="news-item">
+        <span class="news-avatar" aria-hidden="true">O</span>
+        <article class="news-bubble brut rounded-2xl bg-card">
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-12-02" data-news-date>Dec 2, 2026</time><a class="news-link" href="https://complexdiscovery.com/nsa-cisa-and-the-white-house-cyber-office-say-ai-firms-disclosed-discoveries-affecting-some-cryptography-in-use/" target="_blank" rel="noopener">Read more on ONCD / NSA / CISA <span aria-hidden="true">→</span></a></div>
+          <p class="news-text">The White House cyber office, the NSA and CISA said US AI companies had disclosed discoveries affecting some cryptography now in use, assessed as no immediate and widespread threat. The NSA told national security system operators to accelerate post-quantum migration immediately, and eight technology companies backed moving to the NIST standards as soon as possible.</p>
+        </article>
+      </li>
+<li class="news-item">
+        <span class="news-avatar" aria-hidden="true">Q</span>
+        <article class="news-bubble brut rounded-2xl bg-card">
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-12-02" data-news-date>Dec 2, 2026</time><a class="news-link" href="https://forklog.com/en/quantinuum-demonstrates-fault-tolerant-quantum-computing-with-nvidia-gpus/" target="_blank" rel="noopener">Read more on Quantinuum <span aria-hidden="true">→</span></a></div>
+          <p class="news-text">Quantinuum reported the first universal fault-tolerant logical computation steered by real-time GPU decoding, run on its 98-qubit Helios system with eight logical qubits. The work was published as a preprint; fidelities are still far from what a cryptographically relevant machine needs.</p>
+        </article>
+      </li>
+<li class="news-item">
+        <span class="news-avatar" aria-hidden="true">N</span>
+        <article class="news-bubble brut rounded-2xl bg-card">
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-10-27" data-news-date>Oct 27, 2026</time><a class="news-link" href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener">Read more on NIST <span aria-hidden="true">→</span></a></div>
+          <p class="news-text">NIST finalized IR 8547, its transition roadmap for post-quantum standards. Every quantum-vulnerable public-key algorithm, at every key size, is deprecated after 2030 and disallowed after 2035. The roadmap implements the June 2026 executive order that set binding federal migration deadlines.</p>
+        </article>
+      </li>
+<li class="news-item">
         <span class="news-avatar" aria-hidden="true">B</span>
         <article class="news-bubble brut rounded-2xl bg-card">
-          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-03-01" data-news-date>Mar 1, 2026</time><a class="news-link" href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki" target="_blank" rel="noopener">Read more on Bitcoin BIPs <span aria-hidden="true">→</span></a></div>
-          <p class="news-text">BIP-361, which proposes a multi-year migration away from vulnerable outputs, cited more than 34% of supply with a public key already on-chain.</p>
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-04-14" data-news-date>Apr 14, 2026</time><a class="news-link" href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki" target="_blank" rel="noopener">Read more on Bitcoin BIPs <span aria-hidden="true">→</span></a></div>
+          <p class="news-text">BIP-361 was merged into the official Bitcoin proposals repository. It proposes a multi-year migration away from vulnerable outputs and an eventual retirement of legacy signatures, citing more than 34% of supply with a public key already on-chain.</p>
+        </article>
+      </li>
+<li class="news-item">
+        <span class="news-avatar" aria-hidden="true">G</span>
+        <article class="news-bubble brut rounded-2xl bg-card">
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-03-30" data-news-date>Mar 30, 2026</time><a class="news-link" href="https://journals.aps.org/prxquantum/pdf/10.1103/j3xf-bw18" target="_blank" rel="noopener">Read more on Google Quantum AI <span aria-hidden="true">→</span></a></div>
+          <p class="news-text">Google Quantum AI published new resource estimates for breaking Bitcoin's secp256k1 curve: at most 1,200 logical qubits and under 500,000 physical qubits, running in minutes. That is roughly a 20-fold cut from earlier estimates. No such machine exists; the paper sets the bar, not a date.</p>
+        </article>
+      </li>
+<li class="news-item">
+        <span class="news-avatar" aria-hidden="true">B</span>
+        <article class="news-bubble brut rounded-2xl bg-card">
+          <div class="news-meta"><span class="news-age" data-news-age hidden></span><time class="news-date" datetime="2026-02-11" data-news-date>Feb 11, 2026</time><a class="news-link" href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" target="_blank" rel="noopener">Read more on Bitcoin BIPs <span aria-hidden="true">→</span></a></div>
+          <p class="news-text">BIP-360 was merged into the official Bitcoin proposals repository. Its Pay-to-Merkle-Root (P2MR) output type works like Taproot but removes the key-path spend, so no public key sits on-chain before a coin moves. It remains a draft, with no activation plan.</p>
         </article>
       </li></ol></details>
   </section>

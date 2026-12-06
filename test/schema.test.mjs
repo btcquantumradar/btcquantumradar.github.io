@@ -30,9 +30,11 @@ for (const t of locales) for (const topic of ['', 'ethereum', 'solana', 'taproot
     assert.equal(page.url, html.match(/<link rel="canonical" href="([^"]+)"/)[1]);
     assert.equal(page.inLanguage, t.htmlLang);
     const snapshot = html.match(/data-asof="([^"]+)"/)[1];
-    const stats = [...html.matchAll(/class="stat-value">([^<]+)/g)];
-    const citation = html.match(/data-citation-text[^>]*>([^<]+)/)[1];
-    for (const value of [stats[0][1], stats[1][1], snapshot, 'https://btcquantumradar.com', 'Bitcoin Years, from Bitview data', 'https://bitcoinyears.com/']) assert.ok(citation.includes(value));
+    const source = html.match(/class="fine dash-source">(.*?)<\/p>/)[1];
+    assert.match(source, /href="https:\/\/bitcoinyears\.com\/" target="_blank" rel="noopener">Bitcoin Years/);
+    assert.ok(source.includes('from Bitview data') && source.includes(t.dash.source_short));
+    assert.ok(source.includes(`<time datetime="${snapshot}">${snapshot}</time>`));
+    assert.ok(!html.includes('data-citation'));
     assert.equal(page.dateModified, [t.contentModified, snapshot].sort().at(-1));
     const url = sitemap.split('<url>').find(s => s.includes(`<loc>${page.url}</loc>`));
     assert.ok(url.includes(`<lastmod>${page.dateModified}</lastmod>`));

@@ -109,9 +109,6 @@ function dashBlock(s, t) {
   const n = (value, options = {}) => new Intl.NumberFormat(t.htmlLang, options).format(value);
   const dollars = (value, compact = false) => n(value, { style: 'currency', currency: 'USD',
     ...(compact ? { notation: 'compact', maximumFractionDigits: 1 } : { maximumFractionDigits: 2 }) });
-  const btc = n(Math.round(s.total));
-  const share = n(s.share / 100, {style:'percent', maximumFractionDigits:1});
-  const citation = d.citation.replace('{btc}', btc).replace('{share}', share).replace('{date}', s.asOf).replace('{site}', SITE).replace('{credit}', `${CREDIT} (${PUBLISHER})`);
   const legend = Object.entries(s.groups).filter(([, amount]) => amount > 0).map(([key, amount]) => {
     const pct = amount / s.total;
     return `<li><span>${esc(d[key])}</span><span class="legend-value">${n(Math.round(amount))} BTC · ${n(pct, {style:'percent', maximumFractionDigits:1})}</span>
@@ -133,8 +130,7 @@ function dashBlock(s, t) {
       </div>
       <div class="stats">${card(d.btc_count, n(Math.round(s.total)) + ' BTC')}${card(d.pct, n(s.share / 100, {style:'percent', maximumFractionDigits:1}))}${card(d.address_count, n(s.addresses))}</div>
       <div class="composition"><p class="eyebrow">${esc(d.composition)}</p><ul class="reason-list">${legend}</ul><p class="fine">${esc(d.always_note)}</p></div>
-      <p class="fine">${esc(d.source)} · <a href="${PUBLISHER}">${CREDIT}</a> · <time datetime="${s.asOf}">${s.asOf}</time> <button type="button" class="copy-btn" data-citation data-copied="${esc(d.copied)}" hidden>${esc(d.copy_citation)}</button> <span role="status" data-copy-status></span></p>
-      <p class="fine" data-citation-text tabindex="-1" hidden>${esc(citation)}</p>
+      <p class="fine dash-source"><span class="source-full">${esc(d.source)} · </span><span class="source-short">${esc(d.source_short)} </span><a href="${PUBLISHER}" target="_blank" rel="noopener">Bitcoin Years<span class="source-full">, from Bitview data</span></a><span class="source-full"> · </span><span class="source-short">, </span><time datetime="${s.asOf}">${s.asOf}</time></p>
     </div>`;
 }
 
