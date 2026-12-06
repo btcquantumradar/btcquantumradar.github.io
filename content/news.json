@@ -2,6 +2,20 @@
   "items": [
     {
       "date": "2026-12-06",
+      "url": "https://chainquery.com/reports/quantum-exposure",
+      "source": "ChainQuery",
+      "text": {
+        "en": "ChainQuery's weekly rescan put exposed bitcoin at 7,185,508 BTC, 35.7% of supply. The total fell 38,088 BTC in a week as Taproot balances and reused SegWit balances shrank, partly because early coins moved to hashed addresses.",
+        "zh-Hans": "ChainQuery 每周重扫的新一期数据：已暴露的比特币为 7,185,508 枚，占供应量 35.7%。一周内总量减少 38,088 枚，Taproot 余额和被复用的 SegWit 余额都在收缩，部分原因是早期币正迁往哈希地址。",
+        "zh-Hant": "ChainQuery 每週重掃的新一期數據：已暴露的比特幣為 7,185,508 枚，佔供應量 35.7%。一週內總量減少 38,088 枚，Taproot 餘額和被複用的 SegWit 餘額都在收縮，部分原因是早期幣正遷往雜湊地址。",
+        "ja": "ChainQuery の週次再スキャンで、公開鍵が露出したビットコインは 7,185,508 BTC、供給量の 35.7% となりました。Taproot の残高と再利用された SegWit の残高が減り、初期のコインの一部がハッシュ化アドレスへ移ったため、総量は 1 週間で 38,088 BTC 減少しました。",
+        "ko": "ChainQuery의 주간 재스캔 결과, 공개키가 노출된 비트코인은 7,185,508 BTC로 전체 공급량의 35.7%였습니다. 탭루트 잔고와 재사용된 세그윗 잔고가 줄고 초기 코인 일부가 해시 주소로 이동하면서, 총량이 일주일 새 38,088 BTC 감소했습니다.",
+        "ru": "Еженедельное повторное сканирование ChainQuery показало 7 185 508 BTC с раскрытым открытым ключом, это 35,7% предложения. За неделю объём снизился на 38 088 BTC: сократились балансы Taproot и повторно используемые SegWit-адреса, отчасти из-за ухода ранних монет на хешированные адреса.",
+        "es": "El nuevo escaneo semanal de ChainQuery situó el bitcoin expuesto en 7.185.508 BTC, el 35,7% del suministro. El total cayó 38.088 BTC en una semana al reducirse los saldos Taproot y los saldos SegWit reutilizados, en parte porque monedas tempranas se movieron a direcciones con hash."
+      }
+    },
+    {
+      "date": "2026-12-06",
       "url": "#faq",
       "source": "BTC Quantum Radar",
       "avatar": "assets/logo.svg",
