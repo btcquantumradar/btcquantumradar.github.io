@@ -15,33 +15,87 @@
       }
     },
     {
-      "date": "2026-12-06",
-      "url": "#faq",
-      "source": "BTC Quantum Radar",
-      "avatar": "assets/logo.svg",
+      "date": "2026-12-05",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "source": "OpenAI / Anthropic",
       "text": {
-        "en": "The FAQ is now written in plain language in all seven languages. It answers what people actually search for, from Taproot and bc1p vs bc1q to Ledger, MetaMask, address reuse and Satoshi-era coins.",
-        "zh-Hans": "常见问题已在七个语种中全部改成大白话，直接回答大家真正会搜的问题：Taproot 与 bc1p、bc1q 的区别，Ledger、MetaMask，地址复用，以及中本聪时期的早期币。",
-        "zh-Hant": "常見問題已在七個語種中全部改成白話，直接回答大家真正會搜的問題：Taproot 與 bc1p、bc1q 的差別，Ledger、MetaMask，地址復用，以及中本聰時期的早期幣。",
-        "ja": "よくある質問を7言語すべてで平易な言葉に書き直しました。Taproot と bc1p・bc1q の違い、Ledger や MetaMask、アドレスの使い回し、サトシ期のコインなど、実際に検索される疑問に答えています。",
-        "ko": "자주 묻는 질문을 7개 언어 모두 쉬운 말로 다시 썼습니다. 탭루트와 bc1p·bc1q의 차이, Ledger와 MetaMask, 주소 재사용, 사토시 시기 코인처럼 실제로 검색되는 질문에 답합니다.",
-        "ru": "Раздел вопросов и ответов переписан простым языком на всех семи языках. Он отвечает на то, что люди действительно ищут: Taproot и разница между bc1p и bc1q, Ledger и MetaMask, повторное использование адресов, монеты эпохи Сатоши.",
-        "es": "Hemos reescrito las preguntas frecuentes en lenguaje sencillo en los siete idiomas. Responden a lo que la gente busca de verdad: Taproot y la diferencia entre bc1p y bc1q, Ledger y MetaMask, la reutilización de direcciones y las monedas de la época de Satoshi."
+        "en": "OpenAI and Anthropic said in a joint statement that each had found weaknesses affecting cryptography in use, unrelated to recent lattice papers and with no impact on NIST's post-quantum standards. They assessed no immediate threat and moved their own post-quantum migrations forward to the first half of 2027.",
+        "zh-Hans": "OpenAI 与 Anthropic 发表联合声明：两家各自发现了影响在用密码学的弱点，与近期的格密码论文无关，也不影响 NIST 的后量子标准。两家评估认为没有即时威胁，并把自家的后量子迁移提前到 2027 年上半年。",
+        "zh-Hant": "OpenAI 與 Anthropic 發表聯合聲明：兩家各自發現了影響在用密碼學的弱點，與近期的格密碼論文無關，也不影響 NIST 的後量子標準。兩家評估認為沒有即時威脅，並把自家的後量子遷移提前到 2027 年上半年。",
+        "ja": "OpenAI と Anthropic は共同声明で、それぞれが使用中の暗号に影響する弱点を発見したと述べました。最近の格子暗号の論文とは無関係で、NIST のポスト量子標準への影響はないとしています。即時の脅威はないと評価し、自社のポスト量子移行を 2027 年前半に前倒ししました。",
+        "ko": "OpenAI와 Anthropic은 공동 성명에서 각자 사용 중인 암호에 영향을 주는 약점을 발견했다고 밝혔습니다. 최근 격자 암호 논문과는 무관하며 NIST의 포스트 양자 표준에도 영향이 없다고 했습니다. 즉각적인 위협은 없다고 평가하고, 자사의 포스트 양자 전환을 2027년 상반기로 앞당겼습니다.",
+        "ru": "OpenAI и Anthropic в совместном заявлении сообщили, что каждая из компаний нашла слабости, затрагивающие используемую криптографию; они не связаны с недавними работами по решёткам и не влияют на постквантовые стандарты NIST. Немедленной угрозы, по их оценке, нет, а собственный постквантовый переход они перенесли на первую половину 2027 года.",
+        "es": "OpenAI y Anthropic dijeron en un comunicado conjunto que cada una había encontrado debilidades que afectan a la criptografía en uso, sin relación con los recientes trabajos sobre retículos y sin impacto en los estándares postcuánticos del NIST. Evaluaron que no hay una amenaza inmediata y adelantaron sus propias migraciones postcuánticas a la primera mitad de 2027."
       }
     },
     {
-      "date": "2026-12-06",
-      "url": "/taproot-quantum-risk/",
-      "source": "BTC Quantum Radar",
-      "avatar": "assets/logo.svg",
+      "date": "2026-12-03",
+      "url": "https://cryptonews.com/news/bitcoin-core-devs-post-quantum-proposals-january-2027/",
+      "source": "Bitcoin Core developers",
       "text": {
-        "en": "Taproot, Ethereum, and Solana checkers now have their own pages in every language, each explaining what that address type reveals.",
-        "zh-Hans": "Taproot、以太坊和 Solana检查器现在都有各语种的独立页面，分别说明这类地址会公开什么。",
-        "zh-Hant": "Taproot、以太坊和 Solana檢查器現在都有各語種的獨立頁面，分別說明這類地址會公開什麼。",
-        "ja": "Taproot、Ethereum、Solana のチェッカーに、各言語の専用ページができました。それぞれのアドレスが何を公開するかを説明しています。",
-        "ko": "탭루트, 이더리움, 솔라나 검사기에 언어별 전용 페이지가 생겼습니다. 각 주소 유형이 무엇을 드러내는지 설명합니다.",
-        "ru": "У проверок Taproot, Ethereum и Solana появились отдельные страницы на каждом языке. На них объясняется, что раскрывает каждый тип адреса.",
-        "es": "Los comprobadores de Taproot, Ethereum y Solana ya tienen páginas propias en cada idioma, con una explicación de lo que revela cada tipo de dirección."
+        "en": "Nine Bitcoin Core developers, including Pieter Wuille and Matt Corallo, made post-quantum signatures their top priority and committed to draft proposals by the end of January 2027: a quantum-resistant signature scheme, its use in Bitcoin Script, and at least one new output type. They signed as individuals and said they know of no concrete attack.",
+        "zh-Hans": "九位比特币核心开发者，包括 Pieter Wuille 和 Matt Corallo，将后量子签名列为最高优先级，承诺在 2027 年 1 月底前拿出提案草案：一套抗量子签名方案、它在比特币脚本中的用法，以及至少一种新输出类型。他们以个人身份签署，并声明不知悉任何具体攻击。",
+        "zh-Hant": "九位比特幣核心開發者，包括 Pieter Wuille 和 Matt Corallo，將後量子簽名列為最高優先級，承諾在 2027 年 1 月底前拿出提案草案：一套抗量子簽名方案、它在比特幣腳本中的用法，以及至少一種新輸出類型。他們以個人身份簽署，並聲明不知悉任何具體攻擊。",
+        "ja": "Pieter Wuille や Matt Corallo を含むビットコインコア開発者 9 人が、ポスト量子署名を最優先事項とし、2027 年 1 月末までに提案草案をまとめることを約束しました。耐量子署名方式、そのビットコインスクリプトでの利用、少なくとも 1 つの新しい出力タイプです。9 人は個人として署名し、具体的な攻撃は把握していないと述べています。",
+        "ko": "Pieter Wuille과 Matt Corallo를 포함한 비트코인 코어 개발자 9명이 포스트 양자 서명을 최우선 과제로 삼고, 2027년 1월 말까지 제안 초안을 내겠다고 약속했습니다. 양자 내성 서명 방식, 비트코인 스크립트에서의 활용, 최소 하나의 새 출력 유형이 포함됩니다. 이들은 개인 자격으로 서명했으며 구체적인 공격은 알지 못한다고 밝혔습니다.",
+        "ru": "Девять разработчиков Bitcoin Core, включая Питера Вуйле и Мэтта Коралло, назвали постквантовые подписи своим главным приоритетом и обязались подготовить проекты предложений к концу января 2027 года: схему подписи, устойчивую к квантовым атакам, её применение в Bitcoin Script и минимум один новый тип выходов. Они подписались как частные лица и заявили, что не знают ни о каких конкретных атаках.",
+        "es": "Nueve desarrolladores de Bitcoin Core, entre ellos Pieter Wuille y Matt Corallo, convirtieron las firmas postcuánticas en su máxima prioridad y se comprometieron a redactar propuestas antes de que acabe enero de 2027: un esquema de firma resistente a la computación cuántica, su uso en Bitcoin Script y al menos un nuevo tipo de salida. Firmaron a título individual y dijeron no conocer ningún ataque concreto."
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "url": "https://cointicker.com/coinbase-declares-code-red-on-post-quantum-security-following-bitcoin-core-roadmap/",
+      "source": "Coinbase / Cloudflare",
+      "text": {
+        "en": "Coinbase's chief executive declared a company-wide 'Code Red' making post-quantum security the top priority for its custody business, while stating there is no immediate threat. Cloudflare moved its target for being fully post-quantum from 2029 to 2027.",
+        "zh-Hans": "Coinbase 首席执行官宣布全公司进入「红色警戒」，把后量子安全列为其托管业务的最高优先级，同时声明不存在即时威胁。Cloudflare 把实现全面后量子的目标从 2029 年提前到 2027 年。",
+        "zh-Hant": "Coinbase 執行長宣布全公司進入「紅色警戒」，把後量子安全列為其託管業務的最高優先級，同時聲明不存在即時威脅。Cloudflare 把實現全面後量子的目標從 2029 年提前到 2027 年。",
+        "ja": "Coinbase の CEO は全社的な「コードレッド」を宣言し、ポスト量子セキュリティをカストディ事業の最優先事項としました。即時の脅威はないとも述べています。Cloudflare は完全なポスト量子化の目標を 2029 年から 2027 年に前倒ししました。",
+        "ko": "Coinbase CEO는 전사적인 '코드 레드'를 선언해 포스트 양자 보안을 수탁 사업의 최우선 과제로 삼았으며, 즉각적인 위협은 없다고 밝혔습니다. Cloudflare는 완전한 포스트 양자 전환 목표를 2029년에서 2027년으로 앞당겼습니다.",
+        "ru": "Глава Coinbase объявил общекорпоративный «красный код», сделав постквантовую безопасность главным приоритетом кастодиального бизнеса, и при этом заявил, что немедленной угрозы нет. Cloudflare перенесла цель полного перехода на постквантовую криптографию с 2029 на 2027 год.",
+        "es": "El consejero delegado de Coinbase declaró un «código rojo» en toda la empresa que convierte la seguridad postcuántica en la máxima prioridad de su negocio de custodia, afirmando a la vez que no hay una amenaza inmediata. Cloudflare adelantó su objetivo de ser totalmente postcuántica de 2029 a 2027."
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "url": "https://complexdiscovery.com/nsa-cisa-and-the-white-house-cyber-office-say-ai-firms-disclosed-discoveries-affecting-some-cryptography-in-use/",
+      "source": "ONCD / NSA / CISA",
+      "text": {
+        "en": "The White House cyber office, the NSA and CISA said US AI companies had disclosed discoveries affecting some cryptography now in use, assessed as no immediate and widespread threat. The NSA told national security system operators to accelerate post-quantum migration immediately, and eight technology companies backed moving to the NIST standards as soon as possible.",
+        "zh-Hans": "白宫网络主任办公室、NSA 与 CISA 表示，美国 AI 公司已披露影响部分在用密码学的发现，评估为不构成即时、广泛的威胁。NSA 要求国家安全系统运营方立即加速后量子迁移，八家科技公司表态支持尽快迁移到 NIST 标准。",
+        "zh-Hant": "白宮網路主任辦公室、NSA 與 CISA 表示，美國 AI 公司已披露影響部分在用密碼學的發現，評估為不構成即時、廣泛的威脅。NSA 要求國家安全系統營運方立即加速後量子遷移，八家科技公司表態支持盡快遷移到 NIST 標準。",
+        "ja": "ホワイトハウスのサイバー部門、NSA、CISA は、米国の AI 企業が現在使われている一部の暗号に影響する発見を開示したと発表しました。即時かつ広範な脅威ではないという評価です。NSA は国家安全保障システムの運用者にポスト量子移行の即時加速を求め、テクノロジー企業 8 社が NIST 標準への早期移行を支持しました。",
+        "ko": "백악관 사이버 부서, NSA, CISA는 미국 AI 기업들이 현재 사용 중인 일부 암호에 영향을 주는 발견을 공개했다고 밝혔습니다. 즉각적이고 광범위한 위협은 아니라는 평가입니다. NSA는 국가안보 시스템 운영자들에게 포스트 양자 전환을 즉시 가속하라고 요구했고, 기술 기업 8곳이 NIST 표준으로의 조기 전환을 지지했습니다.",
+        "ru": "Киберуправление Белого дома, АНБ и CISA заявили, что американские ИИ-компании раскрыли открытия, затрагивающие часть используемой сейчас криптографии; оценка: немедленной и широкомасштабной угрозы нет. АНБ потребовало от операторов систем национальной безопасности немедленно ускорить постквантовый переход, а восемь технологических компаний поддержали скорейший переход на стандарты NIST.",
+        "es": "La oficina cibernética de la Casa Blanca, la NSA y CISA dijeron que empresas estadounidenses de IA han revelado descubrimientos que afectan a parte de la criptografía en uso, sin que supongan una amenaza inmediata y generalizada. La NSA pidió a los operadores de sistemas de seguridad nacional acelerar de inmediato la migración postcuántica, y ocho empresas tecnológicas respaldaron pasar cuanto antes a los estándares del NIST."
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "url": "https://forklog.com/en/quantinuum-demonstrates-fault-tolerant-quantum-computing-with-nvidia-gpus/",
+      "source": "Quantinuum",
+      "text": {
+        "en": "Quantinuum reported the first universal fault-tolerant logical computation steered by real-time GPU decoding, run on its 98-qubit Helios system with eight logical qubits. The work was published as a preprint; fidelities are still far from what a cryptographically relevant machine needs.",
+        "zh-Hans": "Quantinuum 报告了首个由实时 GPU 解码引导的通用容错逻辑计算，在其 98 量子比特的 Helios 系统上以 8 个逻辑量子比特完成。该成果以预印本形式发表；其保真度离密码学相关机器的要求还很远。",
+        "zh-Hant": "Quantinuum 報告了首個由即時 GPU 解碼引導的通用容錯邏輯計算，在其 98 量子位元的 Helios 系統上以 8 個邏輯量子位元完成。該成果以預印本形式發表；其保真度離密碼學相關機器的要求還很遠。",
+        "ja": "Quantinuum は、リアルタイム GPU デコーディングで制御する初の汎用フォールトトレラント論理計算を、98 量子ビットの Helios で 8 論理量子ビットを用いて実施したと報告しました。成果はプレプリントとして公開されています。忠実度は、暗号に関わる規模の機械に必要な水準にはまだ遠く及びません。",
+        "ko": "Quantinuum이 실시간 GPU 디코딩으로 조종되는 최초의 범용 내결함성 논리 연산을 98큐비트 Helios 시스템에서 논리 큐비트 8개로 수행했다고 보고했습니다. 연구는 프리프린트로 공개됐으며, 충실도는 암호학적으로 의미 있는 기계에 필요한 수준과는 아직 거리가 멉니다.",
+        "ru": "Quantinuum сообщила о первом универсальном отказоустойчивом логическом вычислении под управлением GPU-декодирования в реальном времени: система Helios на 98 кубитов, восемь логических кубитов. Работа опубликована как препринт; точность пока далека от той, что нужна криптографически значимой машине.",
+        "es": "Quantinuum informó de la primera computación lógica universal tolerante a fallos guiada por decodificación GPU en tiempo real, ejecutada en su sistema Helios de 98 qubits con ocho qubits lógicos. El trabajo se publicó como prepublicación; la fidelidad aún está lejos de lo que necesita una máquina criptográficamente relevante."
+      }
+    },
+    {
+      "date": "2026-10-27",
+      "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "source": "NIST",
+      "text": {
+        "en": "NIST finalized IR 8547, its transition roadmap for post-quantum standards. Every quantum-vulnerable public-key algorithm, at every key size, is deprecated after 2030 and disallowed after 2035. The roadmap implements the June 2026 executive order that set binding federal migration deadlines.",
+        "zh-Hans": "NIST 定稿了 IR 8547，即其后量子标准迁移路线图。所有量子脆弱的公钥算法，不分密钥长度，2030 年后弃用、2035 年后禁用。该路线图落实的是 2026 年 6 月那份为联邦系统设定硬性迁移期限的行政命令。",
+        "zh-Hant": "NIST 定稿了 IR 8547，即其後量子標準遷移路線圖。所有量子脆弱的公開金鑰演算法，不分金鑰長度，2030 年後棄用、2035 年後禁用。該路線圖落實的是 2026 年 6 月那份為聯邦系統設定硬性遷移期限的行政命令。",
+        "ja": "NIST がポスト量子標準への移行ロードマップ IR 8547 を確定しました。量子に対して脆弱な公開鍵アルゴリズムは、鍵長を問わず 2030 年以降に非推奨、2035 年以降に禁止となります。このロードマップは、連邦システムに移行期限を課した 2026 年 6 月の大統領令を実施するものです。",
+        "ko": "NIST가 포스트 양자 표준 전환 로드맵인 IR 8547을 확정했습니다. 양자에 취약한 모든 공개키 알고리즘은 키 길이와 관계없이 2030년 이후 사용 중단 권고, 2035년 이후 금지됩니다. 이 로드맵은 연방 시스템에 전환 기한을 정한 2026년 6월 행정명령을 이행하는 것입니다.",
+        "ru": "NIST утвердил IR 8547, дорожную карту перехода на постквантовые стандарты. Все уязвимые к квантовым атакам алгоритмы с открытым ключом, при любой длине ключа, выводятся из обращения после 2030 года и запрещаются после 2035 года. Документ реализует июньский указ 2026 года, задавший обязательные сроки миграции для федеральных систем.",
+        "es": "NIST finalizó IR 8547, su hoja de ruta de transición a los estándares postcuánticos. Todo algoritmo de clave pública vulnerable a la computación cuántica, sea cual sea el tamaño de clave, quedará obsoleto después de 2030 y prohibido después de 2035. La hoja de ruta aplica la orden ejecutiva de junio de 2026 que fijó plazos vinculantes de migración para los sistemas federales."
       }
     },
     {
@@ -59,17 +113,45 @@
       }
     },
     {
-      "date": "2026-03-01",
+      "date": "2026-04-14",
       "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
       "source": "Bitcoin BIPs",
       "text": {
-        "en": "BIP-361, which proposes a multi-year migration away from vulnerable outputs, cited more than 34% of supply with a public key already on-chain.",
-        "zh-Hans": "BIP-361 提出用多年时间迁出脆弱输出；提案引用的数据是：超过 34% 的供应量，其公钥已经在链上公开。",
-        "zh-Hant": "BIP-361 提出用多年時間遷出脆弱輸出；提案引用的數據是：超過 34% 的供應量，其公鑰已經在鏈上公開。",
-        "ja": "脆弱な出力からの多年移行を提案する BIP-361 は、供給量の34%超で公開鍵がすでにオンチェーンにあると引用しています。",
-        "ko": "취약한 출력에서 수년에 걸쳐 이전하는 방안을 제안한 BIP-361은 공급량의 34% 이상에서 공개키가 이미 온체인에 있다고 인용합니다.",
-        "ru": "BIP-361, предлагающий многолетний переход с уязвимых выходов, ссылается на более 34% предложения с уже опубликованным в блокчейне открытым ключом.",
-        "es": "BIP-361, que propone una migración de varios años desde las salidas vulnerables, cita más del 34% del suministro con la clave pública ya en la cadena."
+        "en": "BIP-361 was merged into the official Bitcoin proposals repository. It proposes a multi-year migration away from vulnerable outputs and an eventual retirement of legacy signatures, citing more than 34% of supply with a public key already on-chain.",
+        "zh-Hans": "BIP-361 已合并进比特币官方提案库。它提出用多年时间迁出脆弱输出、并最终停用旧式签名；提案引用的数据是：超过 34% 的供应量，其公钥已经在链上公开。",
+        "zh-Hant": "BIP-361 已合併進比特幣官方提案庫。它提出用多年時間遷出脆弱輸出、並最終停用舊式簽名；提案引用的數據是：超過 34% 的供應量，其公鑰已經在鏈上公開。",
+        "ja": "BIP-361 がビットコインの公式提案リポジトリにマージされました。脆弱な出力からの多年移行と、旧式署名の最終的な廃止を提案しており、供給量の34%超で公開鍵がすでにオンチェーンにあると引用しています。",
+        "ko": "BIP-361이 비트코인 공식 제안 저장소에 병합됐습니다. 취약한 출력에서 수년에 걸쳐 이전하고 구형 서명을 최종적으로 폐기하는 방안을 제안하며, 공급량의 34% 이상에서 공개키가 이미 온체인에 있다고 인용합니다.",
+        "ru": "BIP-361 включён в официальный репозиторий предложений Bitcoin. Он предлагает многолетний переход с уязвимых выходов и последующий вывод из обращения устаревших подписей, ссылаясь на более чем 34% предложения с уже опубликованным в блокчейне открытым ключом.",
+        "es": "BIP-361 se incorporó al repositorio oficial de propuestas de Bitcoin. Propone una migración de varios años desde las salidas vulnerables y la retirada final de las firmas heredadas, citando más del 34% del suministro con la clave pública ya en la cadena."
+      }
+    },
+    {
+      "date": "2026-03-30",
+      "url": "https://journals.aps.org/prxquantum/pdf/10.1103/j3xf-bw18",
+      "source": "Google Quantum AI",
+      "text": {
+        "en": "Google Quantum AI published new resource estimates for breaking Bitcoin's secp256k1 curve: at most 1,200 logical qubits and under 500,000 physical qubits, running in minutes. That is roughly a 20-fold cut from earlier estimates. No such machine exists; the paper sets the bar, not a date.",
+        "zh-Hans": "Google Quantum AI 发表了破解比特币 secp256k1 曲线的新资源估算：最多 1,200 个逻辑量子比特、不到 50 万个物理量子比特，运行时间以分钟计，约为此前估算的二十分之一。这样的机器尚不存在；这篇论文定的是门槛，不是日期。",
+        "zh-Hant": "Google Quantum AI 發表了破解比特幣 secp256k1 曲線的新資源估算：最多 1,200 個邏輯量子位元、不到 50 萬個物理量子位元，運行時間以分鐘計，約為此前估算的二十分之一。這樣的機器尚不存在；這篇論文定的是門檻，不是日期。",
+        "ja": "Google Quantum AI が、ビットコインの secp256k1 曲線を解くための新しいリソース見積もりを発表しました。最大で論理量子ビット 1,200 個、物理量子ビット 50 万個未満、実行時間は数分で、従来の見積もりの約 20 分の 1 です。そのような機械はまだ存在しません。この論文が示すのは到達すべき水準であり、日付ではありません。",
+        "ko": "Google Quantum AI가 비트코인의 secp256k1 곡선을 깨기 위한 새 리소스 추정치를 발표했습니다. 논리 큐비트 최대 1,200개, 물리 큐비트 50만 개 미만, 실행 시간 수 분으로, 기존 추정치의 약 20분의 1입니다. 그런 기계는 아직 존재하지 않습니다. 이 논문이 정하는 것은 날짜가 아니라 문턱입니다.",
+        "ru": "Google Quantum AI опубликовала новые оценки ресурсов для взлома кривой secp256k1, на которой работает Bitcoin: не более 1 200 логических кубитов и менее 500 000 физических, со временем работы в минутах. Это примерно в 20 раз меньше прежних оценок. Такой машины пока не существует: работа задаёт планку, а не дату.",
+        "es": "Google Quantum AI publicó nuevas estimaciones de recursos para romper la curva secp256k1 de Bitcoin: como máximo 1.200 qubits lógicos y menos de 500.000 qubits físicos, con una ejecución de minutos. Es una reducción de unas 20 veces frente a estimaciones anteriores. Esa máquina aún no existe; el trabajo marca el listón, no una fecha."
+      }
+    },
+    {
+      "date": "2026-02-11",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+      "source": "Bitcoin BIPs",
+      "text": {
+        "en": "BIP-360 was merged into the official Bitcoin proposals repository. Its Pay-to-Merkle-Root (P2MR) output type works like Taproot but removes the key-path spend, so no public key sits on-chain before a coin moves. It remains a draft, with no activation plan.",
+        "zh-Hans": "BIP-360 已合并进比特币官方提案库。它的 Pay-to-Merkle-Root（P2MR）输出类型类似 Taproot，但去掉了密钥路径花费，币在花出之前公钥不上链。它目前仍是草案，没有激活计划。",
+        "zh-Hant": "BIP-360 已合併進比特幣官方提案庫。它的 Pay-to-Merkle-Root（P2MR）輸出類型類似 Taproot，但去掉了金鑰路徑花費，幣在花出之前公鑰不上鏈。它目前仍是草案，沒有啟用計劃。",
+        "ja": "BIP-360 がビットコインの公式提案リポジトリにマージされました。Pay-to-Merkle-Root（P2MR）出力は Taproot に似ていますが鍵パスの使用を取り除き、コインが動くまで公開鍵がオンチェーンに現れません。現在もドラフトで、有効化の計画はありません。",
+        "ko": "BIP-360이 비트코인 공식 제안 저장소에 병합됐습니다. Pay-to-Merkle-Root(P2MR) 출력 유형은 탭루트와 비슷하지만 키 경로 사용을 제거해, 코인이 이동하기 전까지 공개키가 온체인에 나타나지 않습니다. 아직 초안이며 활성화 계획은 없습니다.",
+        "ru": "BIP-360 включён в официальный репозиторий предложений Bitcoin. Тип выходов Pay-to-Merkle-Root (P2MR) похож на Taproot, но убирает трату по ключевому пути, поэтому открытый ключ не появляется в блокчейне, пока монета не двинется. Статус по-прежнему черновик, плана активации нет.",
+        "es": "BIP-360 se incorporó al repositorio oficial de propuestas de Bitcoin. Su tipo de salida Pay-to-Merkle-Root (P2MR) funciona como Taproot pero elimina el gasto por ruta de clave, así que ninguna clave pública queda en la cadena antes de que la moneda se mueva. Sigue siendo un borrador, sin plan de activación."
       }
     }
   ]
