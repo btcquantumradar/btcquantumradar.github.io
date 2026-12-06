@@ -4,6 +4,7 @@
       "date": "2026-12-05",
       "url": "https://www.anthropic.com/news/joint-statement-cryptography",
       "source": "OpenAI / Anthropic",
+      "avatar": "assets/avatars/openai.png",
       "text": {
         "en": "OpenAI and Anthropic said in a joint statement that each had found weaknesses affecting cryptography in use, unrelated to recent lattice papers and with no impact on NIST's post-quantum standards. They assessed no immediate threat and moved their own post-quantum migrations forward to the first half of 2027.",
         "zh-Hans": "OpenAI 与 Anthropic 发表联合声明：两家各自发现了影响在用密码学的弱点，与近期的格密码论文无关，也不影响 NIST 的后量子标准。两家评估认为没有即时威胁，并把自家的后量子迁移提前到 2027 年上半年。",
@@ -18,6 +19,7 @@
       "date": "2026-12-03",
       "url": "https://cryptonews.com/news/bitcoin-core-devs-post-quantum-proposals-january-2027/",
       "source": "Bitcoin Core developers",
+      "avatar": "assets/bitcoin-coin.svg",
       "text": {
         "en": "Nine Bitcoin Core developers, including Pieter Wuille and Matt Corallo, made post-quantum signatures their top priority and committed to draft proposals by the end of January 2027: a quantum-resistant signature scheme, its use in Bitcoin Script, and at least one new output type. They signed as individuals and said they know of no concrete attack.",
         "zh-Hans": "九位比特币核心开发者，包括 Pieter Wuille 和 Matt Corallo，将后量子签名列为最高优先级，承诺在 2027 年 1 月底前拿出提案草案：一套抗量子签名方案、它在比特币脚本中的用法，以及至少一种新输出类型。他们以个人身份签署，并声明不知悉任何具体攻击。",
@@ -32,6 +34,7 @@
       "date": "2026-12-03",
       "url": "https://cointicker.com/coinbase-declares-code-red-on-post-quantum-security-following-bitcoin-core-roadmap/",
       "source": "Coinbase / Cloudflare",
+      "avatar": "assets/avatars/coinbase.png",
       "text": {
         "en": "Coinbase's chief executive declared a company-wide 'Code Red' making post-quantum security the top priority for its custody business, while stating there is no immediate threat. Cloudflare moved its target for being fully post-quantum from 2029 to 2027.",
         "zh-Hans": "Coinbase 首席执行官宣布全公司进入「红色警戒」，把后量子安全列为其托管业务的最高优先级，同时声明不存在即时威胁。Cloudflare 把实现全面后量子的目标从 2029 年提前到 2027 年。",
@@ -46,6 +49,7 @@
       "date": "2026-12-02",
       "url": "https://complexdiscovery.com/nsa-cisa-and-the-white-house-cyber-office-say-ai-firms-disclosed-discoveries-affecting-some-cryptography-in-use/",
       "source": "ONCD / NSA / CISA",
+      "avatar": "assets/avatars/cisa.png",
       "text": {
         "en": "The White House cyber office, the NSA and CISA said US AI companies had disclosed discoveries affecting some cryptography now in use, assessed as no immediate and widespread threat. The NSA told national security system operators to accelerate post-quantum migration immediately, and eight technology companies backed moving to the NIST standards as soon as possible.",
         "zh-Hans": "白宫网络主任办公室、NSA 与 CISA 表示，美国 AI 公司已披露影响部分在用密码学的发现，评估为不构成即时、广泛的威胁。NSA 要求国家安全系统运营方立即加速后量子迁移，八家科技公司表态支持尽快迁移到 NIST 标准。",
@@ -60,6 +64,7 @@
       "date": "2026-12-02",
       "url": "https://forklog.com/en/quantinuum-demonstrates-fault-tolerant-quantum-computing-with-nvidia-gpus/",
       "source": "Quantinuum",
+      "avatar": "assets/avatars/quantinuum.png",
       "text": {
         "en": "Quantinuum reported the first universal fault-tolerant logical computation steered by real-time GPU decoding, run on its 98-qubit Helios system with eight logical qubits. The work was published as a preprint; fidelities are still far from what a cryptographically relevant machine needs.",
         "zh-Hans": "Quantinuum 报告了首个由实时 GPU 解码引导的通用容错逻辑计算，在其 98 量子比特的 Helios 系统上以 8 个逻辑量子比特完成。该成果以预印本形式发表；其保真度离密码学相关机器的要求还很远。",
@@ -74,6 +79,7 @@
       "date": "2026-10-27",
       "url": "https://csrc.nist.gov/pubs/ir/8547/final",
       "source": "NIST",
+      "avatar": "assets/avatars/nist.png",
       "text": {
         "en": "NIST finalized IR 8547, its transition roadmap for post-quantum standards. Every quantum-vulnerable public-key algorithm, at every key size, is deprecated after 2030 and disallowed after 2035. The roadmap implements the June 2026 executive order that set binding federal migration deadlines.",
         "zh-Hans": "NIST 定稿了 IR 8547，即其后量子标准迁移路线图。所有量子脆弱的公钥算法，不分密钥长度，2030 年后弃用、2035 年后禁用。该路线图落实的是 2026 年 6 月那份为联邦系统设定硬性迁移期限的行政命令。",
@@ -88,6 +94,7 @@
       "date": "2026-04-14",
       "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
       "source": "Bitcoin BIPs",
+      "avatar": "assets/bitcoin-coin.svg",
       "text": {
         "en": "BIP-361 was merged into the official Bitcoin proposals repository. It proposes a multi-year migration away from vulnerable outputs and an eventual retirement of legacy signatures, citing more than 34% of supply with a public key already on-chain.",
         "zh-Hans": "BIP-361 已合并进比特币官方提案库。它提出用多年时间迁出脆弱输出、并最终停用旧式签名；提案引用的数据是：超过 34% 的供应量，其公钥已经在链上公开。",
@@ -102,6 +109,7 @@
       "date": "2026-03-30",
       "url": "https://journals.aps.org/prxquantum/pdf/10.1103/j3xf-bw18",
       "source": "Google Quantum AI",
+      "avatar": "assets/avatars/google.png",
       "text": {
         "en": "Google Quantum AI published new resource estimates for breaking Bitcoin's secp256k1 curve: at most 1,200 logical qubits and under 500,000 physical qubits, running in minutes. That is roughly a 20-fold cut from earlier estimates. No such machine exists; the paper sets the bar, not a date.",
         "zh-Hans": "Google Quantum AI 发表了破解比特币 secp256k1 曲线的新资源估算：最多 1,200 个逻辑量子比特、不到 50 万个物理量子比特，运行时间以分钟计，约为此前估算的二十分之一。这样的机器尚不存在；这篇论文定的是门槛，不是日期。",
@@ -116,6 +124,7 @@
       "date": "2026-02-11",
       "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
       "source": "Bitcoin BIPs",
+      "avatar": "assets/bitcoin-coin.svg",
       "text": {
         "en": "BIP-360 was merged into the official Bitcoin proposals repository. Its Pay-to-Merkle-Root (P2MR) output type works like Taproot but removes the key-path spend, so no public key sits on-chain before a coin moves. It remains a draft, with no activation plan.",
         "zh-Hans": "BIP-360 已合并进比特币官方提案库。它的 Pay-to-Merkle-Root（P2MR）输出类型类似 Taproot，但去掉了密钥路径花费，币在花出之前公钥不上链。它目前仍是草案，没有激活计划。",
