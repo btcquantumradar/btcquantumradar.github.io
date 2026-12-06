@@ -98,7 +98,7 @@
   },
   "news": {
     "title": "官方相关进展",
-    "sub": "只收录项目方发布的公告、提案和研究报告，每条都附原文。",
+    "sub": "只收录项目方发布的公告、提案和研究报告",
     "read": "查看 {source} 原文",
     "detail": "查看详情",
     "show_all": "显示全部 {n} 条",
@@ -128,7 +128,7 @@
     "example": "载入示例",
     "clear": "清空",
     "import": "导入 CSV",
-    "export": "导出 CSV",
+    "export": "导出结果",
     "progress": "正在查询公共节点……",
     "unrecognized": "无法识别的地址：不是有效的比特币、以太坊、BNB Smart Chain或索拉纳地址。",
     "too_many": "一次最多检查 {n} 个地址。",
@@ -435,5 +435,69 @@
   "errors": {
     "invalid_address": "这不是该链上的合法地址。",
     "network": "查询失败。公共节点可能正在限流，请稍后重试。"
+  },
+  "threat": {
+    "index": "全网威胁指数",
+    "eyebrow": "全网量子威胁等级",
+    "title": "比特币量子威胁指数",
+    "description": "比特币距离被量子计算机攻破还有多远？五个维度合成一个 0–10 的威胁等级，并标明评估日期与资料来源。",
+    "sub": "整个比特币网络离被量子计算机攻破还有多远？",
+    "levelLabel": "当前全网威胁等级",
+    "meaningTitle": "这对你意味着什么？",
+    "meaning": "目前没有量子计算机能破解比特币私钥。但公钥已经公开的地址（约 {btc} BTC）会是第一批目标，建议尽早把资金转移到从未花费过的新地址。",
+    "bandsTitle": "风险等级说明",
+    "bandsSub": "10 级刻度，分为五个颜色区间。",
+    "bands": {
+      "safe": {
+        "range": "L0–L2",
+        "name": "安全",
+        "copy": "量子计算机远未达到破解 ECDSA 的能力。"
+      },
+      "watch": {
+        "range": "L3–L4",
+        "name": "警戒",
+        "copy": "技术持续推进，建议开始了解迁移方案。"
+      },
+      "alert": {
+        "range": "L5–L6",
+        "name": "警戒",
+        "copy": "关键指标逼近门槛，暴露地址应尽快转移。"
+      },
+      "high": {
+        "range": "L7–L8",
+        "name": "高危",
+        "copy": "已出现小规模实证，暴露公钥面临现实威胁。"
+      },
+      "critical": {
+        "range": "L9–L10",
+        "name": "临界",
+        "copy": "可在可行时间内破解单个密钥，网络进入紧急状态。"
+      }
+    },
+    "dimsTitle": "五个监测维度",
+    "dimsSub": "每个维度 0–100，代表距离“破解比特币密钥”所需能力的进度。",
+    "howTitle": "如何计算？",
+    "sourcesTitle": "资料来源",
+    "sourcesSub": "评估依据以下资料。",
+    "disclaimer": "不构成投资建议。",
+    "cardLink": "查看五维雷达与等级说明",
+    "ui": {
+      "score": "综合分",
+      "quarter": "上季度",
+      "year": "去年同期",
+      "current": "当前值",
+      "target": "目标值",
+      "verified": "已核实",
+      "draft": "草案",
+      "high": "高置信度",
+      "medium": "中等置信度",
+      "evidence": "依据与历史记录",
+      "updated": "更新日期",
+      "assessed": "评估日期",
+      "changes": "修订记录",
+      "date": "日期",
+      "points": "评分",
+      "measurement": "指标值"
+    }
   }
 }

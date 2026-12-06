@@ -177,7 +177,7 @@ export const DICT = {
     "example": "载入示例",
     "clear": "清空",
     "import": "导入 CSV",
-    "export": "导出 CSV",
+    "export": "导出结果",
     "progress": "正在查询公共节点……",
     "unrecognized": "无法识别的地址：不是有效的比特币、以太坊、BNB Smart Chain或索拉纳地址。",
     "too_many": "一次最多检查 {n} 个地址。",

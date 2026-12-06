@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="{{htmlLang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.description}}">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{root}}favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="{{root}}assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="{{root}}assets/fonts.css">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" title="Sitemap">
+<link rel="canonical" href="{{site.base}}{{path}}">
+{{hreflang}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BTC Quantum Radar">
+<meta property="og:title" content="{{meta.title}}">
+<meta property="og:description" content="{{meta.description}}">
+<meta property="og:url" content="{{site.base}}{{path}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{meta.title}}">
+<meta name="twitter:description" content="{{meta.description}}">
+<meta property="og:image" content="{{site.base}}assets/og/{{lang}}.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{brand}} — {{hero.tagline}}">
+<meta name="twitter:image" content="{{site.base}}assets/og/{{lang}}.png">
+<meta name="twitter:image:alt" content="{{brand}} — {{hero.tagline}}">
+<script>
+/* Apply the saved theme before first paint. An explicit "light" must win over
+   a dark OS preference — otherwise choosing light at night reverts on reload. */
+(function(){try{var t=localStorage.getItem("theme");
+if(t==="dark"){document.documentElement.classList.add("dark");return;}
+if(t==="light"){return;}}catch(e){}
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.classList.add("dark");}})();
+</script>
+<link rel="stylesheet" href="{{root}}assets/style.css">
+<script type="application/ld+json">
+{{SCHEMA}}
+</script>
+</head>
+<body>
+
+{{HEADER}}
+
+<main class="page threat-page">
+{{THREAT}}
+</main>
+
+{{FOOTER}}
+
+<script type="module">
+import { initThemeToggle, initLangSwitch } from '{{root}}assets/js/chrome.js';
+initThemeToggle();
+initLangSwitch();
+</script>
+</body>
+</html>

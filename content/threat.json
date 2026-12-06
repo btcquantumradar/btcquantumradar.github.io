@@ -1,0 +1,595 @@
+{
+  "version": "1.1",
+  "asOf": "2026-12-05",
+  "updatedAt": "2026-12-06",
+  "level": {
+    "current": 3,
+    "scale": 10,
+    "score": 28.7,
+    "label": {
+      "en": "Elevated",
+      "zh-Hans": "警戒",
+      "zh-Hant": "警戒",
+      "ja": "警戒",
+      "ko": "경계",
+      "ru": "Повышенный",
+      "es": "Elevado"
+    },
+    "previousQuarter": 3,
+    "previousYear": 2
+  },
+  "method": {
+    "scoring": "geometric_mean",
+    "scaleType": "log",
+    "note": {
+      "en": "Each score is the share of the gap already closed, measured on a logarithmic scale. The level is the geometric mean of the five scores, because a cryptographically relevant quantum computer needs all five at once. Scores change only on published evidence.",
+      "zh-Hans": "每个分数都是在对数尺度上已经弥合的差距比例。等级取五轴的几何平均，因为密码学相关的量子计算机需要五个条件同时成立。分数只依据已发表的证据变动。",
+      "zh-Hant": "每個分數都是在對數尺度上已經彌合的差距比例。等級取五軸的幾何平均，因為密碼學相關的量子電腦需要五個條件同時成立。分數只依據已發表的證據變動。",
+      "ja": "各スコアは、対数スケールで既に埋まった隔たりの割合です。暗号に関わる量子コンピュータには 5 条件すべてが同時に必要なので、レベルは 5 スコアの幾何平均とします。スコアは公表された証拠に基づいてのみ変わります。",
+      "ko": "각 점수는 로그 척도에서 이미 좁혀진 격차의 비율입니다. 암호학적으로 의미 있는 양자 컴퓨터에는 다섯 조건이 모두 필요하므로, 레벨은 다섯 점수의 기하평균으로 정합니다. 점수는 발표된 근거에 따라서만 바뀝니다.",
+      "ru": "Каждый балл — это доля уже закрытого разрыва на логарифмической шкале. Уровень — среднее геометрическое пяти баллов, потому что криптографически значимому квантовому компьютеру нужны все пять условий сразу. Баллы меняются только по опубликованным данным.",
+      "es": "Cada puntuación es la parte de la brecha ya cerrada, medida en escala logarítmica. El nivel es la media geométrica de las cinco, porque un ordenador cuántico criptográficamente relevante necesita las cinco a la vez. Las puntuaciones solo cambian con evidencia publicada."
+    }
+  },
+  "dimensions": {
+    "hardware": {
+      "name": {
+        "en": "Hardware scale",
+        "zh-Hans": "硬件规模",
+        "zh-Hant": "硬體規模",
+        "ja": "ハードウェア規模",
+        "ko": "하드웨어 규모",
+        "ru": "Масштаб оборудования",
+        "es": "Escala de hardware"
+      },
+      "description": {
+        "en": "The largest quantum processor, in physical qubits, that has actually run gates.",
+        "zh-Hans": "实际运行过门操作的最大量子处理器，以物理量子比特计。",
+        "zh-Hant": "實際運行過門操作的最大量子處理器，以物理量子位元計。",
+        "ja": "実際にゲートを実行した最大の量子プロセッサ。物理量子ビット数で測ります。",
+        "ko": "실제로 게이트를 실행한 가장 큰 양자 프로세서로, 물리 큐비트로 측정합니다.",
+        "ru": "Крупнейший квантовый процессор, реально выполнявший вентили, в физических кубитах.",
+        "es": "El mayor procesador cuántico que ha ejecutado puertas de verdad, en qubits físicos."
+      },
+      "value": 54,
+      "status": "verified",
+      "confidence": "high",
+      "updated": "2026-12-05",
+      "metric": {
+        "current": 1121,
+        "target": 500000,
+        "gapOrders": 2.65,
+        "display": {
+          "en": "≈1,121",
+          "zh-Hans": "≈1,121",
+          "zh-Hant": "≈1,121",
+          "ja": "≈1,121",
+          "ko": "≈1,121",
+          "ru": "≈1 121",
+          "es": "≈1.121"
+        },
+        "targetDisplay": {
+          "en": "<500,000",
+          "zh-Hans": "<500,000",
+          "zh-Hant": "<500,000",
+          "ja": "<500,000",
+          "ko": "<500,000",
+          "ru": "<500 000",
+          "es": "<500.000"
+        },
+        "unit": {
+          "en": "physical qubits",
+          "zh-Hans": "物理量子比特",
+          "zh-Hant": "物理量子位元",
+          "ja": "物理量子ビット",
+          "ko": "물리 큐비트",
+          "ru": "физические кубиты",
+          "es": "qubits físicos"
+        },
+        "basis": {
+          "en": "IBM Condor, 1,121 superconducting qubits (Dec 2023). Larger atom arrays exist (6,100 atoms, Caltech 2025) but have not run gates and are not counted.",
+          "zh-Hans": "IBM Condor，1,121 个超导量子比特（2023 年 12 月）。更大的原子阵列已经出现（6,100 个原子，Caltech 2025），但尚未运行门操作，不计入。",
+          "zh-Hant": "IBM Condor，1,121 個超導量子位元（2023 年 12 月）。更大的原子陣列已經出現（6,100 個原子，Caltech 2025），但尚未運行門操作，不計入。",
+          "ja": "IBM Condor、超伝導 1,121 量子ビット（2023 年 12 月）。より大きな原子配列（6,100 原子、Caltech 2025）もありますが、ゲートを実行していないため数えません。",
+          "ko": "IBM Condor, 초전도 1,121큐비트(2023년 12월). 더 큰 원자 배열(6,100개 원자, Caltech 2025)도 있지만 게이트를 실행하지 않아 세지 않습니다.",
+          "ru": "IBM Condor, 1 121 сверхпроводящий кубит (декабрь 2023). Более крупные атомные массивы есть (6 100 атомов, Caltech, 2025), но вентили на них не выполнялись, поэтому они не считаются.",
+          "es": "IBM Condor, 1.121 qubits superconductores (dic. 2023). Existen matrices de átomos mayores (6.100 átomos, Caltech 2025), pero no han ejecutado puertas y no cuentan."
+        }
+      },
+      "history": [
+        {
+          "date": "2019-10",
+          "value": 30,
+          "metric": 53
+        },
+        {
+          "date": "2022-11",
+          "value": 46,
+          "metric": 433
+        },
+        {
+          "date": "2023-12",
+          "value": 54,
+          "metric": 1121
+        }
+      ],
+      "events": [
+        {
+          "date": "2023-12",
+          "delta": "+8",
+          "title": {
+            "en": "IBM unveils Condor, 1,121 qubits",
+            "zh-Hans": "IBM 发布 1,121 比特的 Condor",
+            "zh-Hant": "IBM 發布 1,121 位元的 Condor",
+            "ja": "IBM が 1,121 量子ビットの Condor を発表",
+            "ko": "IBM, 1,121큐비트 Condor 공개",
+            "ru": "IBM представила Condor на 1 121 кубит",
+            "es": "IBM presenta Condor, de 1.121 qubits"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": "IBM Condor announcement (2023)",
+          "url": "https://quantumunzipped.com/q-day",
+          "date": "2023-12"
+        }
+      ]
+    },
+    "logical": {
+      "name": {
+        "en": "Logical qubits",
+        "zh-Hans": "逻辑量子比特",
+        "zh-Hant": "邏輯量子位元",
+        "ja": "論理量子ビット",
+        "ko": "논리 큐비트",
+        "ru": "Логические кубиты",
+        "es": "Qubits lógicos"
+      },
+      "description": {
+        "en": "The most error-corrected logical qubits run at once on one machine.",
+        "zh-Hans": "一台机器上同时运行的、经过纠错的逻辑量子比特数纪录。",
+        "zh-Hant": "一台機器上同時運行的、經過糾錯的邏輯量子位元數紀錄。",
+        "ja": "1 台のマシンで同時に動作した誤り訂正済み論理量子ビットの最大数。",
+        "ko": "한 기계에서 동시에 실행된 오류 정정 논리 큐비트의 최대 수.",
+        "ru": "Максимум логических кубитов с коррекцией ошибок, работавших одновременно на одной машине.",
+        "es": "El máximo de qubits lógicos con corrección de errores ejecutados a la vez en una máquina."
+      },
+      "value": 43,
+      "status": "verified",
+      "confidence": "high",
+      "updated": "2026-12-05",
+      "metric": {
+        "current": 48,
+        "target": 1200,
+        "gapOrders": 1.4,
+        "display": {
+          "en": "48",
+          "zh-Hans": "48",
+          "zh-Hant": "48",
+          "ja": "48",
+          "ko": "48",
+          "ru": "48",
+          "es": "48"
+        },
+        "targetDisplay": {
+          "en": "1,200",
+          "zh-Hans": "1,200",
+          "zh-Hant": "1,200",
+          "ja": "1,200",
+          "ko": "1,200",
+          "ru": "1 200",
+          "es": "1.200"
+        },
+        "unit": {
+          "en": "logical qubits",
+          "zh-Hans": "逻辑量子比特",
+          "zh-Hant": "邏輯量子位元",
+          "ja": "論理量子ビット",
+          "ko": "논리 큐비트",
+          "ru": "логические кубиты",
+          "es": "qubits lógicos"
+        },
+        "basis": {
+          "en": "Quantinuum Helios runs 48 error-corrected logical qubits on 98 physical qubits (Nov 2025). The target is the lowest published requirement for breaking one Bitcoin key (Google, 2026).",
+          "zh-Hans": "Quantinuum Helios 以 98 个物理量子比特运行 48 个纠错逻辑量子比特（2025 年 11 月）。目标值取已发表的最低需求：破解一枚比特币密钥所需（Google，2026）。",
+          "zh-Hant": "Quantinuum Helios 以 98 個物理量子位元運行 48 個糾錯邏輯量子位元（2025 年 11 月）。目標值取已發表的最低需求：破解一枚比特幣金鑰所需（Google，2026）。",
+          "ja": "Quantinuum Helios は 98 物理量子ビットで 48 論理量子ビットを誤り訂正付きで動作させました（2025 年 11 月）。目標は、ビットコインの鍵 1 つを解くのに必要な公表済み最小値です（Google、2026）。",
+          "ko": "Quantinuum Helios는 물리 큐비트 98개로 오류 정정 논리 큐비트 48개를 실행했습니다(2025년 11월). 목표값은 비트코인 키 하나를 깨는 데 필요한 발표된 최소 요구치입니다(Google, 2026).",
+          "ru": "Quantinuum Helios: 48 логических кубитов с коррекцией ошибок на 98 физических (ноябрь 2025). Цель — наименьшее опубликованное требование для взлома одного ключа Bitcoin (Google, 2026).",
+          "es": "Quantinuum Helios ejecuta 48 qubits lógicos con corrección de errores sobre 98 qubits físicos (nov. 2025). El objetivo es el requisito publicado más bajo para romper una clave de Bitcoin (Google, 2026)."
+        }
+      },
+      "history": [
+        {
+          "date": "2024-11",
+          "value": 36,
+          "metric": 24
+        },
+        {
+          "date": "2025-11",
+          "value": 43,
+          "metric": 48
+        }
+      ],
+      "events": [
+        {
+          "date": "2025-11",
+          "delta": "+7",
+          "title": {
+            "en": "Helios launches with 48 error-corrected logical qubits",
+            "zh-Hans": "Helios 发布，带 48 个纠错逻辑量子比特",
+            "zh-Hant": "Helios 發布，帶 48 個糾錯邏輯量子位元",
+            "ja": "Helios が誤り訂正済み論理量子ビット 48 個で登場",
+            "ko": "Helios, 오류 정정 논리 큐비트 48개로 출시",
+            "ru": "Helios запущена с 48 логическими кубитами с коррекцией ошибок",
+            "es": "Helios se lanza con 48 qubits lógicos con corrección de errores"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": "Quantinuum Helios launch (2025-11-05)",
+          "url": "https://quantumunzipped.com/q-day",
+          "date": "2025-11"
+        }
+      ]
+    },
+    "error": {
+      "name": {
+        "en": "Error correction",
+        "zh-Hans": "纠错质量",
+        "zh-Hant": "糾錯品質",
+        "ja": "誤り訂正",
+        "ko": "오류 정정",
+        "ru": "Исправление ошибок",
+        "es": "Corrección de errores"
+      },
+      "description": {
+        "en": "The best demonstrated logical error rate, against the rate a key-breaking computation needs.",
+        "zh-Hans": "已演示的最佳逻辑错误率，对照破解密钥级计算所需要达到的错误率。",
+        "zh-Hant": "已演示的最佳邏輯錯誤率，對照破解金鑰級計算所需要達到的錯誤率。",
+        "ja": "実証された最良の論理誤り率と、鍵解読級の計算に必要な誤り率との比較。",
+        "ko": "실증된 최상의 논리 오류율과, 키 해독급 계산에 필요한 오류율의 비교.",
+        "ru": "Лучшая продемонстрированная частота логических ошибок против той, что нужна вычислению масштаба взлома ключа.",
+        "es": "La mejor tasa de error lógico demostrada, frente a la que necesita un cálculo capaz de romper claves."
+      },
+      "value": 15,
+      "status": "draft",
+      "confidence": "medium",
+      "updated": "2026-12-05",
+      "metric": {
+        "current": 5e-06,
+        "target": 1e-10,
+        "gapOrders": 4.7,
+        "display": {
+          "en": "≈5×10⁻⁶",
+          "zh-Hans": "≈5×10⁻⁶",
+          "zh-Hant": "≈5×10⁻⁶",
+          "ja": "≈5×10⁻⁶",
+          "ko": "≈5×10⁻⁶",
+          "ru": "≈5×10⁻⁶",
+          "es": "≈5×10⁻⁶"
+        },
+        "targetDisplay": {
+          "en": "10⁻¹⁰",
+          "zh-Hans": "10⁻¹⁰",
+          "zh-Hant": "10⁻¹⁰",
+          "ja": "10⁻¹⁰",
+          "ko": "10⁻¹⁰",
+          "ru": "10⁻¹⁰",
+          "es": "10⁻¹⁰"
+        },
+        "unit": {
+          "en": "logical error rate per operation",
+          "zh-Hans": "每操作逻辑错误率",
+          "zh-Hant": "每操作邏輯錯誤率",
+          "ja": "論理演算あたりの誤り率",
+          "ko": "연산당 논리 오류율",
+          "ru": "логическая ошибка на операцию",
+          "es": "tasa de error lógico por operación"
+        },
+        "basis": {
+          "en": "Quantinuum reported a record logical fidelity of 99.9995% on Helios (Oct 2026), about 5 errors per million logical operations, for isolated operations rather than deep circuits. The target is what roughly 100 million sequential gates require.",
+          "zh-Hans": "Quantinuum 报告 Helios 创下 99.9995% 的逻辑保真度纪录（2026 年 10 月），约每百万次逻辑操作错 5 次；这是孤立操作的成绩，不是深层电路。目标值是约一亿次连续门操作所需要达到的水平。",
+          "zh-Hant": "Quantinuum 報告 Helios 創下 99.9995% 的邏輯保真度紀錄（2026 年 10 月），約每一百萬次邏輯操作錯 5 次；這是孤立操作的成績，不是深層電路。目標值是約一億次連續門操作所需要達到的水平。",
+          "ja": "Quantinuum は Helios で論理忠実度 99.9995% の記録を報告しました（2026 年 10 月）。論理演算 100 万回あたり約 5 回の誤りですが、これは深い回路ではなく単独演算での成績です。目標は約 1 億回の連続ゲートに必要な水準です。",
+          "ko": "Quantinuum은 Helios에서 논리 충실도 99.9995% 기록을 보고했습니다(2026년 10월). 논리 연산 백만 번당 약 5번의 오류로, 깊은 회로가 아닌 단독 연산 기준입니다. 목표값은 약 1억 번의 연속 게이트에 필요한 수준입니다.",
+          "ru": "Quantinuum сообщила о рекордной логической точности 99,9995% на Helios (октябрь 2026) — около 5 ошибок на миллион логических операций, для изолированных операций, а не глубоких схем. Цель — уровень, нужный для примерно 100 миллионов последовательных вентилей.",
+          "es": "Quantinuum informó de una fidelidad lógica récord del 99,9995% en Helios (oct. 2026), unas 5 errores por millón de operaciones lógicas, en operaciones aisladas y no en circuitos profundos. El objetivo es lo que exigen unos 100 millones de puertas secuenciales."
+        }
+      },
+      "history": [
+        {
+          "date": "2024-12",
+          "value": 12,
+          "metric": 0.00143
+        },
+        {
+          "date": "2026-10",
+          "value": 15,
+          "metric": 5e-06
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-10",
+          "delta": "+3",
+          "title": {
+            "en": "Record logical fidelity of 99.9995% on Helios",
+            "zh-Hans": "Helios 创下 99.9995% 逻辑保真度纪录",
+            "zh-Hant": "Helios 創下 99.9995% 邏輯保真度紀錄",
+            "ja": "Helios で論理忠実度 99.9995% の記録",
+            "ko": "Helios, 논리 충실도 99.9995% 기록",
+            "ru": "Рекорд логической точности 99,9995% на Helios",
+            "es": "Fidelidad lógica récord del 99,9995% en Helios"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": "Quantinuum logical fidelity record (2026-10)",
+          "url": "https://forklog.com/en/quantinuum-demonstrates-fault-tolerant-quantum-computing-with-nvidia-gpus/",
+          "date": "2026-10"
+        }
+      ]
+    },
+    "resource": {
+      "name": {
+        "en": "Falling threshold",
+        "zh-Hans": "门槛下降",
+        "zh-Hant": "門檻下降",
+        "ja": "必要リソースの低下",
+        "ko": "문턱 하락",
+        "ru": "Снижение порога",
+        "es": "Umbral decreciente"
+      },
+      "description": {
+        "en": "The smallest published estimate of the logical qubits needed to break one Bitcoin key. The axis closes when the estimate falls to what machines already run.",
+        "zh-Hans": "已发表的、破解一枚比特币密钥所需逻辑量子比特的最低估算。当估算降到现有机器已经能运行的水平时，这一轴闭合。",
+        "zh-Hant": "已發表的、破解一枚比特幣金鑰所需邏輯量子位元的最低估算。當估算降到現有機器已經能運行的水平時，這一軸閉合。",
+        "ja": "ビットコインの鍵 1 つを解くのに必要な論理量子ビットの、公表済み最小見積もり。見積もりが既存マシンの到達点まで下がれば、この軸は閉じます。",
+        "ko": "비트코인 키 하나를 깨는 데 필요한 논리 큐비트의 발표된 최소 추정치. 추정치가 기존 기계의 도달 수준까지 내려오면 이 축은 닫힙니다.",
+        "ru": "Наименьшая опубликованная оценка логических кубитов, нужных для взлома одного ключа Bitcoin. Ось закрывается, когда оценка упадёт до уровня уже работающих машин.",
+        "es": "La menor estimación publicada de los qubits lógicos necesarios para romper una clave de Bitcoin. El eje se cierra cuando la estimación cae hasta lo que las máquinas ya ejecutan."
+      },
+      "value": 56,
+      "status": "verified",
+      "confidence": "high",
+      "updated": "2026-12-05",
+      "metric": {
+        "current": 1200,
+        "target": 48,
+        "gapOrders": 1.4,
+        "display": {
+          "en": "1,200",
+          "zh-Hans": "1,200",
+          "zh-Hant": "1,200",
+          "ja": "1,200",
+          "ko": "1,200",
+          "ru": "1 200",
+          "es": "1.200"
+        },
+        "targetDisplay": {
+          "en": "48",
+          "zh-Hans": "48",
+          "zh-Hant": "48",
+          "ja": "48",
+          "ko": "48",
+          "ru": "48",
+          "es": "48"
+        },
+        "unit": {
+          "en": "logical qubits required",
+          "zh-Hans": "所需逻辑量子比特",
+          "zh-Hant": "所需邏輯量子位元",
+          "ja": "必要な論理量子ビット",
+          "ko": "필요한 논리 큐비트",
+          "ru": "требуемые логические кубиты",
+          "es": "qubits lógicos necesarios"
+        },
+        "basis": {
+          "en": "Google Quantum AI and co-authors (Mar 2026): at most 1,200 logical qubits and 90 million Toffoli gates, or 1,450 qubits and 70 million gates, needing under 500,000 physical qubits and running in minutes.",
+          "zh-Hans": "Google Quantum AI 与合作者（2026 年 3 月）：最多 1,200 个逻辑量子比特、9,000 万个 Toffoli 门，或 1,450 个比特、7,000 万个门；需要不到 50 万个物理量子比特，运行时间以分钟计。",
+          "zh-Hant": "Google Quantum AI 與合作者（2026 年 3 月）：最多 1,200 個邏輯量子位元、9,000 萬個 Toffoli 門，或 1,450 個位元、7,000 萬個門；需要不到 50 萬個物理量子位元，運行時間以分鐘計。",
+          "ja": "Google Quantum AI と共著者（2026 年 3 月）：最大で論理量子ビット 1,200 個と Toffoli ゲート 9,000 万回、または 1,450 個と 7,000 万回。必要な物理量子ビットは 50 万個未満で、実行時間は数分です。",
+          "ko": "Google Quantum AI와 공동 저자(2026년 3월): 최대 논리 큐비트 1,200개와 Toffoli 게이트 9,000만 회, 또는 1,450개와 7,000만 회. 필요한 물리 큐비트는 50만 개 미만이며 실행 시간은 수 분입니다.",
+          "ru": "Google Quantum AI с соавторами (март 2026): не более 1 200 логических кубитов и 90 млн вентилей Тоффоли, либо 1 450 кубитов и 70 млн вентилей; нужно менее 500 000 физических кубитов, время работы — минуты.",
+          "es": "Google Quantum AI y coautores (mar. 2026): como máximo 1.200 qubits lógicos y 90 millones de puertas Toffoli, o 1.450 qubits y 70 millones de puertas; necesita menos de 500.000 qubits físicos y se ejecuta en minutos."
+        }
+      },
+      "history": [
+        {
+          "date": "2017",
+          "value": 34,
+          "metric": 2330
+        },
+        {
+          "date": "2020",
+          "value": 38,
+          "metric": 2124
+        },
+        {
+          "date": "2026-03",
+          "value": 56,
+          "metric": 1200
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-03",
+          "delta": "+18",
+          "title": {
+            "en": "Google cuts the estimate to under 1,200 logical qubits",
+            "zh-Hans": "Google 把估算降到 1,200 个逻辑量子比特以下",
+            "zh-Hant": "Google 把估算降到 1,200 個邏輯量子位元以下",
+            "ja": "Google が見積もりを論理量子ビット 1,200 個未満に引き下げ",
+            "ko": "Google, 추정치를 논리 큐비트 1,200개 미만으로 하향",
+            "ru": "Google снизила оценку до менее чем 1 200 логических кубитов",
+            "es": "Google reduce la estimación a menos de 1.200 qubits lógicos"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": "Roetteler et al., Quantum resource estimates for computing elliptic curve discrete logarithms (2017)",
+          "url": "https://arxiv.org/abs/1706.06752",
+          "date": "2017"
+        },
+        {
+          "label": "Häner et al., Improved quantum circuits for elliptic curve discrete logarithms (2020)",
+          "url": "https://arxiv.org/abs/2001.09565",
+          "date": "2020"
+        },
+        {
+          "label": "Babbush et al., Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities (2026)",
+          "url": "https://journals.aps.org/prxquantum/pdf/10.1103/j3xf-bw18",
+          "date": "2026-03"
+        }
+      ]
+    },
+    "demonstrated": {
+      "name": {
+        "en": "Demonstrated breaks",
+        "zh-Hans": "实证破解",
+        "zh-Hant": "實證破解",
+        "ja": "実証された解読",
+        "ko": "실증된 해독",
+        "ru": "Подтверждённые взломы",
+        "es": "Rupturas demostradas"
+      },
+      "description": {
+        "en": "The largest elliptic-curve key actually broken on quantum hardware, against Bitcoin's 256 bits.",
+        "zh-Hans": "在量子硬件上实际破解的最大椭圆曲线密钥位数，对照比特币的 256 位。",
+        "zh-Hant": "在量子硬體上實際破解的最大橢圓曲線金鑰位數，對照比特幣的 256 位。",
+        "ja": "量子ハードウェアで実際に解読された最大の楕円曲線鍵。ビットコインは 256 ビットです。",
+        "ko": "양자 하드웨어에서 실제로 깨진 가장 큰 타원곡선 키로, 비트코인은 256비트입니다.",
+        "ru": "Крупнейший ключ на эллиптической кривой, реально взломанный на квантовом оборудовании; у Bitcoin — 256 бит.",
+        "es": "La mayor clave de curva elíptica rota de verdad en hardware cuántico; Bitcoin usa 256 bits."
+      },
+      "value": 10,
+      "status": "verified",
+      "confidence": "high",
+      "updated": "2026-12-05",
+      "metric": {
+        "current": 15,
+        "target": 256,
+        "gapOrders": 1.23,
+        "display": {
+          "en": "15 bits",
+          "zh-Hans": "15 位",
+          "zh-Hant": "15 位",
+          "ja": "15 ビット",
+          "ko": "15비트",
+          "ru": "15 бит",
+          "es": "15 bits"
+        },
+        "targetDisplay": {
+          "en": "256 bits",
+          "zh-Hans": "256 位",
+          "zh-Hant": "256 位",
+          "ja": "256 ビット",
+          "ko": "256비트",
+          "ru": "256 бит",
+          "es": "256 bits"
+        },
+        "unit": {
+          "en": "ECC key size broken",
+          "zh-Hans": "已破解 ECC 位数",
+          "zh-Hant": "已破解 ECC 位數",
+          "ja": "解読された ECC のビット数",
+          "ko": "깨진 ECC 비트 수",
+          "ru": "размер взломанного ключа ECC",
+          "es": "tamaño de clave ECC rota"
+        },
+        "basis": {
+          "en": "Project Eleven's Q-Day Prize (Apr 2026): a 15-bit elliptic-curve key broken on public quantum hardware, up from 6 bits in Sep 2025. Bitcoin keys are 256 bits.",
+          "zh-Hans": "Project Eleven 的 Q-Day Prize（2026 年 4 月）：在公开量子硬件上破解了 15 位椭圆曲线密钥，此前纪录是 2025 年 9 月的 6 位。比特币密钥是 256 位。",
+          "zh-Hant": "Project Eleven 的 Q-Day Prize（2026 年 4 月）：在公開量子硬體上破解了 15 位橢圓曲線金鑰，此前紀錄是 2025 年 9 月的 6 位。比特幣金鑰是 256 位。",
+          "ja": "Project Eleven の Q-Day Prize（2026 年 4 月）：公開量子ハードウェアで 15 ビットの楕円曲線鍵が解読されました。前記録は 2025 年 9 月の 6 ビット。ビットコインの鍵は 256 ビットです。",
+          "ko": "Project Eleven의 Q-Day Prize(2026년 4월): 공개 양자 하드웨어에서 15비트 타원곡선 키가 깨졌습니다. 이전 기록은 2025년 9월의 6비트. 비트코인 키는 256비트입니다.",
+          "ru": "Q-Day Prize от Project Eleven (апрель 2026): ключ на эллиптической кривой в 15 бит взломан на публичном квантовом оборудовании; прежний рекорд — 6 бит в сентябре 2025. Ключи Bitcoin — 256 бит.",
+          "es": "El Q-Day Prize de Project Eleven (abr. 2026): una clave de curva elíptica de 15 bits rota en hardware cuántico público, frente a los 6 bits de sep. 2025. Las claves de Bitcoin tienen 256 bits."
+        }
+      },
+      "history": [
+        {
+          "date": "2025-09",
+          "value": 6,
+          "metric": 6
+        },
+        {
+          "date": "2026-04",
+          "value": 10,
+          "metric": 15
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-04",
+          "delta": "+4",
+          "title": {
+            "en": "Q-Day Prize: 15-bit ECC key broken on quantum hardware",
+            "zh-Hans": "Q-Day Prize：15 位 ECC 密钥在量子硬件上被破解",
+            "zh-Hant": "Q-Day Prize：15 位 ECC 金鑰在量子硬體上被破解",
+            "ja": "Q-Day Prize：15 ビット ECC 鍵が量子ハードウェアで解読",
+            "ko": "Q-Day Prize: 15비트 ECC 키가 양자 하드웨어에서 깨짐",
+            "ru": "Q-Day Prize: ключ ECC в 15 бит взломан на квантовом оборудовании",
+            "es": "Q-Day Prize: clave ECC de 15 bits rota en hardware cuántico"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": "Project Eleven, Q-Day Prize award (2026-04-24)",
+          "url": "https://www.projecteleven.com/blog/project-eleven-awards-1-btc-q-day-prize-for-largest-quantum-attack-on-elliptic-curve-cryptography-to-date",
+          "date": "2026-04"
+        }
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "date": "2026-12-06",
+      "change": {
+        "en": "Schema 1.1: every human-readable string is now a per-language object (en, zh-Hans, zh-Hant, ja, ko, ru, es); numbers stay language-neutral.",
+        "zh-Hans": "结构 1.1：所有给人看的文字都改成按语言分键的对象（en、zh-Hans、zh-Hant、ja、ko、ru、es）；数字保持与语言无关。",
+        "zh-Hant": "結構 1.1：所有給人看的文字都改成按語言分鍵的對象（en、zh-Hans、zh-Hant、ja、ko、ru、es）；數字保持與語言無關。",
+        "ja": "スキーマ 1.1：人が読む文字列はすべて言語別オブジェクト（en、zh-Hans、zh-Hant、ja、ko、ru、es）になりました。数値は言語に依存しません。",
+        "ko": "스키마 1.1: 사람이 읽는 모든 문자열이 언어별 객체(en, zh-Hans, zh-Hant, ja, ko, ru, es)가 됐습니다. 숫자는 언어와 무관합니다.",
+        "ru": "Схема 1.1: все человекочитаемые строки теперь объекты по языкам (en, zh-Hans, zh-Hant, ja, ko, ru, es); числа от языка не зависят.",
+        "es": "Esquema 1.1: todo texto legible es ahora un objeto por idioma (en, zh-Hans, zh-Hant, ja, ko, ru, es); los números no dependen del idioma."
+      },
+      "reason": {
+        "en": "The site renders in seven languages.",
+        "zh-Hans": "站点以七种语言发布。",
+        "zh-Hant": "站點以七種語言發布。",
+        "ja": "サイトは 7 言語で公開されています。",
+        "ko": "사이트가 7개 언어로 제공됩니다.",
+        "ru": "Сайт выходит на семи языках.",
+        "es": "El sitio se publica en siete idiomas."
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "change": {
+        "en": "demonstrated metric corrected: 22 → 15 bits.",
+        "zh-Hans": "demonstrated 指标更正：22 → 15 位。",
+        "zh-Hant": "demonstrated 指標更正：22 → 15 位。",
+        "ja": "demonstrated の指標を修正：22 → 15 ビット。",
+        "ko": "demonstrated 지표 정정: 22 → 15비트.",
+        "ru": "Показатель demonstrated исправлен: 22 → 15 бит.",
+        "es": "Métrica de demonstrated corregida: de 22 a 15 bits."
+      },
+      "reason": {
+        "en": "The public record is the Q-Day Prize result of April 2026 (15 bits); no 22-bit break is on record.",
+        "zh-Hans": "公开纪录是 2026 年 4 月 Q-Day Prize 的 15 位；没有 22 位的纪录在案。",
+        "zh-Hant": "公開紀錄是 2026 年 4 月 Q-Day Prize 的 15 位；沒有 22 位的紀錄在案。",
+        "ja": "公の記録は 2026 年 4 月の Q-Day Prize の 15 ビットで、22 ビットの記録はありません。",
+        "ko": "공개 기록은 2026년 4월 Q-Day Prize의 15비트이며, 22비트 기록은 없습니다.",
+        "ru": "Публичный рекорд — результат Q-Day Prize в апреле 2026 года (15 бит); взлома на 22 бита в открытых источниках нет.",
+        "es": "El récord público es el resultado del Q-Day Prize de abril de 2026 (15 bits); no consta ninguna ruptura de 22 bits."
+      }
+    }
+  ]
+}

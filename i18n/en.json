@@ -98,7 +98,7 @@
   },
   "news": {
     "title": "Updates from official sources",
-    "sub": "Project announcements, proposals and research reports, with links to the original sources.",
+    "sub": "Project announcements, proposals and research reports",
     "read": "Read more on {source}",
     "detail": "See the details",
     "show_all": "Show all {n} updates",
@@ -128,7 +128,7 @@
     "example": "Load examples",
     "clear": "Clear",
     "import": "Import CSV",
-    "export": "Export CSV",
+    "export": "Export Result",
     "progress": "Querying public nodes…",
     "unrecognized": "Unrecognised address: not a valid Bitcoin, Ethereum, BNB Smart Chain or Solana address.",
     "too_many": "You can check up to {n} addresses at a time.",
@@ -435,5 +435,69 @@
   "errors": {
     "invalid_address": "That is not a valid address for this chain.",
     "network": "The lookup failed. The public node may be rate limiting — try again in a moment."
+  },
+  "threat": {
+    "index": "Network threat index",
+    "eyebrow": "Network quantum threat level",
+    "title": "Bitcoin quantum threat index",
+    "description": "How close is Bitcoin to a quantum computer that can break its keys? Five tracked dimensions, rolled into one 0–10 threat level, with the dates and sources behind it.",
+    "sub": "How close is the Bitcoin network to being broken by a quantum computer?",
+    "levelLabel": "Current network level",
+    "meaningTitle": "What this means for you",
+    "meaning": "No quantum computer can break a Bitcoin private key today. Addresses whose public keys are already on-chain — about {btc} BTC — would be the first targets, so moving funds to a never-spent address is worth doing now.",
+    "bandsTitle": "What the levels mean",
+    "bandsSub": "Ten steps, five colour bands.",
+    "bands": {
+      "safe": {
+        "range": "L0–L2",
+        "name": "Safe",
+        "copy": "Quantum computers are nowhere near breaking ECDSA."
+      },
+      "watch": {
+        "range": "L3–L4",
+        "name": "Elevated",
+        "copy": "Progress continues. Start learning about migration options."
+      },
+      "alert": {
+        "range": "L5–L6",
+        "name": "Alert",
+        "copy": "Key metrics are approaching the threshold. Exposed addresses should move soon."
+      },
+      "high": {
+        "range": "L7–L8",
+        "name": "High",
+        "copy": "Small-scale demonstrations exist. Exposed keys face a real threat."
+      },
+      "critical": {
+        "range": "L9–L10",
+        "name": "Critical",
+        "copy": "A single key can be broken in feasible time. The network is in an emergency."
+      }
+    },
+    "dimsTitle": "Five dimensions",
+    "dimsSub": "Each runs 0–100: how far the capability needed to break a Bitcoin key has come.",
+    "howTitle": "How the level is calculated",
+    "sourcesTitle": "Sources",
+    "sourcesSub": "The assessment rests on these sources.",
+    "disclaimer": "Not investment advice.",
+    "cardLink": "See the five-dimension radar and level guide",
+    "ui": {
+      "score": "Composite score",
+      "quarter": "Previous quarter",
+      "year": "Previous year",
+      "current": "Current",
+      "target": "Target",
+      "verified": "Verified",
+      "draft": "Draft",
+      "high": "High confidence",
+      "medium": "Medium confidence",
+      "evidence": "Evidence and history",
+      "updated": "Updated",
+      "assessed": "Assessment date",
+      "changes": "Change log",
+      "date": "Date",
+      "points": "Score",
+      "measurement": "Measurement"
+    }
   }
 }

@@ -98,7 +98,7 @@
   },
   "news": {
     "title": "官方相關進展",
-    "sub": "只收錄專案方發布的公告、提案和研究報告，每則都附原文。",
+    "sub": "只收錄專案方發布的公告、提案和研究報告",
     "read": "查看 {source} 原文",
     "detail": "查看詳情",
     "show_all": "顯示全部 {n} 條",
@@ -128,7 +128,7 @@
     "example": "載入範例",
     "clear": "清除",
     "import": "匯入 CSV",
-    "export": "匯出 CSV",
+    "export": "匯出結果",
     "progress": "正在查詢公開節點…",
     "unrecognized": "無法辨識的地址：不是有效的 Bitcoin、Ethereum、BNB Smart Chain 或 Solana 地址。",
     "too_many": "一次最多檢查 {n} 個地址。",
@@ -435,5 +435,69 @@
   "errors": {
     "invalid_address": "這不是該鏈上的合法地址。",
     "network": "查詢失敗。公共節點可能正在限流，請稍後重試。"
+  },
+  "threat": {
+    "index": "全網威脅指數",
+    "eyebrow": "全網量子威脅等級",
+    "title": "比特幣量子威脅指數",
+    "description": "比特幣距離被量子電腦攻破還有多遠？五個維度合成一個 0–10 的威脅等級，並標明評估日期與資料來源。",
+    "sub": "整個比特幣網路離被量子電腦攻破還有多遠？",
+    "levelLabel": "目前全網威脅等級",
+    "meaningTitle": "這對你意味著什麼？",
+    "meaning": "目前沒有量子電腦能破解比特幣私鑰。但公鑰已經公開的地址（約 {btc} BTC）會是第一批目標，建議儘早把資金轉移到從未花費過的新地址。",
+    "bandsTitle": "風險等級說明",
+    "bandsSub": "10 級刻度，分為五個顏色區間。",
+    "bands": {
+      "safe": {
+        "range": "L0–L2",
+        "name": "安全",
+        "copy": "量子電腦遠未達到破解 ECDSA 的能力。"
+      },
+      "watch": {
+        "range": "L3–L4",
+        "name": "警戒",
+        "copy": "技術持續推進，建議開始了解遷移方案。"
+      },
+      "alert": {
+        "range": "L5–L6",
+        "name": "警戒",
+        "copy": "關鍵指標逼近門檻，暴露地址應儘快轉移。"
+      },
+      "high": {
+        "range": "L7–L8",
+        "name": "高危",
+        "copy": "已出現小規模實證，暴露公鑰面臨現實威脅。"
+      },
+      "critical": {
+        "range": "L9–L10",
+        "name": "臨界",
+        "copy": "可在可行時間內破解單個密鑰，網路進入緊急狀態。"
+      }
+    },
+    "dimsTitle": "五個監測維度",
+    "dimsSub": "每個維度 0–100，代表距離「破解比特幣密鑰」所需能力的進度。",
+    "howTitle": "如何計算？",
+    "sourcesTitle": "資料來源",
+    "sourcesSub": "評估依據以下資料。",
+    "disclaimer": "不構成投資建議。",
+    "cardLink": "查看五維雷達與等級說明",
+    "ui": {
+      "score": "綜合分",
+      "quarter": "上季度",
+      "year": "去年同期",
+      "current": "目前值",
+      "target": "目標值",
+      "verified": "已核實",
+      "draft": "草案",
+      "high": "高信心度",
+      "medium": "中等信心度",
+      "evidence": "依據與歷史紀錄",
+      "updated": "更新日期",
+      "assessed": "評估日期",
+      "changes": "修訂紀錄",
+      "date": "日期",
+      "points": "評分",
+      "measurement": "指標值"
+    }
   }
 }

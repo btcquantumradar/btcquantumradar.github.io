@@ -177,7 +177,7 @@ export const DICT = {
     "example": "Cargar ejemplos",
     "clear": "Limpiar",
     "import": "Importar CSV",
-    "export": "Exportar CSV",
+    "export": "Exportar resultado",
     "progress": "Consultando nodos públicos…",
     "unrecognized": "Dirección no reconocida: no es una dirección válida de Bitcoin, Ethereum, BNB Smart Chain ni Solana.",
     "too_many": "Puedes comprobar hasta {n} direcciones a la vez.",

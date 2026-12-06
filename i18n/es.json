@@ -98,7 +98,7 @@
   },
   "news": {
     "title": "Novedades de fuentes oficiales",
-    "sub": "Recogemos anuncios de los proyectos, propuestas e informes de investigación con enlaces a las fuentes originales.",
+    "sub": "Anuncios de los proyectos, propuestas e informes de investigación",
     "read": "Leer más en {source}",
     "detail": "Ver los detalles",
     "show_all": "Ver las {n} novedades",
@@ -128,7 +128,7 @@
     "example": "Cargar ejemplos",
     "clear": "Limpiar",
     "import": "Importar CSV",
-    "export": "Exportar CSV",
+    "export": "Exportar resultado",
     "progress": "Consultando nodos públicos…",
     "unrecognized": "Dirección no reconocida: no es una dirección válida de Bitcoin, Ethereum, BNB Smart Chain ni Solana.",
     "too_many": "Puedes comprobar hasta {n} direcciones a la vez.",
@@ -435,5 +435,69 @@
   "errors": {
     "invalid_address": "No es una dirección válida para esta cadena.",
     "network": "La consulta falló. El nodo público puede estar limitando peticiones; inténtalo de nuevo en un momento."
+  },
+  "threat": {
+    "index": "Índice de amenaza de la red",
+    "eyebrow": "Nivel de amenaza cuántica de la red",
+    "title": "Índice de amenaza cuántica de Bitcoin",
+    "description": "¿A qué distancia está Bitcoin de un ordenador cuántico capaz de romper sus claves? Cinco dimensiones seguidas, resumidas en un único nivel de amenaza de 0–10, con las fechas y fuentes que lo sostienen.",
+    "sub": "¿A qué distancia está la red de Bitcoin de que la rompa un ordenador cuántico?",
+    "levelLabel": "Nivel actual de la red",
+    "meaningTitle": "Qué significa para ti",
+    "meaning": "Hoy ningún ordenador cuántico puede romper una clave privada de Bitcoin. Los primeros objetivos serían las direcciones cuya clave pública ya está en la cadena —unos {btc} BTC—, así que mover los fondos a una dirección desde la que nunca se ha gastado merece la pena ya.",
+    "bandsTitle": "Qué significa cada nivel",
+    "bandsSub": "Diez pasos, cinco bandas de color.",
+    "bands": {
+      "safe": {
+        "range": "L0–L2",
+        "name": "Seguro",
+        "copy": "Los ordenadores cuánticos están muy lejos de romper ECDSA."
+      },
+      "watch": {
+        "range": "L3–L4",
+        "name": "Elevado",
+        "copy": "El avance continúa. Es momento de informarte sobre las opciones de migración."
+      },
+      "alert": {
+        "range": "L5–L6",
+        "name": "Alerta",
+        "copy": "Las métricas clave se acercan al umbral. Las direcciones expuestas deberían mover fondos pronto."
+      },
+      "high": {
+        "range": "L7–L8",
+        "name": "Alto",
+        "copy": "Ya existen demostraciones a pequeña escala. Las claves expuestas afrontan una amenaza real."
+      },
+      "critical": {
+        "range": "L9–L10",
+        "name": "Crítico",
+        "copy": "Una sola clave puede romperse en un tiempo factible. La red está en emergencia."
+      }
+    },
+    "dimsTitle": "Cinco dimensiones",
+    "dimsSub": "Cada una puntúa en una escala de 0–100: cuánto ha avanzado la capacidad necesaria para romper una clave de Bitcoin.",
+    "howTitle": "Cómo se calcula el nivel",
+    "sourcesTitle": "Fuentes",
+    "sourcesSub": "La evaluación se apoya en estas fuentes.",
+    "disclaimer": "No es asesoramiento de inversión.",
+    "cardLink": "Ver el radar de cinco dimensiones y la guía de niveles",
+    "ui": {
+      "score": "Puntuación global",
+      "quarter": "Trimestre anterior",
+      "year": "Hace un año",
+      "current": "Actual",
+      "target": "Objetivo",
+      "verified": "Verificado",
+      "draft": "Provisional",
+      "high": "Confianza alta",
+      "medium": "Confianza media",
+      "evidence": "Evidencia e historial",
+      "updated": "Actualizado",
+      "assessed": "Fecha de evaluación",
+      "changes": "Registro de cambios",
+      "date": "Fecha",
+      "points": "Puntuación",
+      "measurement": "Medición"
+    }
   }
 }

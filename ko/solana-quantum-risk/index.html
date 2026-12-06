@@ -81,6 +81,7 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
     <p class="hero-note">검사는 브라우저에서 실행됩니다. 조회한 주소는 공개 데이터 제공자에게 전송됩니다. 코드는 공개되어 있습니다.</p>
   </section>
 
+  <div class="">
   <section class="brut dotted rounded-3xl bg-card tool" id="check">
     <h2 class="check-title">주소 확인 <span>(BTC, ETH, BNB, Solana 지원)</span></h2>
     <form id="form" method="post" autocomplete="off">
@@ -90,14 +91,14 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
         <button class="btn primary" id="check-btn" type="submit">노출 여부 확인</button>
         <button class="btn" id="example" type="button">예시 불러오기</button>
         <button class="btn" id="clear" type="button">지우기</button>
-        <span class="gap"></span>
-        <label class="btn file-btn">CSV 가져오기<input id="file" type="file" accept=".csv,text/csv" hidden></label>
-        <button class="btn" id="export" type="button">CSV 내보내기</button>
+        <label class="btn file-btn file-btn-end">CSV 가져오기<input id="file" type="file" accept=".csv,text/csv" hidden></label>
       </div>
       <p class="progress" id="progress" hidden>퍼블릭 노드에 조회하는 중…</p>
       <p class="form-error" id="form-error" role="alert" hidden></p>
     </form>
   </section>
+
+  </div>
 
   <section class="summary" id="summary" hidden></section>
   <section class="results" id="results" aria-live="polite"></section>
@@ -198,8 +199,10 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
   </section>
 
   <section class="news" id="news" aria-labelledby="news-title">
-    <h2 class="section-title" id="news-title">공식 발표와 최근 동향</h2>
-    <p class="section-sub">프로젝트의 공식 발표와 제안, 연구 보고서를 원문 링크와 함께 소개합니다.</p>
+    <header class="news-heading">
+      <h2 class="section-title" id="news-title">공식 발표와 최근 동향</h2>
+      <p class="news-sub">프로젝트 공식 발표, 제안 및 연구 보고서</p>
+    </header>
     <ol class="news-list"><li class="news-item">
         <span class="news-avatar" aria-hidden="true"><img src="../../assets/avatars/openai.png" alt="" width="52" height="52" loading="lazy"></span>
         <article class="news-bubble brut rounded-2xl bg-card">

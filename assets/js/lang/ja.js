@@ -177,7 +177,7 @@ export const DICT = {
     "example": "サンプルを読み込む",
     "clear": "クリア",
     "import": "CSVを読み込む",
-    "export": "CSVを書き出す",
+    "export": "結果を書き出す",
     "progress": "公開ノードに問い合わせ中…",
     "unrecognized": "認識できないアドレスです。有効なビットコイン、イーサリアム、BNB Smart Chain、ソラナのアドレスではありません。",
     "too_many": "一度に確認できるのは最大 {n} 件です。",

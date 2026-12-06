@@ -81,6 +81,7 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
     <p class="hero-note">Проверка выполняется в браузере. Публичные сервисы данных получают адреса, которые вы проверяете. Исходный код открыт.</p>
   </section>
 
+  <div class="checker-grid">
   <section class="brut dotted rounded-3xl bg-card tool" id="check">
     <h2 class="check-title">Проверка адресов <span>(Поддерживаются BTC, ETH, BNB и Solana)</span></h2>
     <form id="form" method="post" autocomplete="off">
@@ -93,14 +94,24 @@ bnb:0x...
         <button class="btn primary" id="check-btn" type="submit">Проверить экспозицию</button>
         <button class="btn" id="example" type="button">Загрузить примеры</button>
         <button class="btn" id="clear" type="button">Очистить</button>
-        <span class="gap"></span>
-        <label class="btn file-btn">Импорт CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
-        <button class="btn" id="export" type="button">Экспорт CSV</button>
+        <label class="btn file-btn file-btn-end">Импорт CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
       </div>
       <p class="progress" id="progress" hidden>Запрос к публичным нодам…</p>
       <p class="form-error" id="form-error" role="alert" hidden></p>
     </form>
   </section>
+<aside class="threat-card brut rounded-2xl bg-card band-watch" aria-labelledby="threat-card-title">
+  <p class="eyebrow" id="threat-card-title">Уровень квантовой угрозы для сети</p>
+  <div class="threat-card-head">
+    <span class="threat-badge">L3</span>
+    <span class="threat-card-name">Повышенный</span>
+  </div>
+  <p class="threat-card-score"><span class="threat-of">/ 10</span> · <time datetime="2026-12-05">2026-12-05</time></p>
+  <div class="threat-meter" role="img" aria-label="L3 / 10"><i class="band-safe"></i><i class="band-safe"></i><i class="band-watch"></i><i class="band-watch" data-off="true"></i><i class="band-alert" data-off="true"></i><i class="band-alert" data-off="true"></i><i class="band-high" data-off="true"></i><i class="band-high" data-off="true"></i><i class="band-critical" data-off="true"></i><i class="band-critical" data-off="true"></i></div>
+  <p class="threat-card-copy">Прогресс продолжается. Пора изучать варианты миграции.</p>
+  <a class="threat-card-link" href="/ru/quantum-threat/">Радар пяти измерений и шкала уровней&nbsp;<span aria-hidden="true">→</span></a>
+</aside>
+  </div>
 
   <section class="summary" id="summary" hidden></section>
   <section class="results" id="results" aria-live="polite"></section>
@@ -201,8 +212,10 @@ bnb:0x...
   </section>
 
   <section class="news" id="news" aria-labelledby="news-title">
-    <h2 class="section-title" id="news-title">Новости из первых рук</h2>
-    <p class="section-sub">Публикуем объявления проектов, предложения и исследования со ссылками на первоисточники.</p>
+    <header class="news-heading">
+      <h2 class="section-title" id="news-title">Новости из первых рук</h2>
+      <p class="news-sub">Объявления проектов, предложения и исследования</p>
+    </header>
     <ol class="news-list"><li class="news-item">
         <span class="news-avatar" aria-hidden="true"><img src="../assets/avatars/openai.png" alt="" width="52" height="52" loading="lazy"></span>
         <article class="news-bubble brut rounded-2xl bg-card">

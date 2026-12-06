@@ -41,6 +41,14 @@ answers one question — where is the public key right now.
 - Bitcoin already exposed: 7,186,941 BTC (35.7% of the 20,121,470 BTC supply) sits in outputs whose public keys are already visible on-chain.
 - Source of the figure: Bitcoin Years, from Bitview data (https://bitcoinyears.com/), https://bitcoinyears.com/data/quantum/daily.json — recomputed by a scheduled build, so the number on the site is the number in this file.
 
+## Quantum threat index
+
+- Current network level: L3 of 10 (Elevated), assessed 2026-12-05; dataset updated 2026-12-06.
+- Composite score: 28.7/100, not a probability. Each score is the share of the gap already closed, measured on a logarithmic scale. The level is the geometric mean of the five scores, because a cryptographically relevant quantum computer needs all five at once. Scores change only on published evidence.
+- Dimensions: Hardware scale, Logical qubits, Error correction, Falling threshold, Demonstrated breaks.
+- Data file: `content/threat.json`; the pages are rebuilt when it changes.
+- Pages: [English](https://btcquantumradar.com/quantum-threat/), [简体中文](https://btcquantumradar.com/zh/quantum-threat/), [繁體中文](https://btcquantumradar.com/zh-hant/quantum-threat/), [日本語](https://btcquantumradar.com/ja/quantum-threat/), [한국어](https://btcquantumradar.com/ko/quantum-threat/), [Русский](https://btcquantumradar.com/ru/quantum-threat/), [Español](https://btcquantumradar.com/es/quantum-threat/)
+
 ## Reference facts
 
 - Bitcoin P2TR (Taproot) outputs contain the tweaked public key directly, so they are exposed even if never spent.

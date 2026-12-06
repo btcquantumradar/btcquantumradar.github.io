@@ -75,6 +75,18 @@ The dashboard reads the [daily JSON](https://bitcoinyears.com/data/quantum/daily
 
 A scheduled GitHub Action checks for new data every morning at 09:00 Beijing time (01:00 UTC) and commits changed pages.
 
+### Threat index data
+
+`content/threat.json` drives both the homepage card and the `/quantum-threat/` page. Pushing it rebuilds every page, the same way the dashboard does.
+
+Schema `1.1` keeps the measurements and their evidence together:
+
+- `asOf` is the evidence cutoff; `updatedAt` is the dataset revision date. Neither is the build date.
+- `level.current`, `previousQuarter` and `previousYear` (all under `level`) use the ten-level scale. `level.score` is the geometric mean of the five dimension scores on a 0–100 scale, **not** a probability of a key being broken.
+- Each of `hardware`, `logical`, `error`, `resource` and `demonstrated` has a score, status, confidence, update date and a `metric` object. Keep the numeric `current`, `target` and `gapOrders` separate from the localized display values, units and basis. For some metrics a *lower* number is better.
+- Each dimension carries its own historical observations, dated events and source links. Put corrections in `changelog` with both the change and its reason.
+- Supply all seven languages (`en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `ru`, `es`) for each localized field. Source citations retain their original titles.
+
 **If the commit step cannot push**, the organisation has capped `GITHUB_TOKEN` at read-only (Settings → Actions → General → Workflow permissions will be greyed out). The run then finishes with a warning instead of failing. Two ways forward:
 
 - add a `DASHBOARD_TOKEN` secret — a fine-grained PAT with `contents: write`; the workflow prefers it when present
@@ -139,17 +151,21 @@ This verdict is a **lower bound**, not a guarantee. It cannot see:
 
 ```
 template.html                 page skeleton, one {{placeholder}} per string
+threat.template.html          skeleton for /quantum-threat/
 404.template.html             the not-found page
 partials/header.html          shared header, so pages cannot drift
 partials/footer.html          shared footer
 i18n/*.json                   seven locales
 content/news.json             news feed: date, source, link, optional avatar, per-locale text
+content/threat.json           threat index: level, five scores, sources
 scripts/build.mjs             template + locales -> static pages + dashboard
+scripts/threat.mjs            threat level card + five-dimension page
 .github/workflows/            daily dashboard refresh
 sitemap.xml                   generated, with hreflang alternates
 robots.txt                    generated
 llms.txt                      generated: the site described for language models
 index.html, ja/, zh/, ...     generated — do not edit by hand
+quantum-threat/, zh/quantum-threat/, ...  generated threat index, one per locale
 
 assets/style.css              design system
 assets/og/<lang>.png          localized 1200×630 homepage social cards
@@ -171,6 +187,7 @@ assets/js/
 bin/check.mjs                 CLI
 test/decode.test.mjs          decoder tests against real Ed25519 keys
 test/engine.test.mjs          engine tests with a stubbed fetch
+test/threat.test.mjs          threat data + generated page checks
 ```
 
 ### News feed

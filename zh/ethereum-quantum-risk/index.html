@@ -81,6 +81,7 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
     <p class="hero-note">检查在浏览器中运行。公共数据服务会收到你查询的地址。代码已开源。</p>
   </section>
 
+  <div class="">
   <section class="brut dotted rounded-3xl bg-card tool" id="check">
     <h2 class="check-title">地址检查 <span>(支持 BTC、ETH、BNB、Solana)</span></h2>
     <form id="form" method="post" autocomplete="off">
@@ -90,14 +91,14 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
         <button class="btn primary" id="check-btn" type="submit">检查暴露情况</button>
         <button class="btn" id="example" type="button">载入示例</button>
         <button class="btn" id="clear" type="button">清空</button>
-        <span class="gap"></span>
-        <label class="btn file-btn">导入 CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
-        <button class="btn" id="export" type="button">导出 CSV</button>
+        <label class="btn file-btn file-btn-end">导入 CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
       </div>
       <p class="progress" id="progress" hidden>正在查询公共节点……</p>
       <p class="form-error" id="form-error" role="alert" hidden></p>
     </form>
   </section>
+
+  </div>
 
   <section class="summary" id="summary" hidden></section>
   <section class="results" id="results" aria-live="polite"></section>
@@ -198,8 +199,10 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
   </section>
 
   <section class="news" id="news" aria-labelledby="news-title">
-    <h2 class="section-title" id="news-title">官方相关进展</h2>
-    <p class="section-sub">只收录项目方发布的公告、提案和研究报告，每条都附原文。</p>
+    <header class="news-heading">
+      <h2 class="section-title" id="news-title">官方相关进展</h2>
+      <p class="news-sub">只收录项目方发布的公告、提案和研究报告</p>
+    </header>
     <ol class="news-list"><li class="news-item">
         <span class="news-avatar" aria-hidden="true"><img src="../../assets/avatars/openai.png" alt="" width="52" height="52" loading="lazy"></span>
         <article class="news-bubble brut rounded-2xl bg-card">

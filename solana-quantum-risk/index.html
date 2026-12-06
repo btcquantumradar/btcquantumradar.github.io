@@ -81,6 +81,7 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
     <p class="hero-note">Checks run in your browser. Public data providers receive the addresses you look up. The code is open source.</p>
   </section>
 
+  <div class="">
   <section class="brut dotted rounded-3xl bg-card tool" id="check">
     <h2 class="check-title">Address check <span>(Supports BTC, ETH, BNB and Solana)</span></h2>
     <form id="form" method="post" autocomplete="off">
@@ -90,14 +91,14 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
         <button class="btn primary" id="check-btn" type="submit">Check exposure</button>
         <button class="btn" id="example" type="button">Load examples</button>
         <button class="btn" id="clear" type="button">Clear</button>
-        <span class="gap"></span>
-        <label class="btn file-btn">Import CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
-        <button class="btn" id="export" type="button">Export CSV</button>
+        <label class="btn file-btn file-btn-end">Import CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
       </div>
       <p class="progress" id="progress" hidden>Querying public nodes…</p>
       <p class="form-error" id="form-error" role="alert" hidden></p>
     </form>
   </section>
+
+  </div>
 
   <section class="summary" id="summary" hidden></section>
   <section class="results" id="results" aria-live="polite"></section>
@@ -198,8 +199,10 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
   </section>
 
   <section class="news" id="news" aria-labelledby="news-title">
-    <h2 class="section-title" id="news-title">Updates from official sources</h2>
-    <p class="section-sub">Project announcements, proposals and research reports, with links to the original sources.</p>
+    <header class="news-heading">
+      <h2 class="section-title" id="news-title">Updates from official sources</h2>
+      <p class="news-sub">Project announcements, proposals and research reports</p>
+    </header>
     <ol class="news-list"><li class="news-item">
         <span class="news-avatar" aria-hidden="true"><img src="../assets/avatars/openai.png" alt="" width="52" height="52" loading="lazy"></span>
         <article class="news-bubble brut rounded-2xl bg-card">

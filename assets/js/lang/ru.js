@@ -177,7 +177,7 @@ export const DICT = {
     "example": "Загрузить примеры",
     "clear": "Очистить",
     "import": "Импорт CSV",
-    "export": "Экспорт CSV",
+    "export": "Экспорт результата",
     "progress": "Запрос к публичным нодам…",
     "unrecognized": "Адрес не распознан: это не корректный адрес Bitcoin, Ethereum, BNB Smart Chain или Solana.",
     "too_many": "За один раз можно проверить не более {n} адресов.",

@@ -81,6 +81,7 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
     <p class="hero-note">檢查在瀏覽器中執行。公開資料服務會收到你查詢的地址。程式碼已開源。</p>
   </section>
 
+  <div class="checker-grid">
   <section class="brut dotted rounded-3xl bg-card tool" id="check">
     <h2 class="check-title">地址檢查 <span>(支援 BTC、ETH、BNB、Solana)</span></h2>
     <form id="form" method="post" autocomplete="off">
@@ -93,14 +94,24 @@ bnb:0x...
         <button class="btn primary" id="check-btn" type="submit">檢查暴露狀況</button>
         <button class="btn" id="example" type="button">載入範例</button>
         <button class="btn" id="clear" type="button">清除</button>
-        <span class="gap"></span>
-        <label class="btn file-btn">匯入 CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
-        <button class="btn" id="export" type="button">匯出 CSV</button>
+        <label class="btn file-btn file-btn-end">匯入 CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
       </div>
       <p class="progress" id="progress" hidden>正在查詢公開節點…</p>
       <p class="form-error" id="form-error" role="alert" hidden></p>
     </form>
   </section>
+<aside class="threat-card brut rounded-2xl bg-card band-watch" aria-labelledby="threat-card-title">
+  <p class="eyebrow" id="threat-card-title">全網量子威脅等級</p>
+  <div class="threat-card-head">
+    <span class="threat-badge">L3</span>
+    <span class="threat-card-name">警戒</span>
+  </div>
+  <p class="threat-card-score"><span class="threat-of">/ 10</span> · <time datetime="2026-12-05">2026-12-05</time></p>
+  <div class="threat-meter" role="img" aria-label="L3 / 10"><i class="band-safe"></i><i class="band-safe"></i><i class="band-watch"></i><i class="band-watch" data-off="true"></i><i class="band-alert" data-off="true"></i><i class="band-alert" data-off="true"></i><i class="band-high" data-off="true"></i><i class="band-high" data-off="true"></i><i class="band-critical" data-off="true"></i><i class="band-critical" data-off="true"></i></div>
+  <p class="threat-card-copy">技術持續推進，建議開始了解遷移方案。</p>
+  <a class="threat-card-link" href="/zh-hant/quantum-threat/">查看五維雷達與等級說明&nbsp;<span aria-hidden="true">→</span></a>
+</aside>
+  </div>
 
   <section class="summary" id="summary" hidden></section>
   <section class="results" id="results" aria-live="polite"></section>
@@ -201,8 +212,10 @@ bnb:0x...
   </section>
 
   <section class="news" id="news" aria-labelledby="news-title">
-    <h2 class="section-title" id="news-title">官方相關進展</h2>
-    <p class="section-sub">只收錄專案方發布的公告、提案和研究報告，每則都附原文。</p>
+    <header class="news-heading">
+      <h2 class="section-title" id="news-title">官方相關進展</h2>
+      <p class="news-sub">只收錄專案方發布的公告、提案和研究報告</p>
+    </header>
     <ol class="news-list"><li class="news-item">
         <span class="news-avatar" aria-hidden="true"><img src="../assets/avatars/openai.png" alt="" width="52" height="52" loading="lazy"></span>
         <article class="news-bubble brut rounded-2xl bg-card">

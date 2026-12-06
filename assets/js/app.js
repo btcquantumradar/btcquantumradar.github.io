@@ -218,7 +218,7 @@ function renderSummary(results) {
     .join('');
 
   el.hidden = false;
-  el.innerHTML = `<p class="eyebrow">${esc(T.result.shown)} ${results.length} ${esc(T.result.addresses)}</p><div class="sum-chips">${chips}</div>`;
+  el.innerHTML = `<div class="sum-head"><p class="eyebrow">${esc(T.result.shown)} ${results.length} ${esc(T.result.addresses)}</p><button type="button" class="btn btn-sm" data-export>${esc(T.tool.export)}</button></div><div class="sum-chips">${chips}</div>`;
 }
 
 function badges(r) {
@@ -272,7 +272,7 @@ function cardHtml(r) {
 
   return `<article class="result-card">
     <div class="result-head">
-      <span class="status-pill pill-${r.status}">${esc(st.label)}</span><span class="status-tone">${esc(st.tone)}</span>
+      <div class="result-top"><span class="status-pill pill-${r.status}">${esc(st.label)}</span><span class="status-tone">${esc(st.tone)}</span><button type="button" class="btn btn-sm" data-export>${esc(T.tool.export)}</button></div>
       <div class="result-addr">
         <code>${esc(r.address)}</code>
         <button class="copy-btn" type="button" data-copy="${esc(r.address)}" title="${esc(T.tool.copy)}" aria-label="${esc(T.tool.copy)}">⧉</button>
@@ -440,6 +440,7 @@ function initChrome() {
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-copy]');
     if (btn) copy(btn.dataset.copy, btn);
+    if (e.target.closest('[data-export]')) exportCsv();
   });
 
   // Status chips double as filters; clicking an active chip clears it.
@@ -497,7 +498,6 @@ function init() {
     input.focus();
   });
 
-  $('#export')?.addEventListener('click', exportCsv);
 
   $('#file')?.addEventListener('change', async (e) => {
     const file = e.target.files?.[0];

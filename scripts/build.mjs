@@ -12,10 +12,13 @@
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { DIMENSIONS, threatCard, threatDetail, threatMeta } from './threat.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const I18N_DIR = join(ROOT, 'i18n');
 const TEMPLATE = join(ROOT, 'template.html');
+const THREAT_TEMPLATE = join(ROOT, 'threat.template.html');
+const THREAT_PATH = 'quantum-threat/';
 const TOPIC_EXAMPLES = {
   ethereum: 'eth:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045',
   solana: 'sol:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
@@ -286,12 +289,92 @@ ${TOPICS.map(key => `<a href="/${topicPath(t, key)}"${key === t.topic ? ' aria-c
   </nav>`;
 }
 
-function renderPage(tpl, t, locales, series, news) {
+/** The threat page is its own document, so it gets its own WebPage node. */
+function threatSchema(t, threat) {
+  const modified = pageModified(t, threat.updatedAt);
+  const url = `${SITE}/${t.path}`;
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', '@id': url + '#page', url, name: t.meta.title,
+        description: t.meta.description, inLanguage: t.htmlLang, dateModified: modified,
+        isPartOf: { '@id': SITE + '/#app' } },
+      { '@type': ['SoftwareApplication', 'WebApplication'], '@id': SITE + '/#app',
+        name: 'BTC Quantum Radar', url: SITE + '/', applicationCategory: 'SecurityApplication',
+        operatingSystem: 'Any', isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    ],
+  }).replaceAll('<', '\\u003c');
+}
+
+function renderThreatPage(tpl, t, group, threat, series) {
+  const root = '../'.repeat(t.path.split('/').filter(Boolean).length);
+  return resolve(tpl, t, {
+    root, 'site.base': SITE + '/',
+    'meta.title': esc(t.meta.title), 'meta.description': esc(t.meta.description),
+    hreflang: hreflangBlock(group),
+    HEADER: resolve(HEADER_TPL, t, { langmenu: langMenu(group, t), home: '/' + t.homePath, root }),
+    FOOTER: resolve(FOOTER_TPL, t, { footerlang: footerLang(group, t), TOPIC_LINKS: topicLinks(t) }),
+    SCHEMA: threatSchema(t, threat),
+    THREAT: threatDetail(t, threat, series.total),
+  });
+}
+
+/** Rejects a hand-edited or half-written JSON before it becomes a live figure. */
+function validateThreat(d) {
+  const check = (ok, field) => { if (!ok) throw new Error(`Invalid content/threat.json: ${field}`); };
+  const date = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
+  const period = s => typeof s === 'string' && (/^\d{4}(-(0[1-9]|1[0-2]))?$/.test(s) || date(s));
+  const number = (x, min, max = Infinity) => Number.isFinite(x) && x >= min && x <= max;
+  const text = (obj, field) => {
+    for (const lang of ORDER) check(typeof obj?.[lang] === 'string' && obj[lang].trim(), `${field}.${lang}`);
+  };
+  check(d.version === '1.1', 'version');
+  check(date(d.asOf) && date(d.updatedAt) && d.updatedAt >= d.asOf, 'assessment/update dates');
+  check(d.level?.scale === 10 && number(d.level.score, 0, 100), 'level.scale/score');
+  for (const key of ['current', 'previousQuarter', 'previousYear']) {
+    check(Number.isInteger(d.level[key]) && number(d.level[key], 0, d.level.scale), `level.${key}`);
+  }
+  text(d.level.label, 'level.label');
+  check(d.method?.scoring === 'geometric_mean' && d.method.scaleType === 'log', 'method');
+  text(d.method.note, 'method.note');
+  check(Object.keys(d.dimensions ?? {}).length === DIMENSIONS.length, 'dimensions');
+  for (const key of DIMENSIONS) {
+    const dim = d.dimensions[key];
+    check(dim && number(dim.value, 0, 100) && date(dim.updated), key);
+    check(['verified', 'draft'].includes(dim.status) && ['high', 'medium', 'low'].includes(dim.confidence), `${key}.status/confidence`);
+    text(dim.name, `${key}.name`);
+    text(dim.description, `${key}.description`);
+    for (const field of ['current', 'target', 'gapOrders']) check(number(dim.metric?.[field], 0), `${key}.metric.${field}`);
+    for (const field of ['display', 'targetDisplay', 'unit', 'basis']) text(dim.metric[field], `${key}.metric.${field}`);
+    check(Array.isArray(dim.history) && Array.isArray(dim.events), `${key}.history/events`);
+    for (const h of dim.history) check(period(h.date) && number(h.value, 0, 100) && number(h.metric, 0), `${key}.history`);
+    for (const e of dim.events) {
+      check(period(e.date) && /^[+-]?\d+(\.\d+)?$/.test(e.delta), `${key}.events`);
+      text(e.title, `${key}.events.title`);
+    }
+    check(Array.isArray(dim.sources) && dim.sources.length, `${key}.sources`);
+    for (const s of dim.sources) {
+      check(URL.canParse(s.url) && new URL(s.url).protocol === 'https:' && typeof s.label === 'string' && s.label.trim() && period(s.date), `${key}.sources`);
+    }
+  }
+  check(Array.isArray(d.changelog), 'changelog');
+  for (const entry of d.changelog) {
+    check(date(entry.date), 'changelog.date');
+    text(entry.change, 'changelog.change');
+    text(entry.reason, 'changelog.reason');
+  }
+}
+
+function renderPage(tpl, t, locales, series, news, threat) {
   const root = '../'.repeat(t.path.split('/').filter(Boolean).length);
   const copy = t.topic && t.topics[t.topic];
+  const withCard = !t.topic && threat;
   return resolve(tpl, t, {
     FAQ: t.faq.items.map(({ q, a, exposureChart }) => `<details><summary>${esc(q)}</summary>${answerHTML(a)}${exposureChart ? exposureFigure(t, exposureChart) : ''}</details>`).join('\n'),
     NEWS: newsBlock(t, root, news),
+    THREAT_CARD: withCard ? threatCard(t, threat, `/${t.homePath}${THREAT_PATH}`) : '',
+    CHECKER_CLASS: withCard ? 'checker-grid' : '',
     typetable: typeTable(t),
     bullets: t.method.bullets.map((b) => `      <li>${b}</li>`).join('\n'),
     todo: t.method.todo.map((b) => `      <li>${b}</li>`).join('\n'),
@@ -394,7 +477,7 @@ const robotsTxt = () => `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml
  * Deliberately English-only: it describes the site to a model, and the seven
  * human pages are already listed with their own descriptions.
  */
-function llmsTxt(locales, s, topicGroups) {
+function llmsTxt(locales, s, topicGroups, threat, threatPages) {
   const pages = locales
     .map((l) => `- [${l.name}](${SITE}/${l.path}): ${l.meta.description}`)
     .join('\n');
@@ -441,6 +524,14 @@ answers one question — where is the public key right now.
 - Snapshot date: ${s.asOf}
 - Bitcoin already exposed: ${num(s.total, 0)} BTC (${s.share.toFixed(1)}% of the ${num(s.supply, 0)} BTC supply) sits in outputs whose public keys are already visible on-chain.
 - Source of the figure: ${CREDIT} (${PUBLISHER}), ${SOURCE} — recomputed by a scheduled build, so the number on the site is the number in this file.
+
+## Quantum threat index
+
+- Current network level: L${threat.level.current} of ${threat.level.scale} (${threat.level.label.en}), assessed ${threat.asOf}; dataset updated ${threat.updatedAt}.
+- Composite score: ${threat.level.score}/100, not a probability. ${threat.method.note.en}
+- Dimensions: ${DIMENSIONS.map(key => threat.dimensions[key].name.en).join(', ')}.
+- Data file: \`content/threat.json\`; the pages are rebuilt when it changes.
+- Pages: ${threatPages.map((t) => `[${t.name}](${SITE}/${t.path})`).join(', ')}
 
 ## Reference facts
 
@@ -521,6 +612,7 @@ async function main() {
 
   const tpl = await readFile(TEMPLATE, 'utf8');
   const tpl404 = await readFile(join(ROOT, '404.template.html'), 'utf8');
+  const tplThreat = await readFile(THREAT_TEMPLATE, 'utf8');
   HEADER_TPL = (await readFile(join(PARTIALS, 'header.html'), 'utf8')).trimEnd();
   FOOTER_TPL = (await readFile(join(PARTIALS, 'footer.html'), 'utf8')).trimEnd();
   const series = await loadSeries();
@@ -539,7 +631,15 @@ async function main() {
       }
     }
   }
+  const threat = JSON.parse(await readFile(join(ROOT, 'content/threat.json'), 'utf8'));
+  validateThreat(threat);
   const homes = locales.map(l => ({ ...l, homePath: l.path, topics: topics[l.lang] }));
+  const threatPages = homes.map(l => {
+    const t = { ...l, path: `${l.path}${THREAT_PATH}`, meta: threatMeta(l),
+      contentModified: pageModified(l, threat.updatedAt) };
+    if (!t.meta.title?.trim() || !t.meta.description?.trim()) throw new Error(`Missing ${l.lang} threat meta`);
+    return t;
+  });
   const groups = [homes, ...TOPICS.map(topic => homes.map(l => {
     const copy = l.topics?.[topic];
     for (const field of ['title', 'description', 'h1', 'hint', 'explanation', 'link']) {
@@ -551,11 +651,16 @@ async function main() {
   const expected = groups.flatMap(group => group.map(t => ({
     file: join(ROOT, t.path, 'index.html'),
     label: `${t.path || './'}index.html`,
-    html: renderPage(tpl, t, group, series, news),
+    html: renderPage(tpl, t, group, series, news, threat),
   })));
-  expected.push({ file: join(ROOT, 'sitemap.xml'), label: 'sitemap.xml', html: sitemapXml(groups, series.asOf) });
+  expected.push(...threatPages.map(t => ({
+    file: join(ROOT, t.path, 'index.html'),
+    label: `${t.path}index.html`,
+    html: renderThreatPage(tplThreat, t, threatPages, threat, series),
+  })));
+  expected.push({ file: join(ROOT, 'sitemap.xml'), label: 'sitemap.xml', html: sitemapXml([...groups, threatPages], series.asOf) });
   expected.push({ file: join(ROOT, 'robots.txt'), label: 'robots.txt', html: robotsTxt() });
-  expected.push({ file: join(ROOT, 'llms.txt'), label: 'llms.txt', html: llmsTxt(locales, series, groups.slice(1)) });
+  expected.push({ file: join(ROOT, 'llms.txt'), label: 'llms.txt', html: llmsTxt(locales, series, groups.slice(1), threat, threatPages) });
   expected.push({ file: join(ROOT, '404.html'), label: '404.html', html: render404(tpl404, locales) });
 
   let stale = 0;
@@ -596,7 +701,7 @@ async function main() {
   }
 
   console.log(
-    `built ${groups.flat().length} pages · ${num(series.total, 0)} BTC (${series.share.toFixed(1)}%) as of ${series.asOf}`,
+    `built ${groups.flat().length + threatPages.length} pages · ${num(series.total, 0)} BTC (${series.share.toFixed(1)}%) as of ${series.asOf}`,
   );
 }
 
