@@ -7,19 +7,21 @@
     "scale": 10,
     "score": 28.7,
     "label": {
-      "en": "Elevated",
-      "zh-Hans": "警戒",
-      "zh-Hant": "警戒",
-      "ja": "警戒",
-      "ko": "경계",
-      "ru": "Повышенный",
-      "es": "Elevado"
+      "en": "Watch",
+      "zh-Hans": "关注",
+      "zh-Hant": "關注",
+      "ja": "注目",
+      "ko": "주시",
+      "ru": "Наблюдение",
+      "es": "Vigilancia"
     },
     "previousQuarter": 3,
     "previousYear": 2
   },
   "method": {
+    "doc": "content/threat-methodology.md",
     "scoring": "geometric_mean",
+    "levelMapping": "level = round(score / 10)",
     "scaleType": "log",
     "note": {
       "en": "Each score is the share of the gap already closed, measured on a logarithmic scale. The level is the geometric mean of the five scores, because a cryptographically relevant quantum computer needs all five at once. Scores change only on published evidence.",
@@ -191,13 +193,13 @@
           "es": "qubits lógicos"
         },
         "basis": {
-          "en": "Quantinuum Helios runs 48 error-corrected logical qubits on 98 physical qubits (Nov 2025). The target is the lowest published requirement for breaking one Bitcoin key (Google, 2026).",
-          "zh-Hans": "Quantinuum Helios 以 98 个物理量子比特运行 48 个纠错逻辑量子比特（2025 年 11 月）。目标值取已发表的最低需求：破解一枚比特币密钥所需（Google，2026）。",
-          "zh-Hant": "Quantinuum Helios 以 98 個物理量子位元運行 48 個糾錯邏輯量子位元（2025 年 11 月）。目標值取已發表的最低需求：破解一枚比特幣金鑰所需（Google，2026）。",
-          "ja": "Quantinuum Helios は 98 物理量子ビットで 48 論理量子ビットを誤り訂正付きで動作させました（2025 年 11 月）。目標は、ビットコインの鍵 1 つを解くのに必要な公表済み最小値です（Google、2026）。",
-          "ko": "Quantinuum Helios는 물리 큐비트 98개로 오류 정정 논리 큐비트 48개를 실행했습니다(2025년 11월). 목표값은 비트코인 키 하나를 깨는 데 필요한 발표된 최소 요구치입니다(Google, 2026).",
-          "ru": "Quantinuum Helios: 48 логических кубитов с коррекцией ошибок на 98 физических (ноябрь 2025). Цель — наименьшее опубликованное требование для взлома одного ключа Bitcoin (Google, 2026).",
-          "es": "Quantinuum Helios ejecuta 48 qubits lógicos con corrección de errores sobre 98 qubits físicos (nov. 2025). El objetivo es el requisito publicado más bajo para romper una clave de Bitcoin (Google, 2026)."
+          "en": "Quantinuum Helios runs 48 error-corrected logical qubits on 98 physical qubits (Nov 2025), and no machine has run more since. The score sits below the plain logarithmic ratio because demonstrated logical qubits still cannot carry deep algorithms. The target is the lowest published requirement for breaking one Bitcoin key (Google, 2026).",
+          "zh-Hans": "Quantinuum Helios 以 98 个物理量子比特运行 48 个纠错逻辑量子比特（2025 年 11 月），此后没有机器超过这一数字。分数低于纯对数比例，因为已演示的逻辑比特尚不能支撑深层算法。目标值取已发表的最低需求：破解一枚比特币密钥所需（Google，2026）。",
+          "zh-Hant": "Quantinuum Helios 以 98 個物理量子位元運行 48 個糾錯邏輯量子位元（2025 年 11 月），此後沒有機器超過這一數字。分數低於純對數比例，因為已演示的邏輯位元尚不能支撐深層演算法。目標值取已發表的最低需求：破解一枚比特幣金鑰所需（Google，2026）。",
+          "ja": "Quantinuum Helios は 98 物理量子ビットで 48 論理量子ビットを誤り訂正付きで動作させ（2025 年 11 月）、その後これを上回るマシンはありません。スコアが単純な対数比を下回るのは、実証済みの論理量子ビットがまだ深いアルゴリズムを支えられないためです。目標は、ビットコインの鍵 1 つを解くのに必要な公表済み最小値です（Google、2026）。",
+          "ko": "Quantinuum Helios는 물리 큐비트 98개로 오류 정정 논리 큐비트 48개를 실행했고(2025년 11월), 이후 이를 넘어선 기계는 없습니다. 점수가 단순 로그 비율보다 낮은 것은 실증된 논리 큐비트가 아직 깊은 알고리즘을 감당하지 못하기 때문입니다. 목표값은 비트코인 키 하나를 깨는 데 필요한 발표된 최소 요구치입니다(Google, 2026).",
+          "ru": "Quantinuum Helios: 48 логических кубитов с коррекцией ошибок на 98 физических (ноябрь 2025), и с тех пор ни одна машина не показала больше. Балл ниже простого логарифмического отношения, потому что продемонстрированные логические кубиты пока не выдерживают глубокие алгоритмы. Цель — наименьшее опубликованное требование для взлома одного ключа Bitcoin (Google, 2026).",
+          "es": "Quantinuum Helios ejecuta 48 qubits lógicos con corrección de errores sobre 98 qubits físicos (nov. 2025) y ninguna máquina lo ha superado desde entonces. La puntuación queda por debajo de la razón logarítmica simple porque los qubits lógicos demostrados aún no sostienen algoritmos profundos. El objetivo es el requisito publicado más bajo para romper una clave de Bitcoin (Google, 2026)."
         }
       },
       "history": [
@@ -257,7 +259,7 @@
       "value": 15,
       "status": "draft",
       "confidence": "medium",
-      "updated": "2026-12-05",
+      "updated": "2026-12-06",
       "metric": {
         "current": 5e-06,
         "target": 1e-10,
@@ -290,13 +292,13 @@
           "es": "tasa de error lógico por operación"
         },
         "basis": {
-          "en": "Quantinuum reported a record logical fidelity of 99.9995% on Helios (Oct 2026), about 5 errors per million logical operations, for isolated operations rather than deep circuits. The target is what roughly 100 million sequential gates require.",
-          "zh-Hans": "Quantinuum 报告 Helios 创下 99.9995% 的逻辑保真度纪录（2026 年 10 月），约每百万次逻辑操作错 5 次；这是孤立操作的成绩，不是深层电路。目标值是约一亿次连续门操作所需要达到的水平。",
-          "zh-Hant": "Quantinuum 報告 Helios 創下 99.9995% 的邏輯保真度紀錄（2026 年 10 月），約每一百萬次邏輯操作錯 5 次；這是孤立操作的成績，不是深層電路。目標值是約一億次連續門操作所需要達到的水平。",
-          "ja": "Quantinuum は Helios で論理忠実度 99.9995% の記録を報告しました（2026 年 10 月）。論理演算 100 万回あたり約 5 回の誤りですが、これは深い回路ではなく単独演算での成績です。目標は約 1 億回の連続ゲートに必要な水準です。",
-          "ko": "Quantinuum은 Helios에서 논리 충실도 99.9995% 기록을 보고했습니다(2026년 10월). 논리 연산 백만 번당 약 5번의 오류로, 깊은 회로가 아닌 단독 연산 기준입니다. 목표값은 약 1억 번의 연속 게이트에 필요한 수준입니다.",
-          "ru": "Quantinuum сообщила о рекордной логической точности 99,9995% на Helios (октябрь 2026) — около 5 ошибок на миллион логических операций, для изолированных операций, а не глубоких схем. Цель — уровень, нужный для примерно 100 миллионов последовательных вентилей.",
-          "es": "Quantinuum informó de una fidelidad lógica récord del 99,9995% en Helios (oct. 2026), unas 5 errores por millón de operaciones lógicas, en operaciones aisladas y no en circuitos profundos. El objetivo es lo que exigen unos 100 millones de puertas secuenciales."
+          "en": "Quantinuum reported a record logical fidelity of 99.9995% on Helios (Oct 2026), about 5 errors per million logical operations, on isolated operations rather than deep circuits. Its preprint of 2 Dec 2026 reports the first universal fault-tolerant logical computation driven by real-time GPU decoding: 8 logical qubits, with the per-layer logical error rate at 0.719%, down from 10.79% without GPU decoding. Deep-circuit layers therefore still sit near 7×10⁻³, three orders of magnitude above the isolated-operation record, so the record stays where it was. The target is what roughly 100 million sequential gates require.",
+          "zh-Hans": "Quantinuum 报告 Helios 创下 99.9995% 的逻辑保真度纪录（2026 年 10 月），约每百万次逻辑操作错 5 次；这是孤立操作的成绩，不是深层电路。其 2026 年 12 月 2 日的预印本报告了首个由实时 GPU 解码引导的通用容错逻辑计算：8 个逻辑比特，每层逻辑错误率 0.719%，不用 GPU 解码时为 10.79%。可见深层电路的每层错误率仍在 7×10⁻³ 量级，比孤立操作纪录高三个数量级，纪录未变。目标值是约一亿次连续门操作所需要达到的水平。",
+          "zh-Hant": "Quantinuum 報告 Helios 創下 99.9995% 的邏輯保真度紀錄（2026 年 10 月），約每一百萬次邏輯操作錯 5 次；這是孤立操作的成績，不是深層電路。其 2026 年 12 月 2 日的預印本報告了首個由即時 GPU 解碼引導的通用容錯邏輯計算：8 個邏輯位元，每層邏輯錯誤率 0.719%，不用 GPU 解碼時為 10.79%。可見深層電路的每層錯誤率仍在 7×10⁻³ 量級，比孤立操作紀錄高三個數量級，紀錄未變。目標值是約一億次連續門操作所需要達到的水平。",
+          "ja": "Quantinuum は Helios で論理忠実度 99.9995% の記録を報告しました（2026 年 10 月）。論理演算 100 万回あたり約 5 回の誤りですが、深い回路ではなく単独演算での成績です。2026 年 12 月 2 日のプレプリントでは、リアルタイム GPU デコードで駆動する初の汎用フォールトトレラント論理計算を報告しています。論理量子ビット 8 個で、層あたりの論理誤り率は 0.719%（GPU デコードなしでは 10.79%）でした。深い回路の層あたり誤り率は依然 7×10⁻³ 程度で、単独演算の記録より 3 桁高く、記録は変わっていません。目標は約 1 億回の連続ゲートに必要な水準です。",
+          "ko": "Quantinuum은 Helios에서 논리 충실도 99.9995% 기록을 보고했습니다(2026년 10월). 논리 연산 백만 번당 약 5번의 오류로, 깊은 회로가 아닌 단독 연산 기준입니다. 2026년 12월 2일 프리프린트는 실시간 GPU 디코딩으로 구동되는 최초의 범용 결함 허용 논리 연산을 보고했습니다. 논리 큐비트 8개, 층당 논리 오류율은 0.719%(GPU 디코딩 없이는 10.79%)였습니다. 깊은 회로의 층당 오류율은 여전히 7×10⁻³ 수준으로 단독 연산 기록보다 세 자릿수 높아, 기록은 그대로입니다. 목표값은 약 1억 번의 연속 게이트에 필요한 수준입니다.",
+          "ru": "Quantinuum сообщила о рекордной логической точности 99,9995% на Helios (октябрь 2026) — около 5 ошибок на миллион логических операций, для изолированных операций, а не глубоких схем. В препринте от 2 декабря 2026 описано первое универсальное отказоустойчивое логическое вычисление под управлением декодирования на GPU в реальном времени: 8 логических кубитов, частота логических ошибок на слой 0,719% против 10,79% без GPU-декодирования. То есть на слое глубокой схемы по-прежнему около 7×10⁻³ — на три порядка выше рекорда для изолированных операций, и рекорд не меняется. Цель — уровень, нужный для примерно 100 миллионов последовательных вентилей.",
+          "es": "Quantinuum informó de una fidelidad lógica récord del 99,9995% en Helios (oct. 2026), unas 5 errores por millón de operaciones lógicas, en operaciones aisladas y no en circuitos profundos. Su preprint del 2 de diciembre de 2026 describe el primer cálculo lógico tolerante a fallos universal guiado por decodificación con GPU en tiempo real: 8 qubits lógicos, con una tasa de error lógico por capa del 0,719% frente al 10,79% sin decodificación con GPU. Las capas de circuitos profundos siguen por tanto en torno a 7×10⁻³, tres órdenes de magnitud por encima del récord en operaciones aisladas, así que el récord no cambia. El objetivo es lo que exigen unos 100 millones de puertas secuenciales."
         }
       },
       "history": [
@@ -324,6 +326,19 @@
             "ru": "Рекорд логической точности 99,9995% на Helios",
             "es": "Fidelidad lógica récord del 99,9995% en Helios"
           }
+        },
+        {
+          "date": "2026-12-02",
+          "delta": "+0",
+          "title": {
+            "en": "First GPU-decoded universal fault-tolerant logical computation (8 logical qubits)",
+            "zh-Hans": "首个由 GPU 解码引导的通用容错逻辑计算（8 个逻辑比特）",
+            "zh-Hant": "首個由 GPU 解碼引導的通用容錯邏輯計算（8 個邏輯位元）",
+            "ja": "GPU デコードで駆動する初の汎用フォールトトレラント論理計算（論理量子ビット 8 個）",
+            "ko": "GPU 디코딩으로 구동되는 최초의 범용 결함 허용 논리 연산(논리 큐비트 8개)",
+            "ru": "Первое универсальное отказоустойчивое логическое вычисление с GPU-декодированием (8 логических кубитов)",
+            "es": "Primer cálculo lógico tolerante a fallos universal con decodificación GPU (8 qubits lógicos)"
+          }
         }
       ],
       "sources": [
@@ -349,14 +364,14 @@
         "zh-Hans": "已发表的、破解一枚比特币密钥所需逻辑量子比特的最低估算。当估算降到现有机器已经能运行的水平时，这一轴闭合。",
         "zh-Hant": "已發表的、破解一枚比特幣金鑰所需邏輯量子位元的最低估算。當估算降到現有機器已經能運行的水平時，這一軸閉合。",
         "ja": "ビットコインの鍵 1 つを解くのに必要な論理量子ビットの、公表済み最小見積もり。見積もりが既存マシンの到達点まで下がれば、この軸は閉じます。",
-        "ko": "비트코인 키 하나를 깨는 데 필요한 논리 큐비트의 발표된 최소 추정치. 추정치가 기존 기계의 도달 수준까지 내려오면 이 축은 닫힙니다.",
+        "ko": "비트코인 키 하나를 깨는 데 필요한 논리 큐비트의 발표된 최소 추정치. 추정치가 기존 기계의 도달 수준까지 내려오면 이 축이 닫힙니다.",
         "ru": "Наименьшая опубликованная оценка логических кубитов, нужных для взлома одного ключа Bitcoin. Ось закрывается, когда оценка упадёт до уровня уже работающих машин.",
         "es": "La menor estimación publicada de los qubits lógicos necesarios para romper una clave de Bitcoin. El eje se cierra cuando la estimación cae hasta lo que las máquinas ya ejecutan."
       },
       "value": 56,
       "status": "verified",
       "confidence": "high",
-      "updated": "2026-12-05",
+      "updated": "2026-12-06",
       "metric": {
         "current": 1200,
         "target": 48,
@@ -389,13 +404,13 @@
           "es": "qubits lógicos necesarios"
         },
         "basis": {
-          "en": "Google Quantum AI and co-authors (Mar 2026): at most 1,200 logical qubits and 90 million Toffoli gates, or 1,450 qubits and 70 million gates, needing under 500,000 physical qubits and running in minutes.",
-          "zh-Hans": "Google Quantum AI 与合作者（2026 年 3 月）：最多 1,200 个逻辑量子比特、9,000 万个 Toffoli 门，或 1,450 个比特、7,000 万个门；需要不到 50 万个物理量子比特，运行时间以分钟计。",
-          "zh-Hant": "Google Quantum AI 與合作者（2026 年 3 月）：最多 1,200 個邏輯量子位元、9,000 萬個 Toffoli 門，或 1,450 個位元、7,000 萬個門；需要不到 50 萬個物理量子位元，運行時間以分鐘計。",
-          "ja": "Google Quantum AI と共著者（2026 年 3 月）：最大で論理量子ビット 1,200 個と Toffoli ゲート 9,000 万回、または 1,450 個と 7,000 万回。必要な物理量子ビットは 50 万個未満で、実行時間は数分です。",
-          "ko": "Google Quantum AI와 공동 저자(2026년 3월): 최대 논리 큐비트 1,200개와 Toffoli 게이트 9,000만 회, 또는 1,450개와 7,000만 회. 필요한 물리 큐비트는 50만 개 미만이며 실행 시간은 수 분입니다.",
-          "ru": "Google Quantum AI с соавторами (март 2026): не более 1 200 логических кубитов и 90 млн вентилей Тоффоли, либо 1 450 кубитов и 70 млн вентилей; нужно менее 500 000 физических кубитов, время работы — минуты.",
-          "es": "Google Quantum AI y coautores (mar. 2026): como máximo 1.200 qubits lógicos y 90 millones de puertas Toffoli, o 1.450 qubits y 70 millones de puertas; necesita menos de 500.000 qubits físicos y se ejecuta en minutos."
+          "en": "Google Quantum AI and co-authors (Mar 2026): at most 1,200 logical qubits and 90 million Toffoli gates, or 1,450 qubits and 70 million gates, needing under 500,000 physical qubits and running in minutes. Later architecture estimates do not go lower on logical qubits: IonQ (Häner et al., Sep 2026) about 1,457 logical qubits and 19,397 trapped ions over roughly 26 days, and Caltech with Oratomic (Mar 2026) about 10,000–26,000 neutral-atom physical qubits over about 10 days, reported in physical qubits.",
+          "zh-Hans": "Google Quantum AI 与合作者（2026 年 3 月）：最多 1,200 个逻辑量子比特、9,000 万个 Toffoli 门，或 1,450 个比特、7,000 万个门；需要不到 50 万个物理量子比特，运行时间以分钟计。此后的架构估算在逻辑比特上没有更低：IonQ（Häner 等，2026 年 9 月）约 1,457 个逻辑比特、19,397 个离子阱物理比特，约 26 天；Caltech 与 Oratomic（2026 年 3 月）约 10,000–26,000 个中性原子物理比特，约 10 天，只给出物理比特数。",
+          "zh-Hant": "Google Quantum AI 與合作者（2026 年 3 月）：最多 1,200 個邏輯量子位元、9,000 萬個 Toffoli 門，或 1,450 個位元、7,000 萬個門；需要不到 50 萬個物理量子位元，運行時間以分鐘計。此後的架構估算在邏輯位元上沒有更低：IonQ（Häner 等，2026 年 9 月）約 1,457 個邏輯位元、19,397 個離子阱物理位元，約 26 天；Caltech 與 Oratomic（2026 年 3 月）約 10,000–26,000 個中性原子物理位元，約 10 天，只給出物理位元數。",
+          "ja": "Google Quantum AI と共著者（2026 年 3 月）：最大で論理量子ビット 1,200 個と Toffoli ゲート 9,000 万回、または 1,450 個と 7,000 万回。必要な物理量子ビットは 50 万個未満で、実行時間は数分です。その後のアーキテクチャ別見積もりで論理量子ビットがさらに下がるものはありません。IonQ（Häner ら、2026 年 9 月）は論理量子ビット約 1,457 個、イオントラップ物理量子ビット 19,397 個、約 26 日。Caltech と Oratomic（2026 年 3 月）は中性原子の物理量子ビット約 10,000〜26,000 個、約 10 日で、物理量子ビット数のみの報告です。",
+          "ko": "Google Quantum AI와 공동 저자(2026년 3월): 최대 논리 큐비트 1,200개와 Toffoli 게이트 9,000만 회, 또는 1,450개와 7,000만 회. 필요한 물리 큐비트는 50만 개 미만이며 실행 시간은 수 분입니다. 이후의 아키텍처별 추정치는 논리 큐비트 기준으로 더 낮지 않습니다. IonQ(Häner 등, 2026년 9월)는 논리 큐비트 약 1,457개, 이온 트랩 물리 큐비트 19,397개, 약 26일. Caltech과 Oratomic(2026년 3월)은 중성 원자 물리 큐비트 약 10,000~26,000개, 약 10일로, 물리 큐비트 수만 제시했습니다.",
+          "ru": "Google Quantum AI с соавторами (март 2026): не более 1 200 логических кубитов и 90 млн вентилей Тоффоли, либо 1 450 кубитов и 70 млн вентилей; нужно менее 500 000 физических кубитов, время работы — минуты. Более поздние оценки по архитектурам ниже по логическим кубитам не опускаются: IonQ (Häner и др., сентябрь 2026) — около 1 457 логических кубитов и 19 397 физических ионов в ловушке, около 26 дней; Caltech с Oratomic (март 2026) — около 10 000–26 000 физических нейтральных атомов, около 10 дней, с указанием только физических кубитов.",
+          "es": "Google Quantum AI y coautores (mar. 2026): como máximo 1.200 qubits lógicos y 90 millones de puertas Toffoli, o 1.450 qubits y 70 millones de puertas; necesita menos de 500.000 qubits físicos y se ejecuta en minutos. Las estimaciones posteriores por arquitectura no son inferiores en qubits lógicos: IonQ (Häner et al., sep. 2026) unos 1.457 qubits lógicos y 19.397 iones atrapados durante unos 26 días, y Caltech con Oratomic (mar. 2026) unos 10.000–26.000 qubits físicos de átomos neutros durante unos 10 días, expresados en qubits físicos."
         }
       },
       "history": [
@@ -548,47 +563,164 @@
       ]
     }
   },
-  "changelog": [
+  "bands": [
     {
-      "date": "2026-12-06",
-      "change": {
-        "en": "Schema 1.1: every human-readable string is now a per-language object (en, zh-Hans, zh-Hant, ja, ko, ru, es); numbers stay language-neutral.",
-        "zh-Hans": "结构 1.1：所有给人看的文字都改成按语言分键的对象（en、zh-Hans、zh-Hant、ja、ko、ru、es）；数字保持与语言无关。",
-        "zh-Hant": "結構 1.1：所有給人看的文字都改成按語言分鍵的對象（en、zh-Hans、zh-Hant、ja、ko、ru、es）；數字保持與語言無關。",
-        "ja": "スキーマ 1.1：人が読む文字列はすべて言語別オブジェクト（en、zh-Hans、zh-Hant、ja、ko、ru、es）になりました。数値は言語に依存しません。",
-        "ko": "스키마 1.1: 사람이 읽는 모든 문자열이 언어별 객체(en, zh-Hans, zh-Hant, ja, ko, ru, es)가 됐습니다. 숫자는 언어와 무관합니다.",
-        "ru": "Схема 1.1: все человекочитаемые строки теперь объекты по языкам (en, zh-Hans, zh-Hant, ja, ko, ru, es); числа от языка не зависят.",
-        "es": "Esquema 1.1: todo texto legible es ahora un objeto por idioma (en, zh-Hans, zh-Hant, ja, ko, ru, es); los números no dependen del idioma."
+      "min": 0,
+      "max": 2,
+      "color": "green",
+      "name": {
+        "en": "Safe",
+        "zh-Hans": "安全",
+        "zh-Hant": "安全",
+        "ja": "安全",
+        "ko": "안전",
+        "ru": "Безопасно",
+        "es": "Seguro"
       },
-      "reason": {
-        "en": "The site renders in seven languages.",
-        "zh-Hans": "站点以七种语言发布。",
-        "zh-Hant": "站點以七種語言發布。",
-        "ja": "サイトは 7 言語で公開されています。",
-        "ko": "사이트가 7개 언어로 제공됩니다.",
-        "ru": "Сайт выходит на семи языках.",
-        "es": "El sitio se publica en siete idiomas."
+      "description": {
+        "en": "Quantum computers are nowhere near breaking ECDSA.",
+        "zh-Hans": "量子计算机远未达到破解 ECDSA 的能力。",
+        "zh-Hant": "量子電腦遠未達到破解 ECDSA 的能力。",
+        "ja": "量子コンピュータは ECDSA の解読にはまだ程遠い段階です。",
+        "ko": "양자 컴퓨터는 아직 ECDSA를 깨는 능력에 한참 못 미칩니다.",
+        "ru": "Квантовые компьютеры пока далеки от взлома ECDSA.",
+        "es": "Los ordenadores cuánticos están aún lejos de romper ECDSA."
       }
     },
     {
-      "date": "2026-12-06",
+      "min": 3,
+      "max": 4,
+      "color": "blue",
+      "name": {
+        "en": "Watch",
+        "zh-Hans": "关注",
+        "zh-Hant": "關注",
+        "ja": "注目",
+        "ko": "주시",
+        "ru": "Наблюдение",
+        "es": "Vigilancia"
+      },
+      "description": {
+        "en": "The technology keeps advancing; start learning the migration options.",
+        "zh-Hans": "技术持续推进，建议开始了解迁移方案。",
+        "zh-Hant": "技術持續推進，建議開始了解遷移方案。",
+        "ja": "技術は進み続けています。移行の選択肢を知り始める段階です。",
+        "ko": "기술이 계속 진전 중입니다. 이전 방안을 알아보기 시작할 단계입니다.",
+        "ru": "Технология продолжает развиваться; пора изучать варианты миграции.",
+        "es": "La tecnología sigue avanzando; conviene empezar a conocer las opciones de migración."
+      }
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "color": "yellow",
+      "name": {
+        "en": "Alert",
+        "zh-Hans": "警戒",
+        "zh-Hant": "警戒",
+        "ja": "警戒",
+        "ko": "경계",
+        "ru": "Тревога",
+        "es": "Alerta"
+      },
+      "description": {
+        "en": "Key indicators are closing on the threshold; exposed addresses should move soon.",
+        "zh-Hans": "关键指标逼近门槛，暴露地址应尽快转移。",
+        "zh-Hant": "關鍵指標逼近門檻，暴露地址應盡快轉移。",
+        "ja": "主要指標がしきい値に迫っています。露出したアドレスは早めの移行を。",
+        "ko": "핵심 지표가 문턱에 근접했습니다. 노출된 주소는 서둘러 이전해야 합니다.",
+        "ru": "Ключевые показатели приближаются к порогу; открытые адреса следует перевести как можно скорее.",
+        "es": "Los indicadores clave se acercan al umbral; las direcciones expuestas deberían moverse pronto."
+      }
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "color": "orange",
+      "name": {
+        "en": "High risk",
+        "zh-Hans": "高危",
+        "zh-Hant": "高危",
+        "ja": "高リスク",
+        "ko": "고위험",
+        "ru": "Высокий риск",
+        "es": "Riesgo alto"
+      },
+      "description": {
+        "en": "Small-scale breaks have been demonstrated; exposed public keys face a real threat.",
+        "zh-Hans": "已出现小规模实证，暴露公钥面临现实威胁。",
+        "zh-Hant": "已出現小規模實證，暴露公鑰面臨現實威脅。",
+        "ja": "小規模な解読が実証され、露出した公開鍵が現実の脅威にさらされています。",
+        "ko": "소규모 해독이 실증됐고, 노출된 공개키가 현실적인 위협에 직면했습니다.",
+        "ru": "Маломасштабные взломы уже продемонстрированы; открытые ключи под реальной угрозой.",
+        "es": "Ya se han demostrado rupturas a pequeña escala; las claves públicas expuestas afrontan una amenaza real."
+      }
+    },
+    {
+      "min": 9,
+      "max": 10,
+      "color": "red",
+      "name": {
+        "en": "Critical",
+        "zh-Hans": "临界",
+        "zh-Hant": "臨界",
+        "ja": "臨界",
+        "ko": "임계",
+        "ru": "Критический",
+        "es": "Crítico"
+      },
+      "description": {
+        "en": "A single key can be broken in feasible time; the network is in an emergency state.",
+        "zh-Hans": "可在可行时间内破解单个密钥，网络进入紧急状态。",
+        "zh-Hant": "可在可行時間內破解單個金鑰，網絡進入緊急狀態。",
+        "ja": "単一の鍵を現実的な時間で解読可能。ネットワークは緊急事態です。",
+        "ko": "단일 키를 현실적인 시간 안에 깰 수 있어, 네트워크가 비상 상태입니다.",
+        "ru": "Один ключ можно взломать за реальное время; сеть в чрезвычайном состоянии.",
+        "es": "Una sola clave puede romperse en un tiempo factible; la red está en estado de emergencia."
+      }
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-09",
       "change": {
-        "en": "demonstrated metric corrected: 22 → 15 bits.",
-        "zh-Hans": "demonstrated 指标更正：22 → 15 位。",
-        "zh-Hant": "demonstrated 指標更正：22 → 15 位。",
-        "ja": "demonstrated の指標を修正：22 → 15 ビット。",
-        "ko": "demonstrated 지표 정정: 22 → 15비트.",
-        "ru": "Показатель demonstrated исправлен: 22 → 15 бит.",
-        "es": "Métrica de demonstrated corregida: de 22 a 15 bits."
+        "en": "IonQ (Häner et al.) published a trapped-ion estimate of about 1,457 logical qubits and 19,397 physical ions for breaking one Bitcoin key in roughly 26 days.",
+        "zh-Hans": "IonQ（Häner 等）发表离子阱估算：破解一枚比特币密钥约需 1,457 个逻辑比特、19,397 个离子阱物理比特，耗时约 26 天。",
+        "zh-Hant": "IonQ（Häner 等）發表離子阱估算：破解一枚比特幣金鑰約需 1,457 個邏輯位元、19,397 個離子阱物理位元，耗時約 26 天。",
+        "ja": "IonQ（Häner ら）がイオントラップ方式の見積もりを公表：ビットコインの鍵 1 つを解くのに論理量子ビット約 1,457 個、イオントラップ物理量子ビット 19,397 個、約 26 日。",
+        "ko": "IonQ(Häner 등)가 이온 트랩 방식 추정치를 발표했습니다. 비트코인 키 하나를 깨는 데 논리 큐비트 약 1,457개, 이온 트랩 물리 큐비트 19,397개, 약 26일이 걸립니다.",
+        "ru": "IonQ (Häner и др.) опубликовала оценку для ионной ловушки: около 1 457 логических кубитов и 19 397 физических ионов, около 26 дней на один ключ Bitcoin.",
+        "es": "IonQ (Häner et al.) publicó una estimación en iones atrapados: unos 1.457 qubits lógicos y 19.397 iones físicos para romper una clave de Bitcoin en unos 26 días."
       },
       "reason": {
-        "en": "The public record is the Q-Day Prize result of April 2026 (15 bits); no 22-bit break is on record.",
-        "zh-Hans": "公开纪录是 2026 年 4 月 Q-Day Prize 的 15 位；没有 22 位的纪录在案。",
-        "zh-Hant": "公開紀錄是 2026 年 4 月 Q-Day Prize 的 15 位；沒有 22 位的紀錄在案。",
-        "ja": "公の記録は 2026 年 4 月の Q-Day Prize の 15 ビットで、22 ビットの記録はありません。",
-        "ko": "공개 기록은 2026년 4월 Q-Day Prize의 15비트이며, 22비트 기록은 없습니다.",
-        "ru": "Публичный рекорд — результат Q-Day Prize в апреле 2026 года (15 бит); взлома на 22 бита в открытых источниках нет.",
-        "es": "El récord público es el resultado del Q-Day Prize de abril de 2026 (15 bits); no consta ninguna ruptura de 22 bits."
+        "en": "The estimate is above the 1,200-logical-qubit minimum from Babbush et al. (Mar 2026), so the lowest published requirement — the metric on this axis — stays at 1,200.",
+        "zh-Hans": "该估算高于 Babbush 等（2026 年 3 月）1,200 个逻辑比特的最低值，因此本轴指标（已发表的最低需求）仍为 1,200。",
+        "zh-Hant": "該估算高於 Babbush 等（2026 年 3 月）1,200 個邏輯位元的最低值，因此本軸指標（已發表的最低需求）仍為 1,200。",
+        "ja": "この見積もりは Babbush ら（2026 年 3 月）の最小値である論理量子ビット 1,200 個を上回るため、この軸の指標（公表済み最小要件）は 1,200 のままです。",
+        "ko": "이 추정치는 Babbush 등(2026년 3월)의 최소치인 논리 큐비트 1,200개보다 높아, 이 축의 지표(발표된 최소 요구치)는 1,200으로 유지됩니다.",
+        "ru": "Оценка выше минимума в 1 200 логических кубитов у Babbush и др. (март 2026), поэтому наименьшее опубликованное требование — показатель этой оси — остаётся 1 200.",
+        "es": "La estimación supera el mínimo de 1.200 qubits lógicos de Babbush et al. (mar. 2026), así que el requisito publicado más bajo —la métrica de este eje— sigue en 1.200."
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "change": {
+        "en": "Quantinuum published a preprint on the first universal fault-tolerant logical computation driven by real-time GPU decoding: 8 logical qubits, with the per-layer logical error rate falling from 10.79% to 0.719% once GPU decoding is used.",
+        "zh-Hans": "Quantinuum 发表预印本，报告首个由实时 GPU 解码引导的通用容错逻辑计算：8 个逻辑比特，启用 GPU 解码后每层逻辑错误率由 10.79% 降至 0.719%。",
+        "zh-Hant": "Quantinuum 發表預印本，報告首個由即時 GPU 解碼引導的通用容錯邏輯計算：8 個邏輯位元，啟用 GPU 解碼後每層邏輯錯誤率由 10.79% 降至 0.719%。",
+        "ja": "Quantinuum が、リアルタイム GPU デコードで駆動する初の汎用フォールトトレラント論理計算のプレプリントを公開：論理量子ビット 8 個で、GPU デコードにより層あたりの論理誤り率は 10.79% から 0.719% に低下しました。",
+        "ko": "Quantinuum이 실시간 GPU 디코딩으로 구동되는 최초의 범용 결함 허용 논리 연산 프리프린트를 공개했습니다. 논리 큐비트 8개이며, GPU 디코딩으로 층당 논리 오류율이 10.79%에서 0.719%로 낮아졌습니다.",
+        "ru": "Quantinuum опубликовала препринт о первом универсальном отказоустойчивом логическом вычислении под управлением декодирования на GPU в реальном времени: 8 логических кубитов, частота логических ошибок на слой снижается с 10,79% до 0,719% при GPU-декодировании.",
+        "es": "Quantinuum publicó un preprint sobre el primer cálculo lógico tolerante a fallos universal guiado por decodificación con GPU en tiempo real: 8 qubits lógicos, con la tasa de error lógico por capa bajando del 10,79% al 0,719% al usar decodificación con GPU."
+      },
+      "reason": {
+        "en": "It is a deep-circuit result, not a new best rate: the reported 0.719% per layer is about 7×10⁻³, far above the ≈5×10⁻⁶ per operation set by isolated operations, so the best demonstrated logical error rate is unchanged.",
+        "zh-Hans": "这是深层电路的结果，不是新的最佳错误率：所报的每层 0.719% 约为 7×10⁻³，远高于孤立操作创下的每次操作约 5×10⁻⁶，因此已演示的最佳逻辑错误率不变。",
+        "zh-Hant": "這是深層電路的結果，不是新的最佳錯誤率：所報的每層 0.719% 約為 7×10⁻³，遠高於孤立操作創下的每次操作約 5×10⁻⁶，因此已演示的最佳邏輯錯誤率不變。",
+        "ja": "これは深い回路の結果であり、新しい最良誤り率ではありません。報告された層あたり 0.719% は約 7×10⁻³ で、単独演算が記録した 1 演算あたり約 5×10⁻⁶ を大きく上回るため、実証済みの最良の論理誤り率は変わりません。",
+        "ko": "깊은 회로의 결과이며 새로운 최상 오류율이 아닙니다. 보고된 층당 0.719%는 약 7×10⁻³로, 단독 연산이 세운 연산당 약 5×10⁻⁶보다 훨씬 높아 실증된 최상의 논리 오류율은 그대로입니다.",
+        "ru": "Это результат для глубокой схемы, а не новый лучший показатель: указанные 0,719% на слой — это около 7×10⁻³, намного выше ≈5×10⁻⁶ на операцию у изолированных операций, поэтому лучшая продемонстрированная частота логических ошибок не меняется.",
+        "es": "Es un resultado de circuito profundo, no una nueva mejor tasa: el 0,719% por capa reportado equivale a ≈7×10⁻³, muy por encima del ≈5×10⁻⁶ por operación de las operaciones aisladas, así que la mejor tasa de error lógico demostrada no cambia."
       }
     }
   ]
