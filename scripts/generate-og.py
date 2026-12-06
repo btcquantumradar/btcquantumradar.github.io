@@ -1,4 +1,4 @@
-"""Regenerate only assets/og/*.png (no network, no site build).
+"""Regenerate assets/og/*.png and assets/og.png (no network, no site build).
 
 From the repo root on macOS with system fonts and ImageMagick 7 (`magick`):
   python3 -m venv /tmp/btc-og-env
@@ -6,7 +6,7 @@ From the repo root on macOS with system fonts and ImageMagick 7 (`magick`):
   /tmp/btc-og-env/bin/python scripts/generate-og.py
   node --test test/og.test.mjs
 
-Copy comes from i18n (brand + hero.tagline); artwork from assets/logo.svg.
+Copy comes from i18n (brand + hero.tagline, with an English card-specific question); artwork from assets/logo.svg.
 The face indices select regional glyphs, not OS fallback fonts. For identical
 pixels use matching system fonts and renderer versions (ImageMagick 7.1.1-47).
 """
@@ -39,6 +39,8 @@ def font(face, size):
 
 def card(locale, logo):
     lang, title, subtitle = locale['lang'], locale['brand'], locale['hero']['tagline']
+    if lang == 'en':
+        subtitle = 'Is your address at risk of a quantum attack?'
     face = FACES[lang]
     with TTFont(face[0], fontNumber=face[1]) as tt:
         missing = set(map(ord, title + subtitle)) - tt.getBestCmap().keys()
@@ -93,3 +95,4 @@ if __name__ == '__main__':
     for path in sorted((ROOT / 'i18n').glob('*.json')):
         locale = json.loads(path.read_text(encoding='utf-8'))
         card(locale, logo).save(out / (locale['lang'] + '.png'), optimize=True)
+    (out.parent / 'og.png').write_bytes((out / 'en.png').read_bytes())
