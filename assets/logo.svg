@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 120" width="120" height="120">
+  <title>BTC Quantum Radar</title>
+  <desc>A golden Bitcoin face in Satoshi’s hood breaks through a red quantum orbit.</desc>
+  <defs>
+    <path id="orbit" d="M109 45L104 44L106 38C94 31 57 45 33 61C16 73 8 84 12 88C21 97 66 80 98 59L98 54L112 50L106 63L103 61C83 80 35 105 12 100C-3 97 3 81 18 67C42 44 88 21 108 26C117 28 117 35 109 45Z" fill="#f65226" stroke="#21170f" stroke-opacity="1" stroke-width="3.7" stroke-linejoin="round"/>
+    <clipPath id="near"><path d="M0 83L116 52V114H0Z M96 50H116V65H96Z"/></clipPath>
+  </defs>
+  <use href="#orbit" xlink:href="#orbit"/>
+  <g stroke="#21170f" stroke-linecap="round" stroke-linejoin="round">
+    <!-- The cowl is broad at the temples and gathers to a point at the collar. -->
+    <path d="M28 69C26 51 36 23 51 12C57 8 63 6 69 7C83 9 94 38 94 59C94 70 91 78 92 83L98 92Q99 96 94 98L62 111Q58 113 54 111L29 101Q25 99 27 94L31 84Q32 81 28 69Z" fill="#21170f" stroke="#21170f" stroke-opacity="1" stroke-width="5"/>
+    <path d="M27 65C26 47 37 21 50 12C56 7 63 5 68 6C83 8 92 37 92 56C92 70 86 79 88 84L95 92L59 107L27 96L32 82Q33 78 27 65Z" fill="#fff4df" stroke="#21170f" stroke-opacity="1" stroke-width="4.2"/>
+    <path d="M38 52C40 38 52 22 64 19Q68 18 72 22C82 32 87 49 84 62C81 73 69 84 59 87C49 86 38 75 36 65Q35 59 38 52Z" fill="#21170f" stroke="#21170f" stroke-opacity="1" stroke-width="3"/>
+    <path d="M40 50C44 37 55 27 65 24C74 27 81 41 81 52C81 65 72 75 60 80C50 78 41 69 39 60Q38 54 40 50Z" fill="#fbd440" stroke="#21170f" stroke-opacity="1" stroke-width="2.5"/>
+    <path d="M34 70Q37 82 48 89M83 72Q81 80 76 85" fill="none" stroke="#21170f" stroke-opacity="1" stroke-width="3.2"/>
+  </g>
+  <!-- Drawn rather than typeset so the currency sign never falls back to a font. -->
+  <g fill="#21170f" transform="rotate(11 60 52)">
+    <path fill-rule="evenodd" d="M47 39H62C69 39 74 41.5 74 47C74 50.2 72.2 52.2 69.4 53.4C73.2 54.4 75 56.9 74.6 60.3C74 66 68.4 68 61.5 68H47V63H50V44H47ZM57 44.5V51H61C64.6 51 66.5 49.9 66.5 47.7S64.5 44.5 61 44.5ZM57 56V62.6H61.6C65.8 62.6 67.3 61.3 67.3 59.2S65.2 56 61.7 56Z"/>
+    <path d="M53 34H57V41H53ZM61 34H65V41H61ZM53 66H57V73H53ZM61 66H65V73H61Z"/>
+  </g>
+  <!-- Near arc: a tapered pen stroke with a snapped, lightning-shaped tip. -->
+  <g clip-path="url(#near)"><use href="#orbit" xlink:href="#orbit"/></g>
+</svg>

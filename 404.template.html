@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="{{htmlLang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{notfound.title}} — BTC Quantum Radar</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="{{notfound.body}}">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="/assets/fonts.css">
+<script>
+/* Same pre-paint bootstrap as the main pages: an explicit "light" must win
+   over a dark OS preference. */
+(function(){try{var t=localStorage.getItem("theme");
+if(t==="dark"){document.documentElement.classList.add("dark");return;}
+if(t==="light"){return;}}catch(e){}
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.classList.add("dark");}})();
+</script>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+{{HEADER}}
+
+<main class="page">
+
+  <section class="hero nf">
+    <p class="eyebrow">404</p>
+    <h1 class="hero-title" data-nf="title">{{notfound.title}}</h1>
+    <p class="hero-note" data-nf="body">{{notfound.body}}</p>
+    <p class="nf-actions">
+      <a class="btn primary" href="/" data-nf-cta data-nf="cta">{{notfound.cta}}</a>
+      <a class="btn" href="/#method" data-nf="method">{{notfound.method}}</a>
+    </p>
+  </section>
+
+</main>
+
+{{FOOTER}}
+
+<script type="application/json" id="nf-i18n">{{MAP}}</script>
+<script>
+/* The 404 body is served at any path, so it ships in English and swaps itself
+   for the visitor's language. Without JavaScript the English text stands. */
+(function () {
+  var el = document.getElementById('nf-i18n');
+  if (!el) return;
+  var map = JSON.parse(el.textContent);
+  var prefs = navigator.languages || [navigator.language || 'en'];
+  var pick = 'en';
+  for (var i = 0; i < prefs.length; i++) {
+    var tag = String(prefs[i]).toLowerCase();
+    if (tag.indexOf('zh') === 0) { pick = /hant|-tw|-hk|-mo/.test(tag) ? 'zh-Hant' : 'zh-Hans'; break; }
+    var m = tag.match(/^(ja|ko|ru|es|en)\b/);
+    if (m) { pick = m[1]; break; }
+  }
+  var d = map[pick];
+  if (pick === 'en' || !d) return;
+
+  document.documentElement.lang = pick;
+  document.title = d.nf.title + ' — BTC Quantum Radar';
+
+  var nodes = document.querySelectorAll('[data-nf]');
+  for (var j = 0; j < nodes.length; j++) {
+    var key = nodes[j].getAttribute('data-nf');
+    if (d.nf[key]) nodes[j].textContent = d.nf[key];
+  }
+  var cta = document.querySelector('[data-nf-cta]');
+  if (cta) cta.setAttribute('href', '/' + d.path);
+})();
+</script>
+<script type="module">
+import { initThemeToggle, initLangSwitch } from '/assets/js/chrome.js';
+initThemeToggle();
+initLangSwitch();
+</script>
+</body>
+</html>

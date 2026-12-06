@@ -1,0 +1,39 @@
+name: IndexNow after Pages
+on:
+  workflow_run:
+    # GitHub's built-in Pages workflow and its displayed run name.
+    workflows: [pages-build-deployment, 'pages build and deployment']
+    branches: [main]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Restore last acknowledged HTML hashes
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow-state.json
+          key: indexnow-production-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-production-v1-
+      - name: Verify live files and notify only changed URLs
+        run: python3 -I scripts/indexnow.py --sync .indexnow-state.json
+      - name: Record acknowledged deployment
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow-state.json
+          key: indexnow-production-v1-${{ github.run_id }}-${{ github.run_attempt }}

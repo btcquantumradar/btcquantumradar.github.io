@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC Radar Cuántico — ¿está tu dirección expuesta a un ataque cuántico?</title>
+<meta name="description" content="Comprueba si una dirección de Bitcoin, Ethereum, BNB Smart Chain o Solana ya ha revelado su clave pública en la cadena y, por tanto, está expuesta a un atacante cuántico que ejecute el algoritmo de Shor.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" title="Sitemap">
+<link rel="canonical" href="https://btcquantumradar.com/es/">
+<link rel="alternate" hreflang="en" href="https://btcquantumradar.com/">
+<link rel="alternate" hreflang="zh-Hans" href="https://btcquantumradar.com/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://btcquantumradar.com/zh-hant/">
+<link rel="alternate" hreflang="ja" href="https://btcquantumradar.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://btcquantumradar.com/ko/">
+<link rel="alternate" hreflang="ru" href="https://btcquantumradar.com/ru/">
+<link rel="alternate" hreflang="es" href="https://btcquantumradar.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://btcquantumradar.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BTC Quantum Radar">
+<meta property="og:title" content="BTC Radar Cuántico — ¿está tu dirección expuesta a un ataque cuántico?">
+<meta property="og:description" content="Comprueba si una dirección de Bitcoin, Ethereum, BNB Smart Chain o Solana ya ha revelado su clave pública en la cadena y, por tanto, está expuesta a un atacante cuántico que ejecute el algoritmo de Shor.">
+<meta property="og:url" content="https://btcquantumradar.com/es/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BTC Radar Cuántico — ¿está tu dirección expuesta a un ataque cuántico?">
+<meta name="twitter:description" content="Comprueba si una dirección de Bitcoin, Ethereum, BNB Smart Chain o Solana ya ha revelado su clave pública en la cadena y, por tanto, está expuesta a un atacante cuántico que ejecute el algoritmo de Shor.">
+<meta property="og:image" content="https://btcquantumradar.com/assets/og/es.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BTC Radar Cuántico — Comprueba si tu dirección está expuesta al riesgo de la computación cuántica.">
+<meta name="twitter:image" content="https://btcquantumradar.com/assets/og/es.png">
+<meta name="twitter:image:alt" content="BTC Radar Cuántico — Comprueba si tu dirección está expuesta al riesgo de la computación cuántica.">
+<script>
+/* Apply the saved theme before first paint. An explicit "light" must win over
+   a dark OS preference — otherwise choosing light at night reverts on reload. */
+(function(){try{var t=localStorage.getItem("theme");
+if(t==="dark"){document.documentElement.classList.add("dark");return;}
+if(t==="light"){return;}}catch(e){}
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.classList.add("dark");}})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://btcquantumradar.com/es/#page","url":"https://btcquantumradar.com/es/","name":"BTC Radar Cuántico — ¿está tu dirección expuesta a un ataque cuántico?","description":"Comprueba si una dirección de Bitcoin, Ethereum, BNB Smart Chain o Solana ya ha revelado su clave pública en la cadena y, por tanto, está expuesta a un atacante cuántico que ejecute el algoritmo de Shor.","inLanguage":"es","dateModified":"2026-12-06","mainEntity":{"@id":"https://btcquantumradar.com/#app"},"hasPart":{"@id":"https://btcquantumradar.com/es/#faq"}},{"@type":"WebApplication","@id":"https://btcquantumradar.com/#app","name":"BTC Quantum Radar","url":"https://btcquantumradar.com/","applicationCategory":"SecurityApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","@id":"https://btcquantumradar.com/es/#faq","inLanguage":"es","name":"Preguntas frecuentes","mainEntity":[{"@type":"Question","name":"¿Podría la computación cuántica acabar con Bitcoin?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>No hay pruebas de que las firmas de Bitcoin puedan romperse hoy, pero tampoco conviene esperar a que se demuestre una ruptura. La amenaza para las claves públicas se entiende bien; lo incierto es cuándo habrá equipos capaces de materializarla. El protocolo puede cambiar. Diseñar una alternativa, acordar las reglas entre participantes independientes y dar tiempo a los usuarios para migrar es tan importante como elegir la criptografía.\u003c/p>"}},{"@type":"Question","name":"¿Una clave pública expuesta significa que me han robado los fondos?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>No. Significa que un posible atacante cuántico puede obtener la clave pública. No es una prueba de robo.\u003c/p>"}},{"@type":"Question","name":"¿Qué puede hacer hoy quien guarda bitcoins?","acceptedAnswer":{"@type":"Answer","text":"\u003cul>\u003cli>Revisar las salidas no gastadas (UTXO) e identificar P2PK antiguos y direcciones reutilizadas. Para una comprobación pública no se necesitan la frase semilla ni las claves privadas.\u003c/li>\u003cli>Usar una dirección nueva para cada cobro y dejar que la cartera gestione el cambio. P2WPKH y P2PKH ocultan la clave antes de gastar, siempre que no se haya revelado en otra parte.\u003c/li>\u003cli>Al planificar una custodia a largo plazo, tener presente que P2TR muestra la clave desde el depósito. Valorar también la compatibilidad de la cartera, las copias de seguridad y el coste de mover fondos.\u003c/li>\u003cli>Evitar consolidaciones apresuradas. Una dirección incorrecta, una copia de seguridad incompleta o una comisión mal calculada sí pueden causar pérdidas hoy.\u003c/li>\u003cli>Seguir las propuestas BIP y las instrucciones verificables de la propia cartera. Una propuesta de migración no es una orden de transferir fondos.\u003c/li>\u003c/ul>"}},{"@type":"Question","name":"¿Qué amenaza el algoritmo de Shor? ¿También se rompería SHA-256?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Shor afecta a las firmas. Un ordenador cuántico tolerante a fallos y suficientemente potente podría resolver el logaritmo discreto en secp256k1 y deducir la clave privada de una clave pública. Esto afectaría tanto a ECDSA como a Schnorr.\u003c/p>\n\u003cp>Grover acelera de forma cuadrática la búsqueda genérica: en un modelo ideal, una preimagen de SHA-256 costaría del orden de 2¹²⁸ consultas cuánticas, no 2²⁵⁶ intentos clásicos. Esto no significa que todos los usos del hash tengan 128 bits de seguridad: HASH160 tiene una salida más corta y la minería busca un hash inferior a un objetivo, no una preimagen exacta. Ninguno de estos algoritmos cambia por sí mismo el límite de emisión. La prioridad para proteger los gastos son las firmas.\u003c/p>"}},{"@type":"Question","name":"¿Cuándo podría existir un ordenador cuántico capaz de romper las firmas de Bitcoin?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>No se ha demostrado públicamente una máquina capaz de hacerlo y no hay una fecha fiable. Importan el número de cúbits lógicos corregidos, la fidelidad de las puertas y cuántas operaciones pueden ejecutarse antes de que se acumulen errores, no solo el número anunciado de cúbits físicos.\u003c/p>\n\u003cp>Algunas estimaciones requieren miles de cúbits lógicos y millones de físicos; otras dependen de arquitecturas, tasas de error y tiempos de ejecución distintos. Las ventanas publicadas van desde escenarios tan tempranos como 2027–2030 hasta plazos de 10–30 años o más allá de la década de 2040. No son fechas de entrega ni un consenso. Como una migración también llevaría años, es sensato prepararla sin apostar por un año concreto.\u003c/p>"}},{"@type":"Question","name":"¿Cuántos bitcoins estaban expuestos y por qué aumentó la estimación?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>La instantánea del 11 de octubre de 2026 (bloque 970.878) contabilizó 7.105.243 BTC en 14.053.432 direcciones: el 35,4 % de la oferta en circulación, algo más de uno de cada tres bitcoins. No es un recuento de robos ni el dato más reciente: el panel muestra su propia fecha de corte.\u003c/p>\n\u003cul>\u003cli>Referencia del segundo trimestre de 2026: 5.071.264 BTC, el 25,3 %.\u003c/li>\u003cli>Junio, versión 1.1: una corrección del analizador incorporó cerca de 1,04 millones de BTC que se habían omitido en direcciones SegWit anidadas reutilizadas. La estimación subió al 30,5 %.\u003c/li>\u003cli>Una semana después, versión 1.2: al contrastar sus resultados con el recuento abierto de Wicked Smart Bitcoin, ChainQuery detectó un fallo al identificar claves públicas antiguas sin comprimir. La partida P2PK pasó de unos 850.000 a 1,72 millones de BTC. La cifra de octubre ya incorpora ambas correcciones.\u003c/li>\u003c/ul>\n\u003cp>Corregir una omisión cambia lo que mide la herramienta, no el estado que tenían esas monedas en la cadena.\u003c/p>"}},{"@type":"Question","name":"¿Qué pesa más: las monedas de los primeros mineros o las direcciones reutilizadas?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Hay dos formas de exposición. En la instantánea de octubre, la reutilización sumaba 5.172.596 BTC, frente a unos 1,93 millones expuestos desde el momento del depósito. La mayor categoría individual no era la de los primeros mineros, sino P2WPKH reutilizada.\u003c/p>\n\u003cul>\u003cli>P2PK: 1.714.876 BTC en 39.458 direcciones. El script publica la clave. Muchas salidas corresponden a recompensas antiguas de 2009–2010. El patrón «Patoshi», asociado en algunas estimaciones a cerca del 60 %, es una inferencia sobre la minería, no prueba de que Satoshi posea las claves.\u003c/li>\u003cli>P2TR (Taproot): 217.771 BTC en 5.080.376 direcciones. La propia salida contiene la clave pública ajustada. La multifirma sin encapsular también publica las claves de los firmantes, pero representa una fracción mínima.\u003c/li>\u003c/ul>\n\u003cp>En las categorías protegidas inicialmente por un hash, un gasto anterior puede haber revelado la clave o el script que la contiene. El saldo que sigue bajo esa misma clave queda expuesto:\u003c/p>\n\u003cul>\u003cli>P2WPKH: 2.081.021 BTC; usar SegWit nativo no evita los efectos de reutilizar la dirección.\u003c/li>\u003cli>P2SH: 1.193.585 BTC, principalmente SegWit anidado.\u003c/li>\u003cli>P2PKH: 1.187.424 BTC en direcciones tradicionales.\u003c/li>\u003cli>P2WSH: 710.566 BTC; esta categoría incluye carteras multifirma, por ejemplo de dos firmas entre tres.\u003c/li>\u003c/ul>"}},{"@type":"Question","name":"¿Qué respalda la estimación de «más de un tercio»?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Varias referencias dan el mismo orden de magnitud, aunque no cuentan necesariamente las mismas salidas en el mismo bloque.\u003c/p>\n\u003cul>\u003cli>BIP-361 cita más del 34 % de la oferta con claves públicas expuestas a 1 de marzo de 2026. La cifra citada en una propuesta no equivale por sí sola a una medición independiente.\u003c/li>\u003cli>Wicked Smart Bitcoin aplica un criterio amplio: cuenta P2SH y P2WSH si se ha revelado el script. Obtuvo un 34,45 % en mayo y un 35,19 % en agosto de 2026.\u003c/li>\u003cli>ChainQuery aplica un filtro más estricto: busca una clave pública y una operación de comprobación de firma como CHECKSIG. Un script que solo exige esperar o revelar una preimagen de hash no expone una clave por ese motivo.\u003c/li>\u003c/ul>\n\u003cp>En la comparación citada, la diferencia atribuida al filtro fue de apenas unas decenas de BTC. Para comparar porcentajes exactos hay que igualar también la altura de bloque, las categorías y el denominador.\u003c/p>"}},{"@type":"Question","name":"¿Por qué no basta con trasladar todas las monedas hoy?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Mover fondos a una dirección nueva protegida por hash puede reducir la exposición de un usuario. No convierte la firma en poscuántica ni protege automáticamente el resto de la oferta.\u003c/p>\n\u003cul>\u003cli>No se pueden mover monedas si se ha perdido la clave. Además, Taproot publica la clave de salida; cambiar a otra dirección Taproot no elimina esa exposición.\u003c/li>\u003cli>Al gastar desde una dirección de clave oculta, la transacción revela la clave antes de confirmarse. El intervalo en la mempool es variable. Solo una máquina futura lo bastante rápida convertiría esa ventana en una amenaza cuántica práctica.\u003c/li>\u003cli>Una migración simultánea competiría por espacio de bloque, elevaría las comisiones y podría alargar las esperas. Una transición ordenada requiere tanto un destino adecuado como tiempo para usarlo.\u003c/li>\u003c/ul>"}},{"@type":"Question","name":"¿Qué opciones está debatiendo la comunidad de Bitcoin?","acceptedAnswer":{"@type":"Answer","text":"\u003cul>\u003cli>Sin cambiar el protocolo: recibir en direcciones nuevas protegidas por hash, evitar reutilizar claves y revisar saldos P2PK antiguos. Reduce la exposición de quienes participan, pero no resuelve el riesgo de las monedas inaccesibles.\u003c/li>\u003cli>Retirar tipos de gasto antiguos mediante una bifurcación suave: fijar un periodo de transición tras el cual ciertos gastos ya no serían válidos. El coste es que quien no haya migrado a tiempo podría perder la posibilidad de gastar, incluso sin ataque.\u003c/li>\u003cli>Crear nuevos tipos de salida y mecanismos de firma. BIP-360 propone P2MR, un compromiso con una raíz de Merkle sin la vía de gasto por clave de Taproot. Ocultar la clave de salida no crea por sí solo una firma poscuántica. BIP-361 plantea una transición gradual que retiraría el uso de firmas vulnerables como ECDSA y Schnorr.\u003c/li>\u003c/ul>\n\u003cp>También se han discutido variantes de Taproot como P2TRv2 o P2TRH. Una propuesta no es una regla activa: no hay autoridad central que pueda imponer una migración ni un calendario.\u003c/p>"}},{"@type":"Question","name":"¿Qué firmas poscuánticas podrían usarse? ¿Hay ya una elegida?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>No se ha elegido una firma para Bitcoin. En agosto de 2024 el NIST publicó dos estándares con costes muy distintos para una cadena donde cada byte firmado ocupa espacio.\u003c/p>\n\u003cdiv class=\"faq-scroll\">\u003ctable>\u003cthead>\u003ctr>\u003cth scope=\"col\">Característica\u003c/th>\u003cth scope=\"col\">ML-DSA (Dilithium)\u003c/th>\u003cth scope=\"col\">SLH-DSA (SPHINCS+)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Estándar\u003c/th>\u003ctd>FIPS 204\u003c/td>\u003ctd>FIPS 205\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Base\u003c/th>\u003ctd>Problemas sobre retículos modulares\u003c/td>\u003ctd>Firmas basadas en árboles de hash\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Supuesto\u003c/th>\u003ctd>Dificultad de problemas como MLWE y MSIS\u003c/td>\u003ctd>Seguridad de las funciones hash utilizadas\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Firma, según parámetros\u003c/th>\u003ctd>2.420–4.627 bytes\u003c/td>\u003ctd>7.856–49.856 bytes\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Verificación\u003c/th>\u003ctd>Generalmente más rápida\u003c/td>\u003ctd>Generalmente más lenta\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Principal contrapartida\u003c/th>\u003ctd>Firmas compactas, supuestos algebraicos adicionales\u003c/td>\u003ctd>Supuestos más conservadores, firmas mayores\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\n\u003cp>Las firmas basadas en hash interesan porque no dependen de nuevos problemas algebraicos. El diseño experimental SHRINCS describe firmas de 548 bytes cuando la cartera mantiene estado y una alternativa sin estado de 5.777 bytes. Esas cifras pertenecen a la propuesta, no a una función disponible en Bitcoin. También se estudian esquemas de retículos como Falcon y combinaciones de firmas clásicas y poscuánticas. Las comisiones, el estado que deba proteger la cartera y el coste de validación importan tanto como el tamaño.\u003c/p>"}},{"@type":"Question","name":"¿Cuáles son las principales incógnitas?","acceptedAnswer":{"@type":"Answer","text":"\u003cul>\u003cli>Cuándo: no sabemos si el salto tecnológico tardará unos años o varias décadas.\u003c/li>\u003cli>Quién lo sabrá: una capacidad desarrollada en privado podría no anunciarse de inmediato, pero esa posibilidad no demuestra que ya exista.\u003c/li>\u003cli>Qué resistirá: los estándares poscuánticos se basan en hipótesis que la comunidad criptográfica sigue poniendo a prueba frente a métodos clásicos y cuánticos.\u003c/li>\u003cli>Si dará tiempo: SegWit y Taproot muestran que Bitcoin puede cambiar, no que una nueva bifurcación y la migración de millones de salidas vayan a completarse a tiempo.\u003c/li>\u003c/ul>\n\u003cp>Preparar y debatir alternativas ahora deja margen para probarlas antes de necesitarlas.\u003c/p>"}},{"@type":"Question","name":"¿Cómo consulto una dirección 0x en BNB Smart Chain?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Escribe bnb: delante de la dirección. Sin prefijo se consulta Ethereum. Una misma dirección puede tener actividad distinta en cada red.\u003c/p>"}}]}]}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="brand" href="../">
+    <img class="brand-logo" src="../assets/logo.svg" alt="" width="48" height="48">
+    <span class="brand-name">BTC Quantum Radar</span>
+  </a>
+  <div class="head-tools">
+    <a class="icon-btn" href="https://github.com/btcquantumradar/btcquantumradar.github.io" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <details class="lang-switch">
+      <summary class="icon-btn" title="Language" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></summary>
+      <nav class="lang-menu" aria-label="Language">
+        <a href="/" hreflang="en"><span>English</span></a>
+        <a href="/zh/" hreflang="zh-Hans"><span>简体中文</span></a>
+        <a href="/zh-hant/" hreflang="zh-Hant"><span>繁體中文</span></a>
+        <a href="/ja/" hreflang="ja"><span>日本語</span></a>
+        <a href="/ko/" hreflang="ko"><span>한국어</span></a>
+        <a href="/ru/" hreflang="ru"><span>Русский</span></a>
+        <a href="/es/" hreflang="es" class="is-current" aria-current="page"><span>Español</span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></a>
+      </nav>
+    </details>
+    <button class="icon-btn" id="theme-toggle" type="button" title="Theme" aria-label="Toggle theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <h1 class="hero-title">BTC Radar Cuántico</h1>
+    <p class="hero-tagline">Comprueba si tu dirección está expuesta al riesgo de la computación cuántica.</p>
+    <p class="hero-note">Las comprobaciones se ejecutan en tu navegador. Los proveedores de datos públicos reciben las direcciones consultadas. El código es abierto.</p>
+  </section>
+
+  <section class="brut dotted rounded-3xl bg-card tool" id="check">
+    <h2 class="check-title">Comprobación de direcciones <span>(Admite BTC, ETH, BNB y Solana)</span></h2>
+    <form id="form" method="post" autocomplete="off">
+      <label class="hint" for="input">Una dirección por línea, o separadas por comas. Una dirección 0x sin prefijo de red se consulta en ETH. Para BNB Smart Chain, usa bnb:0x… o una fila CSV como bnb,0x…</label>
+      <textarea id="input" rows="4" spellcheck="false" placeholder="bc1q...
+0x...
+bnb:0x...
+9WzDX..."></textarea>
+      <div class="tool-actions">
+        <button class="btn primary" id="check-btn" type="submit">Comprobar exposición</button>
+        <button class="btn" id="example" type="button">Cargar ejemplos</button>
+        <button class="btn" id="clear" type="button">Limpiar</button>
+        <span class="gap"></span>
+        <label class="btn file-btn">Importar CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
+        <button class="btn" id="export" type="button">Exportar CSV</button>
+      </div>
+      <p class="progress" id="progress" hidden>Consultando nodos públicos…</p>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <section class="summary" id="summary" hidden></section>
+  <section class="results" id="results" aria-live="polite"></section>
+
+  <section class="dash-section" id="dashboard">
+    <h2 class="section-title">Exposición cuántica de Bitcoin</h2>
+    <p class="section-sub">Cuántos BTC están en direcciones cuya clave pública ya se ha publicado en la cadena.</p>
+<div class="dash">
+      <div class="dash-headline">
+        <p class="eyebrow">Valor estimado en riesgo (USD)</p>
+        <div class="headline-row">
+          <div class="headline-badge"><span class="headline-usd" data-btc="7223596.085123">≈ 433,0 mil M US$</span></div>
+          <div class="plea" hidden data-error="Contador no disponible. Inténtalo de nuevo.">
+            <button type="button" class="btn plea-btn" disabled><span aria-hidden="true">🙏</span> Solución poscuántica, por favor · <span data-count aria-live="polite" aria-atomic="true">—</span></button>
+            <small role="status" aria-live="polite"></small>
+          </div>
+        </div>
+        <p class="headline-formula">7.223.596 BTC × <b data-unit-price>59.938,80 US$</b> <small data-quote-label data-market="Precio de mercado">(Precio de referencia · 2026-11-29)</small></p>
+        <p class="headline-sub" data-asof="2026-11-29" data-stale="los datos pueden estar desactualizados">Instantánea 2026-11-29 · variación semanal <b>+28,367 BTC</b></p>
+      </div>
+      <div class="stats"><div class="stat"><p class="eyebrow">BTC en riesgo</p><p class="stat-value">7.223.596 BTC</p></div><div class="stat"><p class="eyebrow">del suministro en circulación</p><p class="stat-value">35,9 %</p></div><div class="stat"><p class="eyebrow">Direcciones BTC expuestas</p><p class="stat-value">14.096.812</p><p class="stat-sub"><a href="https://chainquery.com/reports/quantum-exposure">Instantánea 2026-11-29</a></p></div></div>
+      <div class="composition"><p class="eyebrow">Por qué están expuestos estos BTC</p><ul class="reason-list"><li><span>Clave pública visible desde la recepción</span><span class="legend-value">1.930.815 BTC · 26,7 %</span>
+      <span class="reason-track" aria-hidden="true"><i style="width:26.729%"></i></span></li><li><span>Clave pública revelada en un gasto anterior</span><span class="legend-value">5.292.781 BTC · 73,3 %</span>
+      <span class="reason-track" aria-hidden="true"><i style="width:73.271%"></i></span></li></ul></div>
+      <p class="fine">Fuente: conjunto de datos de exposición cuántica de ChainQuery. Las cifras son una estimación, no un recuento del libro mayor en tiempo real.</p>
+    </div>
+  </section>
+
+  <section class="vectors" id="vectors">
+    <h2 class="section-title">Tres formas en que una clave se vuelve pública</h2>
+    <div class="vector-grid">
+      <article>
+        <p class="eyebrow">01</p>
+        <h3>En la cadena</h3>
+        <p>La clave pública se escribe en la cadena de bloques para siempre. P2PK, P2MS y P2TR son así desde su creación; los tipos de dirección con hash llegan a ese punto en su primer gasto, cuando la clave acaba en el scriptSig o en el witness.</p>
+        <p class="fine">Este es el caso de recolectar ahora y descifrar después: recopilar hoy, resolver cuando llegue el hardware.</p>
+      </article>
+      <article>
+        <p class="eyebrow">02</p>
+        <h3>En el mempool</h3>
+        <p>Gastar un UTXO exige difundir la clave. Un atacante tiene que derivar la clave privada antes de que la transacción se mine: aproximadamente un bloque, unos diez minutos.</p>
+        <p class="fine">Una vez confirmada, y suponiendo que la dirección no se reutilice, esa clave ya no protege ninguna moneda sin gastar.</p>
+      </article>
+      <article>
+        <p class="eyebrow">03</p>
+        <h3>Fuera de la cadena</h3>
+        <p>Firmar un mensaje con la clave privada y publicar la firma —personal_sign, EIP-712, un PSBT compartido— expone la clave exactamente igual que un gasto.</p>
+        <p class="fine">Este comprobador no puede detectarlo, así que cualquier resultado de «no expuesta» es un límite inferior.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="method" id="method">
+    <h2 class="section-title">Cómo se calcula el veredicto</h2>
+    <p class="section-sub">Una dirección es vulnerable a la computación cuántica por una única razón: su clave pública se ha hecho pública. El importe, la antigüedad y la novedad de la dirección no importan. Por eso cada comprobación responde a una sola pregunta: dónde está la clave pública ahora mismo.</p>
+
+    <h3 class="sub-title">Riesgo por tipo de dirección</h3>
+    <div class="table-wrap">
+      <table class="type-table">
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>La clave se vuelve pública</th>
+            <th>Criterio del veredicto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2PK</span><span class="t-full">Pay-to-Public-Key</span></th><td>Al crear la salida</td><td>La clave está literalmente en el ScriptPubKey</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2MS</span><span class="t-full">Pay-to-Multi-Sig (multifirma desnuda)</span></th><td>Al crear la salida</td><td>Las N claves están literalmente allí</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2TR</span><span class="t-full">Pay-to-Taproot</span></th><td>Al crear la dirección</td><td>La dirección es la clave x-only</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2PKH</span><span class="t-full">Pay-to-Public-Key-Hash</span></th><td>Tras el primer gasto</td><td>La clave acaba en el scriptSig</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2WPKH</span><span class="t-full">Pay-to-Witness-Public-Key-Hash</span></th><td>Tras el primer gasto</td><td>La clave acaba en el witness</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2SH</span><span class="t-full">Pay-to-Script-Hash</span></th><td>Cuando se revela el script</td><td>El redeem script contiene una clave</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2WSH</span><span class="t-full">Pay-to-Witness-Script-Hash</span></th><td>Cuando se revela el script</td><td>El witness script contiene una clave</td></tr>
+          <tr class="r-eoa"><th scope="row"><span class="t-name">EOA</span><span class="t-full">Cuenta de propiedad externa</span></th><td>Tras la primera transacción de salida</td><td>La dirección es keccak256(clave)[12:]</td></tr>
+          <tr class="r-na"><th scope="row"><span class="t-name">Contrato</span><span class="t-full">Cuenta de contrato inteligente</span></th><td>No aplicable</td><td>No existe ninguna clave privada</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">Cuenta de Solana</span><span class="t-full">Cuenta con par de claves Ed25519</span></th><td>Al crear la cuenta</td><td>La dirección es la clave Ed25519</td></tr>
+          <tr class="r-na"><th scope="row"><span class="t-name">PDA</span><span class="t-full">Dirección derivada de un programa</span></th><td>No aplicable</td><td>Fuera de la curva, no existe ninguna clave</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">Fuentes de datos y limitaciones</h3>
+    <ul class="bullets">
+      <li><b>Bitcoin</b> — la decodificación de direcciones se hace en local (bech32, bech32m, base58check). Los saldos y el historial de gastos provienen de mempool.space vía Esplora; un recuento de salidas gastadas superior a cero significa que la clave está en la cadena.</li>
+      <li><b>Ethereum y BNB Smart Chain</b> — Se consultan el saldo, el nonce y el código de la cuenta mediante JSON-RPC público en la red seleccionada. eth_getCode permite distinguir los contratos de las delegaciones EIP-7702. Un nonce de cero no descarta una firma en otra red. Las fechas de las transacciones de Ethereum proceden de Blockscout. No se consulta el historial de BNB Smart Chain, por lo que se desconoce la fecha de la primera exposición.</li>
+      <li><b>Solana</b> — la descompresión del punto Ed25519 se hace en local para comprobar si la dirección está sobre la curva; los saldos y las tenencias SPL provienen de JSON-RPC público.</li>
+      <li><b>Limitaciones</b> — esto es un límite inferior. Las filtraciones de firmas fuera de la cadena no se pueden ver. El recorrido del historial se limita a 250 transacciones, así que las direcciones más antiguas informan de su primera revelación como un límite inferior. El estado del mempool depende de la visión en tiempo real del nodo.</li>
+    </ul>
+
+    <h3 class="sub-title">Qué puedes hacer</h3>
+    <ul class="bullets">
+      <li>Mantén actualizado el software de tu cartera.</li>
+      <li>Usa P2WPKH para una sola firma y P2WSH para multisig. Evita mantener fondos a largo plazo en Taproot.</li>
+      <li>No reutilices nunca una dirección ni un hash de script: es la única protección que hoy funciona de verdad.</li>
+      <li>No firmes mensajes con una clave privada que proteja tenencias a largo plazo.</li>
+    </ul>
+  </section>
+
+  <section class="method faq" id="faq" aria-labelledby="faq-title">
+    <h2 class="section-title" id="faq-title">Preguntas frecuentes</h2>
+    <details><summary>¿Podría la computación cuántica acabar con Bitcoin?</summary><p>No hay pruebas de que las firmas de Bitcoin puedan romperse hoy, pero tampoco conviene esperar a que se demuestre una ruptura. La amenaza para las claves públicas se entiende bien; lo incierto es cuándo habrá equipos capaces de materializarla. El protocolo puede cambiar. Diseñar una alternativa, acordar las reglas entre participantes independientes y dar tiempo a los usuarios para migrar es tan importante como elegir la criptografía.</p></details>
+<details><summary>¿Una clave pública expuesta significa que me han robado los fondos?</summary><p>No. Significa que un posible atacante cuántico puede obtener la clave pública. No es una prueba de robo.</p></details>
+<details><summary>¿Qué puede hacer hoy quien guarda bitcoins?</summary><ul><li>Revisar las salidas no gastadas (UTXO) e identificar P2PK antiguos y direcciones reutilizadas. Para una comprobación pública no se necesitan la frase semilla ni las claves privadas.</li><li>Usar una dirección nueva para cada cobro y dejar que la cartera gestione el cambio. P2WPKH y P2PKH ocultan la clave antes de gastar, siempre que no se haya revelado en otra parte.</li><li>Al planificar una custodia a largo plazo, tener presente que P2TR muestra la clave desde el depósito. Valorar también la compatibilidad de la cartera, las copias de seguridad y el coste de mover fondos.</li><li>Evitar consolidaciones apresuradas. Una dirección incorrecta, una copia de seguridad incompleta o una comisión mal calculada sí pueden causar pérdidas hoy.</li><li>Seguir las propuestas BIP y las instrucciones verificables de la propia cartera. Una propuesta de migración no es una orden de transferir fondos.</li></ul></details>
+<details><summary>¿Qué amenaza el algoritmo de Shor? ¿También se rompería SHA-256?</summary><p>Shor afecta a las firmas. Un ordenador cuántico tolerante a fallos y suficientemente potente podría resolver el logaritmo discreto en secp256k1 y deducir la clave privada de una clave pública. Esto afectaría tanto a ECDSA como a Schnorr.</p>
+<p>Grover acelera de forma cuadrática la búsqueda genérica: en un modelo ideal, una preimagen de SHA-256 costaría del orden de 2¹²⁸ consultas cuánticas, no 2²⁵⁶ intentos clásicos. Esto no significa que todos los usos del hash tengan 128 bits de seguridad: HASH160 tiene una salida más corta y la minería busca un hash inferior a un objetivo, no una preimagen exacta. Ninguno de estos algoritmos cambia por sí mismo el límite de emisión. La prioridad para proteger los gastos son las firmas.</p></details>
+<details><summary>¿Cuándo podría existir un ordenador cuántico capaz de romper las firmas de Bitcoin?</summary><p>No se ha demostrado públicamente una máquina capaz de hacerlo y no hay una fecha fiable. Importan el número de cúbits lógicos corregidos, la fidelidad de las puertas y cuántas operaciones pueden ejecutarse antes de que se acumulen errores, no solo el número anunciado de cúbits físicos.</p>
+<p>Algunas estimaciones requieren miles de cúbits lógicos y millones de físicos; otras dependen de arquitecturas, tasas de error y tiempos de ejecución distintos. Las ventanas publicadas van desde escenarios tan tempranos como 2027–2030 hasta plazos de 10–30 años o más allá de la década de 2040. No son fechas de entrega ni un consenso. Como una migración también llevaría años, es sensato prepararla sin apostar por un año concreto.</p></details>
+<details><summary>¿Cuántos bitcoins estaban expuestos y por qué aumentó la estimación?</summary><p>La instantánea del 11 de octubre de 2026 (bloque 970.878) contabilizó 7.105.243 BTC en 14.053.432 direcciones: el 35,4 % de la oferta en circulación, algo más de uno de cada tres bitcoins. No es un recuento de robos ni el dato más reciente: el panel muestra su propia fecha de corte.</p>
+<ul><li>Referencia del segundo trimestre de 2026: 5.071.264 BTC, el 25,3 %.</li><li>Junio, versión 1.1: una corrección del analizador incorporó cerca de 1,04 millones de BTC que se habían omitido en direcciones SegWit anidadas reutilizadas. La estimación subió al 30,5 %.</li><li>Una semana después, versión 1.2: al contrastar sus resultados con el recuento abierto de Wicked Smart Bitcoin, ChainQuery detectó un fallo al identificar claves públicas antiguas sin comprimir. La partida P2PK pasó de unos 850.000 a 1,72 millones de BTC. La cifra de octubre ya incorpora ambas correcciones.</li></ul>
+<p>Corregir una omisión cambia lo que mide la herramienta, no el estado que tenían esas monedas en la cadena.</p></details>
+<details><summary>¿Qué pesa más: las monedas de los primeros mineros o las direcciones reutilizadas?</summary><p>Hay dos formas de exposición. En la instantánea de octubre, la reutilización sumaba 5.172.596 BTC, frente a unos 1,93 millones expuestos desde el momento del depósito. La mayor categoría individual no era la de los primeros mineros, sino P2WPKH reutilizada.</p>
+<ul><li>P2PK: 1.714.876 BTC en 39.458 direcciones. El script publica la clave. Muchas salidas corresponden a recompensas antiguas de 2009–2010. El patrón «Patoshi», asociado en algunas estimaciones a cerca del 60 %, es una inferencia sobre la minería, no prueba de que Satoshi posea las claves.</li><li>P2TR (Taproot): 217.771 BTC en 5.080.376 direcciones. La propia salida contiene la clave pública ajustada. La multifirma sin encapsular también publica las claves de los firmantes, pero representa una fracción mínima.</li></ul>
+<p>En las categorías protegidas inicialmente por un hash, un gasto anterior puede haber revelado la clave o el script que la contiene. El saldo que sigue bajo esa misma clave queda expuesto:</p>
+<ul><li>P2WPKH: 2.081.021 BTC; usar SegWit nativo no evita los efectos de reutilizar la dirección.</li><li>P2SH: 1.193.585 BTC, principalmente SegWit anidado.</li><li>P2PKH: 1.187.424 BTC en direcciones tradicionales.</li><li>P2WSH: 710.566 BTC; esta categoría incluye carteras multifirma, por ejemplo de dos firmas entre tres.</li></ul><figure class="faq-chart"><figcaption>BTC expuestos por tipo de salida · 2026-10-11 · <a href="https://chainquery.com/reports/data/quantum_exposure.json">ChainQuery</a></figcaption><table><tbody><tr title="P2WPKH: 2.081.021 BTC"><th scope="row">P2WPKH</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="100" height="8" rx="1"/></svg></td><td>2.081.021 BTC</td></tr><tr title="P2PK: 1.714.876 BTC"><th scope="row">P2PK</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="82.40551152535222" height="8" rx="1"/></svg></td><td>1.714.876 BTC</td></tr><tr title="P2SH: 1.193.585 BTC"><th scope="row">P2SH</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="57.35574028325519" height="8" rx="1"/></svg></td><td>1.193.585 BTC</td></tr><tr title="P2PKH: 1.187.424 BTC"><th scope="row">P2PKH</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="57.059683684114674" height="8" rx="1"/></svg></td><td>1.187.424 BTC</td></tr><tr title="P2WSH: 710.566 BTC"><th scope="row">P2WSH</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="34.14506629197879" height="8" rx="1"/></svg></td><td>710.566 BTC</td></tr><tr title="P2TR: 217.771 BTC"><th scope="row">P2TR</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="10.464622894242778" height="8" rx="1"/></svg></td><td>217.771 BTC</td></tr></tbody></table></figure></details>
+<details><summary>¿Qué respalda la estimación de «más de un tercio»?</summary><p>Varias referencias dan el mismo orden de magnitud, aunque no cuentan necesariamente las mismas salidas en el mismo bloque.</p>
+<ul><li>BIP-361 cita más del 34 % de la oferta con claves públicas expuestas a 1 de marzo de 2026. La cifra citada en una propuesta no equivale por sí sola a una medición independiente.</li><li>Wicked Smart Bitcoin aplica un criterio amplio: cuenta P2SH y P2WSH si se ha revelado el script. Obtuvo un 34,45 % en mayo y un 35,19 % en agosto de 2026.</li><li>ChainQuery aplica un filtro más estricto: busca una clave pública y una operación de comprobación de firma como CHECKSIG. Un script que solo exige esperar o revelar una preimagen de hash no expone una clave por ese motivo.</li></ul>
+<p>En la comparación citada, la diferencia atribuida al filtro fue de apenas unas decenas de BTC. Para comparar porcentajes exactos hay que igualar también la altura de bloque, las categorías y el denominador.</p></details>
+<details><summary>¿Por qué no basta con trasladar todas las monedas hoy?</summary><p>Mover fondos a una dirección nueva protegida por hash puede reducir la exposición de un usuario. No convierte la firma en poscuántica ni protege automáticamente el resto de la oferta.</p>
+<ul><li>No se pueden mover monedas si se ha perdido la clave. Además, Taproot publica la clave de salida; cambiar a otra dirección Taproot no elimina esa exposición.</li><li>Al gastar desde una dirección de clave oculta, la transacción revela la clave antes de confirmarse. El intervalo en la mempool es variable. Solo una máquina futura lo bastante rápida convertiría esa ventana en una amenaza cuántica práctica.</li><li>Una migración simultánea competiría por espacio de bloque, elevaría las comisiones y podría alargar las esperas. Una transición ordenada requiere tanto un destino adecuado como tiempo para usarlo.</li></ul></details>
+<details><summary>¿Qué opciones está debatiendo la comunidad de Bitcoin?</summary><ul><li>Sin cambiar el protocolo: recibir en direcciones nuevas protegidas por hash, evitar reutilizar claves y revisar saldos P2PK antiguos. Reduce la exposición de quienes participan, pero no resuelve el riesgo de las monedas inaccesibles.</li><li>Retirar tipos de gasto antiguos mediante una bifurcación suave: fijar un periodo de transición tras el cual ciertos gastos ya no serían válidos. El coste es que quien no haya migrado a tiempo podría perder la posibilidad de gastar, incluso sin ataque.</li><li>Crear nuevos tipos de salida y mecanismos de firma. BIP-360 propone P2MR, un compromiso con una raíz de Merkle sin la vía de gasto por clave de Taproot. Ocultar la clave de salida no crea por sí solo una firma poscuántica. BIP-361 plantea una transición gradual que retiraría el uso de firmas vulnerables como ECDSA y Schnorr.</li></ul>
+<p>También se han discutido variantes de Taproot como P2TRv2 o P2TRH. Una propuesta no es una regla activa: no hay autoridad central que pueda imponer una migración ni un calendario.</p></details>
+<details><summary>¿Qué firmas poscuánticas podrían usarse? ¿Hay ya una elegida?</summary><p>No se ha elegido una firma para Bitcoin. En agosto de 2024 el NIST publicó dos estándares con costes muy distintos para una cadena donde cada byte firmado ocupa espacio.</p>
+<div class="faq-scroll"><table><thead><tr><th scope="col">Característica</th><th scope="col">ML-DSA (Dilithium)</th><th scope="col">SLH-DSA (SPHINCS+)</th></tr></thead><tbody><tr><th scope="row">Estándar</th><td>FIPS 204</td><td>FIPS 205</td></tr><tr><th scope="row">Base</th><td>Problemas sobre retículos modulares</td><td>Firmas basadas en árboles de hash</td></tr><tr><th scope="row">Supuesto</th><td>Dificultad de problemas como MLWE y MSIS</td><td>Seguridad de las funciones hash utilizadas</td></tr><tr><th scope="row">Firma, según parámetros</th><td>2.420–4.627 bytes</td><td>7.856–49.856 bytes</td></tr><tr><th scope="row">Verificación</th><td>Generalmente más rápida</td><td>Generalmente más lenta</td></tr><tr><th scope="row">Principal contrapartida</th><td>Firmas compactas, supuestos algebraicos adicionales</td><td>Supuestos más conservadores, firmas mayores</td></tr></tbody></table></div>
+<p>Las firmas basadas en hash interesan porque no dependen de nuevos problemas algebraicos. El diseño experimental SHRINCS describe firmas de 548 bytes cuando la cartera mantiene estado y una alternativa sin estado de 5.777 bytes. Esas cifras pertenecen a la propuesta, no a una función disponible en Bitcoin. También se estudian esquemas de retículos como Falcon y combinaciones de firmas clásicas y poscuánticas. Las comisiones, el estado que deba proteger la cartera y el coste de validación importan tanto como el tamaño.</p></details>
+<details><summary>¿Cuáles son las principales incógnitas?</summary><ul><li>Cuándo: no sabemos si el salto tecnológico tardará unos años o varias décadas.</li><li>Quién lo sabrá: una capacidad desarrollada en privado podría no anunciarse de inmediato, pero esa posibilidad no demuestra que ya exista.</li><li>Qué resistirá: los estándares poscuánticos se basan en hipótesis que la comunidad criptográfica sigue poniendo a prueba frente a métodos clásicos y cuánticos.</li><li>Si dará tiempo: SegWit y Taproot muestran que Bitcoin puede cambiar, no que una nueva bifurcación y la migración de millones de salidas vayan a completarse a tiempo.</li></ul>
+<p>Preparar y debatir alternativas ahora deja margen para probarlas antes de necesitarlas.</p></details>
+<details><summary>¿Cómo consulto una dirección 0x en BNB Smart Chain?</summary><p>Escribe bnb: delante de la dirección. Sin prefijo se consulta Ethereum. Una misma dirección puede tener actividad distinta en cada red.</p></details>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>Un resultado de «no expuesta» significa únicamente que la clave pública no ha aparecido en la cadena. No es una garantía de seguridad. Los plazos de la computación cuántica son impredecibles; nada de esto es asesoramiento financiero ni jurídico.</p>
+  <p class="fine">
+    <a href="https://github.com/btcquantumradar/btcquantumradar.github.io" target="_blank" rel="noopener">Licencia MIT · código abierto</a>
+    — El modelo de exposición se basa en el informe de exposición cuántica de ChainQuery y en la enumeración de claves públicas del BIP-361.
+  </p>
+  <nav class="foot-lang" aria-label="Idioma">
+    <a href="/" hreflang="en" lang="en">English</a>
+    <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+    <a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+    <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
+    <a href="/ko/" hreflang="ko" lang="ko">한국어</a>
+    <a href="/ru/" hreflang="ru" lang="ru">Русский</a>
+    <strong aria-current="page">Español</strong>
+  </nav>
+</footer>
+
+<script type="module" src="../assets/js/app.js"></script>
+<script type="module" src="../assets/js/plea.js"></script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+#!/usr/bin/env node
+/**
+ * Builds every locale's static page from template.html + i18n/*.json, and bakes
+ * the BTC exposure dashboard into each one.
+ *
+ * Two reasons the dashboard is baked rather than fetched in the browser:
+ *   1. chainquery.com sends no Access-Control-Allow-Origin, so a cross-origin
+ *      fetch would be blocked by CORS.
+ *   2. Static numbers mean crawlers and no-JS readers get real content.
+ *
+ *   node scripts/build.mjs            # write all pages
+ *   node scripts/build.mjs --check    # exit 1 if any page is stale
+ */
+
+import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const I18N_DIR = join(ROOT, 'i18n');
+const TEMPLATE = join(ROOT, 'template.html');
+
+const SITE = 'https://btcquantumradar.com';
+const SOURCE = 'https://chainquery.com/reports/data/quantum_exposure.json';
+
+/* Shared chrome, so the homepage and 404.html cannot drift apart. */
+const PARTIALS = join(ROOT, 'partials');
+let HEADER_TPL = '';
+let FOOTER_TPL = '';
+
+/** Circulating supply the exposure share is computed against. */
+const SUPPLY = 20_121_270;
+
+/** Fixed display order for the language switcher and hreflang block. */
+const ORDER = ['en', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'ru', 'es'];
+
+/** Row order and severity class for the static risk table. */
+const TABLE_ROWS = [
+  ['p2pk', 'always'],
+  ['p2ms', 'always'],
+  ['p2tr', 'always'],
+  ['p2pkh', 'reuse'],
+  ['p2wpkh', 'reuse'],
+  ['p2sh', 'reuse'],
+  ['p2wsh', 'reuse'],
+  ['eoa', 'eoa'],
+  ['contract', 'na'],
+  ['sol_eoa', 'always'],
+  ['sol_pda', 'na'],
+];
+
+/** Keys the browser needs at runtime (results rendering). */
+const CLIENT_KEYS = ['status', 'result', 'column', 'types', 'labels', 'tool', 'age', 'errors'];
+
+const num = (n, digits = 0) =>
+  n.toLocaleString('en-US', { maximumFractionDigits: digits, minimumFractionDigits: digits });
+
+const signed = (n) => `${n >= 0 ? '+' : '−'}${num(Math.abs(n))}`;
+
+const esc = (s) =>
+  String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+async function getJson(url) {
+  const res = await fetch(url, { headers: { accept: 'application/json' } });
+  if (!res.ok) throw new Error(`${res.status} from ${url}`);
+  return res.json();
+}
+
+/* ------------------------------------------------------------------ *
+ * Dashboard
+ * ------------------------------------------------------------------ */
+
+async function loadSeries() {
+  const data = await getJson(SOURCE);
+  const labels = data.labels;
+  const series = data.datasets.map((d) => ({
+    label: d.label,
+    color: d.borderColor || '#888',
+    last: d.data[d.data.length - 1],
+    prev: d.data[d.data.length - 2] ?? d.data[d.data.length - 1],
+  }));
+
+  const total = series.reduce((s, d) => s + d.last, 0);
+  const prevTotal = series.reduce((s, d) => s + d.prev, 0);
+
+  return {
+    series,
+    total,
+    delta: total - prevTotal,
+    share: (total / SUPPLY) * 100,
+    unexposed: SUPPLY - total,
+    asOf: labels[labels.length - 1],
+  };
+}
+
+// Independent observations: the weekly balance series contains neither addresses nor prices.
+// https://chainquery.com/reports/quantum-exposure (block 978029)
+const addressSnapshot = { count: 14_096_812, date: '2026-11-29' };
+// Coinbase Exchange BTC-USD daily candle, UTC close; never presented as a live quote.
+const referenceQuote = { usd: 59_938.80, date: '2026-11-29' };
+
+function dashBlock(s, t) {
+  const d = t.dash;
+  const n = (value, options = {}) => new Intl.NumberFormat(t.htmlLang, options).format(value);
+  const dollars = (value, compact = false) => n(value, { style: 'currency', currency: 'USD',
+    ...(compact ? { notation: 'compact', maximumFractionDigits: 1 } : { maximumFractionDigits: 2 }) });
+  const groups = { always_kind: 0, reuse_kind: 0, other_kind: 0 };
+  for (const row of s.series) {
+    const reason = row.label.split(' · ')[0];
+    groups[reason === 'always' ? 'always_kind' : reason === 'reuse' ? 'reuse_kind' : 'other_kind'] += row.last;
+  }
+  const legend = Object.entries(groups).filter(([, amount]) => amount > 0).map(([key, amount]) => {
+    const pct = amount / s.total;
+    return `<li><span>${esc(d[key])}</span><span class="legend-value">${n(Math.round(amount))} BTC · ${n(pct, {style:'percent', maximumFractionDigits:1})}</span>
+      <span class="reason-track" aria-hidden="true"><i style="width:${(100 * pct).toFixed(3)}%"></i></span></li>`;
+  }).join('');
+  const card = (label, value, note = '') => `<div class="stat"><p class="eyebrow">${esc(label)}</p><p class="stat-value">${value}</p>${note ? `<p class="stat-sub">${note}</p>` : ''}</div>`;
+  return `<div class="dash">
+      <div class="dash-headline">
+        <p class="eyebrow">${esc(d.total_eyebrow)}</p>
+        <div class="headline-row">
+          <div class="headline-badge"><span class="headline-usd" data-btc="${s.total}">≈ ${dollars(s.total * referenceQuote.usd, true)}</span></div>
+          <div class="plea" hidden data-error="${esc(t.dash.plea_error)}">
+            <button type="button" class="btn plea-btn" disabled><span aria-hidden="true">🙏</span> ${esc(t.dash.plea)} · <span data-count aria-live="polite" aria-atomic="true">—</span></button>
+            <small role="status" aria-live="polite"></small>
+          </div>
+        </div>
+        <p class="headline-formula">${n(Math.round(s.total))} BTC × <b data-unit-price>${dollars(referenceQuote.usd)}</b> <small data-quote-label data-market="${esc(d.market_price)}">(${esc(d.price_reference)} · ${referenceQuote.date})</small></p>
+        <p class="headline-sub" data-asof="${s.asOf}" data-stale="${esc(d.stale)}">${esc(d.snapshot)} ${s.asOf} · ${esc(d.weekly)} <b>${signed(s.delta)} BTC</b></p>
+      </div>
+      <div class="stats">${card(d.btc_count, n(Math.round(s.total)) + ' BTC')}${card(d.pct, n(s.share / 100, {style:'percent', maximumFractionDigits:1}))}${card(d.address_count, n(addressSnapshot.count), `<a href="https://chainquery.com/reports/quantum-exposure">${esc(d.snapshot)} ${addressSnapshot.date}</a>`)}</div>
+      <div class="composition"><p class="eyebrow">${esc(d.composition)}</p><ul class="reason-list">${legend}</ul></div>
+      <p class="fine">${esc(t.dash.source)}</p>
+    </div>`;
+}
+
+/* ------------------------------------------------------------------ *
+ * Page rendering
+ * ------------------------------------------------------------------ */
+
+function get(obj, path) {
+  return path.split('.').reduce((acc, k) => (acc == null ? acc : acc[k]), obj);
+}
+
+function hreflangBlock(locales) {
+  const lines = locales.map(
+    (l) => `<link rel="alternate" hreflang="${l.htmlLang}" href="${SITE}/${l.path}">`,
+  );
+  const xDefault = locales.find((l) => l.lang === 'en') || locales[0];
+  lines.push(`<link rel="alternate" hreflang="x-default" href="${SITE}/${xDefault.path}">`);
+  return lines.join('\n');
+}
+
+const CHECK_ICON =
+  '<svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+function langMenu(locales, current) {
+  return locales
+    .map((l) => {
+      const active = l.lang === current.lang;
+      const attrs = active ? ' class="is-current" aria-current="page"' : '';
+      return `        <a href="/${l.path}" hreflang="${l.htmlLang}"${attrs}><span>${esc(l.name)}</span>${active ? CHECK_ICON : ''}</a>`;
+    })
+    .join('\n');
+}
+
+/**
+ * The footer language row. Unlike the header menu this is not a popover: it is
+ * a flat list of links, always visible at the bottom of the page, which is
+ * where a reader who scrolled through the whole article looks for it. The
+ * current locale is plain bold text, not a link back to itself.
+ */
+function footerLang(locales, current) {
+  return locales
+    .map((l) => {
+      if (l.lang === current.lang) return `    <strong aria-current="page">${esc(l.name)}</strong>`;
+      return `    <a href="/${l.path}" hreflang="${l.htmlLang}" lang="${l.htmlLang}">${esc(l.name)}</a>`;
+    })
+    .join('\n');
+}
+
+function typeTable(t) {
+  return TABLE_ROWS.map(([key, cls]) => {
+    const type = t.types[key];
+    const row = t.method.rows[key];
+    return `          <tr class="r-${cls}"><th scope="row"><span class="t-name">${esc(type.name)}</span><span class="t-full">${esc(type.full)}</span></th><td>${esc(row.when)}</td><td>${esc(row.how)}</td></tr>`;
+  }).join('\n');
+}
+
+// Editorial changes and dashboard changes have independent, reproducible dates.
+function pageModified(t, snapshot) {
+  for (const date of [t.contentModified, snapshot]) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(date).toISOString().slice(0, 10) !== date) {
+      throw new Error(`Invalid page date: ${date}`);
+    }
+  }
+  return t.contentModified > snapshot ? t.contentModified : snapshot;
+}
+
+// A deliberately small block format. Translations cannot inject HTML or attributes.
+function answerHTML(answer) {
+  return answer.trim().split(/\n\s*\n/).map(block => {
+    const lines = block.split('\n');
+    if (lines.every(l => l.startsWith('- '))) return '<ul>' + lines.map(l => `<li>${esc(l.slice(2))}</li>`).join('') + '</ul>';
+    if (!block.startsWith('|')) return `<p>${esc(block)}</p>`;
+    const rows = lines.map(l => l.trim().slice(1, -1).split('|').map(s => esc(s.trim())));
+    if (!lines.every(l => l.startsWith('|') && l.trimEnd().endsWith('|')) || rows.length < 2 || !rows.every(r => r.length === rows[0].length && r.every(Boolean))) throw new Error('Malformed FAQ table');
+    const [head, ...body] = rows;
+    return '<div class="faq-scroll"><table><thead><tr>' + head.map(s => `<th scope="col">${s}</th>`).join('') + '</tr></thead><tbody>' + body.map(([label, ...cells]) => `<tr><th scope="row">${label}</th>${cells.map(s => `<td>${s}</td>`).join('')}</tr>`).join('') + '</tbody></table></div>';
+  }).join('\n');
+}
+
+// Historical balances (rounded BTC), not the dashboard's latest snapshot.
+const exposureOct11 = [['P2WPKH', 2081021], ['P2PK', 1714876], ['P2SH', 1193585], ['P2PKH', 1187424], ['P2WSH', 710566], ['P2TR', 217771]];
+function exposureFigure(t, caption) {
+  const max = exposureOct11[0][1];
+  return `<figure class="faq-chart"><figcaption>${esc(caption)} · <a href="${SOURCE}">ChainQuery</a></figcaption><table><tbody>${exposureOct11.map(([type, n]) => {
+    const value = new Intl.NumberFormat(t.htmlLang).format(n);
+    return `<tr title="${type}: ${value} BTC"><th scope="row">${type}</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="${100 * n / max}" height="8" rx="1"/></svg></td><td>${value} BTC</td></tr>`;
+  }).join('')}</tbody></table></figure>`;
+}
+
+function pageSchema(t, series) {
+  const url = `${SITE}/${t.path}`;
+  const appId = `${SITE}/#app`;
+  const graph = [
+    { '@type': 'WebPage', '@id': url + '#page', url, name: t.meta.title,
+      description: t.meta.description, inLanguage: t.htmlLang, dateModified: pageModified(t, series.asOf),
+      mainEntity: { '@id': appId }, hasPart: { '@id': url + '#faq' } },
+    { '@type': 'WebApplication', '@id': appId, name: 'BTC Quantum Radar', url: SITE + '/',
+      applicationCategory: 'SecurityApplication', operatingSystem: 'Web',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'FAQPage', '@id': url + '#faq', inLanguage: t.htmlLang, name: t.faq.title,
+      mainEntity: t.faq.items.map(({ q, a }) => ({ '@type': 'Question', name: q,
+        acceptedAnswer: { '@type': 'Answer', text: answerHTML(a) } })) },
+  ];
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
+}
+
+function renderPage(tpl, t, locales, series) {
+  const root = t.path ? '../'.repeat(t.path.split('/').filter(Boolean).length) : '';
+
+  const vars = {
+    htmlLang: t.htmlLang,
+    path: t.path,
+    root,
+    'site.base': SITE + '/',
+    hreflang: hreflangBlock(locales),
+    HEADER: resolve(HEADER_TPL, t, { langmenu: langMenu(locales, t), root }),
+    FOOTER: resolve(FOOTER_TPL, t, { footerlang: footerLang(locales, t) }),
+    SCHEMA: pageSchema(t, series),
+    FAQ: t.faq.items.map(({ q, a, exposureChart }) => `<details><summary>${esc(q)}</summary>${answerHTML(a)}${exposureChart ? exposureFigure(t, exposureChart) : ''}</details>`).join('\n'),
+    typetable: typeTable(t),
+    bullets: t.method.bullets.map((b) => `      <li>${b}</li>`).join('\n'),
+    todo: t.method.todo.map((b) => `      <li>${b}</li>`).join('\n'),
+    DASH: dashBlock(series, t),
+  };
+
+  return resolve(tpl, t, vars);
+}
+
+/** Replaces `{{key}}` with a runtime variable first, then a locale string. */
+function resolve(str, t, extra = {}) {
+  return str.replace(/\{\{([\w.-]+)\}\}/g, (match, key) => {
+    if (key in extra) return extra[key];
+    const value = get(t, key);
+    return value == null ? match : String(value);
+  });
+}
+
+/**
+ * GitHub Pages serves one 404.html for the whole site, at whatever path the
+ * visitor asked for — so every link has to be absolute and there is only one
+ * language in the HTML. The page ships in English and carries the other six
+ * translations as JSON, which a small script swaps in by `navigator.language`.
+ */
+function render404(tpl, locales) {
+  const en = locales.find((l) => l.lang === 'en');
+  const map = Object.fromEntries(locales.map((l) => [l.lang, { path: l.path, nf: l.notfound }]));
+
+  const vars = {
+    htmlLang: en.htmlLang,
+    root: '/',
+    'site.base': SITE + '/',
+    HEADER: resolve(HEADER_TPL, en, { langmenu: langMenu(locales, en), root: '/' }),
+    FOOTER: resolve(FOOTER_TPL, en, { footerlang: footerLang(locales, en) }),
+    MAP: JSON.stringify(map),
+  };
+
+  return resolve(tpl, en, vars);
+}
+
+/* ------------------------------------------------------------------ *
+ * Sitemap
+ * ------------------------------------------------------------------ */
+
+function sitemapXml(locales, asOf) {
+  const en = locales.find((l) => l.lang === 'en') || locales[0];
+
+  const alternates = (current) =>
+    locales
+      .map(
+        (o) =>
+          `    <xhtml:link rel="alternate" hreflang="${o.htmlLang}" href="${SITE}/${o.path}"/>`,
+      )
+      .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/${en.path}"/>`)
+      .join('\n');
+
+  const urls = locales
+    .map(
+      (l) => `  <url>
+    <loc>${SITE}/${l.path}</loc>
+${alternates(l)}
+    <lastmod>${pageModified(l, asOf)}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>${l.lang === en.lang ? '1.0' : '0.8'}</priority>
+  </url>`,
+    )
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls}
+</urlset>
+`;
+}
+
+const robotsTxt = () => `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
+
+/* ------------------------------------------------------------------ *
+ * llms.txt
+ * ------------------------------------------------------------------ */
+
+/**
+ * A single markdown file that tells a language model what this site is, what
+ * its verdicts mean, and which numbers are current. Generated from the same
+ * data as the pages, so it can never drift from the dashboard.
+ *
+ * Deliberately English-only: it describes the site to a model, and the seven
+ * human pages are already listed with their own descriptions.
+ */
+function llmsTxt(locales, s) {
+  const pages = locales
+    .map((l) => `- [${l.name}](${SITE}/${l.path}): ${l.meta.description}`)
+    .join('\n');
+
+  return `# BTC Quantum Radar
+
+> Check whether a Bitcoin, Ethereum, BNB Smart Chain or Solana address has already revealed its
+> public key on-chain, and is therefore exposed to a quantum attacker running
+> Shor's algorithm.
+
+BTC Quantum Radar is a free, open-source checker. Address checks require no
+account and run in the visitor's browser against public nodes. Results are
+never stored. A separate click counter receives no wallet addresses.
+
+An address is quantum-vulnerable for exactly one reason: **its public key has
+become public**. Balance, age and address novelty do not matter. Every check
+answers one question — where is the public key right now.
+
+- Site: ${SITE}/
+- Source: https://github.com/btcquantumradar/btcquantumradar.github.io
+- License: MIT
+- Languages: ${locales.map((l) => l.name).join(', ')}
+
+## How exposure happens, by chain
+
+| Chain | Protection | Exposure trigger |
+|---|---|---|
+| Bitcoin | \`HASH160(public key)\` | the first spend of a prevout |
+| Ethereum / BNB Smart Chain | \`keccak256(key)[12:]\` | the first outgoing transaction (\`nonce > 0\`) |
+| Solana | none — the address *is* the key | account creation |
+
+## Verdicts
+
+- \`SAFE\` — the public key is still behind the hash layer.
+- \`MEMPOOL\` — a spend is broadcast right now; roughly one block of exposure.
+- \`EXPOSED\` — the public key is permanently committed on-chain.
+- \`ALWAYS\` — exposed by construction (P2TR, P2PK, bare multisig, Solana EOA).
+- \`NA\` — no private key to recover (contract account, program-derived address).
+- \`EMPTY\` — the address never received funds.
+- \`ERROR\` — the lookup failed.
+
+## Current figures
+
+- Snapshot date: ${s.asOf}
+- Bitcoin already exposed: ${num(s.total, 0)} BTC (${s.share.toFixed(1)}% of the ${num(SUPPLY, 0)} BTC supply) sits in outputs whose public keys are already visible on-chain.
+- Source of the figure: https://chainquery.com/reports/data/quantum_exposure.json — recomputed by a scheduled build, so the number on the site is the number in this file.
+
+## Reference facts
+
+- Bitcoin P2TR (Taproot) outputs contain the tweaked public key directly, so they are exposed even if never spent.
+- Bitcoin address reuse exposes the key from the first spend onward; a fresh P2WPKH address per transaction keeps it hashed.
+- Solana has no hash layer: an on-curve account address *is* the Ed25519 public key, so every such account is already exposed.
+- A derived Solana token account (ATA) has no key of its own, but its tokens are controlled by an on-curve wallet, so it inherits that wallet's exposure.
+- The verdict is a **lower bound**. It cannot see off-chain signature leaks (published \`personal_sign\`, EIP-712 signatures, shared PSBTs), cross-chain private-key reuse, or keys already broken but not yet spent.
+
+## Pages
+
+${pages}
+
+## Data sources
+
+- Bitcoin: \`mempool.space/api\` (Esplora)
+- Ethereum: \`ethereum-rpc.publicnode.com\`
+- BNB Smart Chain: \`bsc-rpc.publicnode.com\` (use \`bnb:0x…\`; bare EVM addresses default to Ethereum)
+- Solana: \`solana-rpc.publicnode.com\`
+- Exposure dashboard: \`chainquery.com/reports/data/quantum_exposure.json\`
+
+## Command line
+
+The same engine runs offline from the repository:
+
+\`\`\`
+node bin/check.mjs 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa
+node bin/check.mjs --json btc:bc1p... eth:0x... bnb:0x... sol:...
+\`\`\`
+`;
+}
+
+/* ------------------------------------------------------------------ *
+ * Main
+ * ------------------------------------------------------------------ */
+
+async function main() {
+  const check = process.argv.includes('--check');
+
+  const files = (await readdir(I18N_DIR)).filter((f) => f.endsWith('.json'));
+  const locales = [];
+  for (const f of files) {
+    locales.push(JSON.parse(await readFile(join(I18N_DIR, f), 'utf8')));
+  }
+  locales.sort((a, b) => ORDER.indexOf(a.lang) - ORDER.indexOf(b.lang));
+
+  if (locales.length !== ORDER.length) {
+    throw new Error(`expected ${ORDER.length} locales, found ${locales.length}: ${locales.map((l) => l.lang).join(', ')}`);
+  }
+  for (const lang of ORDER) {
+    if (!locales.some((l) => l.lang === lang)) throw new Error(`missing locale: ${lang}`);
+  }
+
+  // Structural check: every locale must carry the same key set as English.
+  const flatten = (o, prefix = '') =>
+    Object.entries(o).flatMap(([k, v]) =>
+      v && typeof v === 'object' && !Array.isArray(v)
+        ? flatten(v, prefix + k + '.')
+        : [prefix + k],
+    );
+  const enKeys = flatten(locales.find((l) => l.lang === 'en')).sort();
+  for (const l of locales) {
+    const keys = flatten(l).sort();
+    const missing = enKeys.filter((k) => !keys.includes(k));
+    const extra = keys.filter((k) => !enKeys.includes(k));
+    if (missing.length || extra.length) {
+      throw new Error(
+        `${l.lang}: key mismatch\n  missing: ${missing.join(', ') || 'none'}\n  extra: ${extra.join(', ') || 'none'}`,
+      );
+    }
+  }
+
+  const tpl = await readFile(TEMPLATE, 'utf8');
+  const tpl404 = await readFile(join(ROOT, '404.template.html'), 'utf8');
+  HEADER_TPL = (await readFile(join(PARTIALS, 'header.html'), 'utf8')).trimEnd();
+  FOOTER_TPL = (await readFile(join(PARTIALS, 'footer.html'), 'utf8')).trimEnd();
+  const series = await loadSeries();
+
+  const expected = locales.map((t) => ({
+    file: join(ROOT, t.path, 'index.html'),
+    label: `${t.path || './'}index.html`,
+    html: renderPage(tpl, t, locales, series),
+  }));
+  expected.push({ file: join(ROOT, 'sitemap.xml'), label: 'sitemap.xml', html: sitemapXml(locales, series.asOf) });
+  expected.push({ file: join(ROOT, 'robots.txt'), label: 'robots.txt', html: robotsTxt() });
+  expected.push({ file: join(ROOT, 'llms.txt'), label: 'llms.txt', html: llmsTxt(locales, series) });
+  expected.push({ file: join(ROOT, '404.html'), label: '404.html', html: render404(tpl404, locales) });
+
+  let stale = 0;
+  for (const item of expected) {
+    if (check) {
+      let current = '';
+      try {
+        current = await readFile(item.file, 'utf8');
+      } catch {
+        current = '';
+      }
+      if (current !== item.html) {
+        console.error(`stale: ${item.label}`);
+        stale += 1;
+      }
+      continue;
+    }
+    await mkdir(dirname(item.file), { recursive: true });
+    await writeFile(item.file, item.html);
+  }
+
+  if (check) {
+    if (stale) process.exit(1);
+    console.log('all pages up to date');
+    return;
+  }
+
+  // Client dictionary: one module per locale, so a page only downloads its own.
+  const langDir = join(ROOT, 'assets/js/lang');
+  await mkdir(langDir, { recursive: true });
+  for (const t of locales) {
+    const pick = {};
+    for (const key of CLIENT_KEYS) pick[key] = t[key];
+    await writeFile(
+      join(langDir, `${t.lang}.js`),
+      `// Generated by scripts/build.mjs — do not edit.\nexport const DICT = ${JSON.stringify(pick, null, 2)};\n`,
+    );
+  }
+
+  await writeFile(join(ROOT, 'sitemap.xml'), sitemapXml(locales, series.asOf));
+  await writeFile(join(ROOT, 'robots.txt'), robotsTxt());
+
+  console.log(
+    `built ${locales.length} pages · ${num(series.total, 0)} BTC (${series.share.toFixed(1)}%) as of ${series.asOf}`,
+  );
+}
+
+main().catch((err) => {
+  console.error(err.message);
+  process.exit(1);
+});

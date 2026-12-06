@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="{{htmlLang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.description}}">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{root}}favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="{{root}}assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="{{root}}assets/fonts.css">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" title="Sitemap">
+<link rel="canonical" href="{{site.base}}{{path}}">
+{{hreflang}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BTC Quantum Radar">
+<meta property="og:title" content="{{meta.title}}">
+<meta property="og:description" content="{{meta.description}}">
+<meta property="og:url" content="{{site.base}}{{path}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{meta.title}}">
+<meta name="twitter:description" content="{{meta.description}}">
+<meta property="og:image" content="{{site.base}}assets/og/{{lang}}.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{brand}} — {{hero.tagline}}">
+<meta name="twitter:image" content="{{site.base}}assets/og/{{lang}}.png">
+<meta name="twitter:image:alt" content="{{brand}} — {{hero.tagline}}">
+<script>
+/* Apply the saved theme before first paint. An explicit "light" must win over
+   a dark OS preference — otherwise choosing light at night reverts on reload. */
+(function(){try{var t=localStorage.getItem("theme");
+if(t==="dark"){document.documentElement.classList.add("dark");return;}
+if(t==="light"){return;}}catch(e){}
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.classList.add("dark");}})();
+</script>
+<link rel="stylesheet" href="{{root}}assets/style.css">
+<script type="application/ld+json">
+{{SCHEMA}}
+</script>
+</head>
+<body>
+
+{{HEADER}}
+
+<main class="page">
+
+  <section class="hero">
+    <h1 class="hero-title">{{brand}}</h1>
+    <p class="hero-tagline">{{hero.tagline}}</p>
+    <p class="hero-note">{{hero.note}}</p>
+  </section>
+
+  <section class="brut dotted rounded-3xl bg-card tool" id="check">
+    <h2 class="check-title">{{tool.eyebrow}} <span>({{tool.supported}})</span></h2>
+    <form id="form" method="post" autocomplete="off">
+      <label class="hint" for="input">{{tool.hint}}</label>
+      <textarea id="input" rows="4" spellcheck="false" placeholder="{{tool.placeholder}}"></textarea>
+      <div class="tool-actions">
+        <button class="btn primary" id="check-btn" type="submit">{{tool.submit}}</button>
+        <button class="btn" id="example" type="button">{{tool.example}}</button>
+        <button class="btn" id="clear" type="button">{{tool.clear}}</button>
+        <span class="gap"></span>
+        <label class="btn file-btn">{{tool.import}}<input id="file" type="file" accept=".csv,text/csv" hidden></label>
+        <button class="btn" id="export" type="button">{{tool.export}}</button>
+      </div>
+      <p class="progress" id="progress" hidden>{{tool.progress}}</p>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <section class="summary" id="summary" hidden></section>
+  <section class="results" id="results" aria-live="polite"></section>
+
+  <section class="dash-section" id="dashboard">
+    <h2 class="section-title">{{dash.title}}</h2>
+    <p class="section-sub">{{dash.sub}}</p>
+{{DASH}}
+  </section>
+
+  <section class="vectors" id="vectors">
+    <h2 class="section-title">{{vectors.title}}</h2>
+    <div class="vector-grid">
+      <article>
+        <p class="eyebrow">01</p>
+        <h3>{{vectors.onchain.title}}</h3>
+        <p>{{vectors.onchain.body}}</p>
+        <p class="fine">{{vectors.onchain.note}}</p>
+      </article>
+      <article>
+        <p class="eyebrow">02</p>
+        <h3>{{vectors.mempool.title}}</h3>
+        <p>{{vectors.mempool.body}}</p>
+        <p class="fine">{{vectors.mempool.note}}</p>
+      </article>
+      <article>
+        <p class="eyebrow">03</p>
+        <h3>{{vectors.offchain.title}}</h3>
+        <p>{{vectors.offchain.body}}</p>
+        <p class="fine">{{vectors.offchain.note}}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="method" id="method">
+    <h2 class="section-title">{{method.title}}</h2>
+    <p class="section-sub">{{method.intro}}</p>
+
+    <h3 class="sub-title">{{method.table_title}}</h3>
+    <div class="table-wrap">
+      <table class="type-table">
+        <thead>
+          <tr>
+            <th>{{method.col_type}}</th>
+            <th>{{method.col_when}}</th>
+            <th>{{method.col_how}}</th>
+          </tr>
+        </thead>
+        <tbody>
+{{typetable}}
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">{{method.data_title}}</h3>
+    <ul class="bullets">
+{{bullets}}
+    </ul>
+
+    <h3 class="sub-title">{{method.todo_title}}</h3>
+    <ul class="bullets">
+{{todo}}
+    </ul>
+  </section>
+
+  <section class="method faq" id="faq" aria-labelledby="faq-title">
+    <h2 class="section-title" id="faq-title">{{faq.title}}</h2>
+    {{FAQ}}
+  </section>
+</main>
+
+{{FOOTER}}
+
+<script type="module" src="{{root}}assets/js/app.js"></script>
+<script type="module" src="{{root}}assets/js/plea.js"></script>
+</body>
+</html>

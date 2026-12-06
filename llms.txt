@@ -1,0 +1,77 @@
+# BTC Quantum Radar
+
+> Check whether a Bitcoin, Ethereum, BNB Smart Chain or Solana address has already revealed its
+> public key on-chain, and is therefore exposed to a quantum attacker running
+> Shor's algorithm.
+
+BTC Quantum Radar is a free, open-source checker. Address checks require no
+account and run in the visitor's browser against public nodes. Results are
+never stored. A separate click counter receives no wallet addresses.
+
+An address is quantum-vulnerable for exactly one reason: **its public key has
+become public**. Balance, age and address novelty do not matter. Every check
+answers one question — where is the public key right now.
+
+- Site: https://btcquantumradar.com/
+- Source: https://github.com/btcquantumradar/btcquantumradar.github.io
+- License: MIT
+- Languages: English, 简体中文, 繁體中文, 日本語, 한국어, Русский, Español
+
+## How exposure happens, by chain
+
+| Chain | Protection | Exposure trigger |
+|---|---|---|
+| Bitcoin | `HASH160(public key)` | the first spend of a prevout |
+| Ethereum / BNB Smart Chain | `keccak256(key)[12:]` | the first outgoing transaction (`nonce > 0`) |
+| Solana | none — the address *is* the key | account creation |
+
+## Verdicts
+
+- `SAFE` — the public key is still behind the hash layer.
+- `MEMPOOL` — a spend is broadcast right now; roughly one block of exposure.
+- `EXPOSED` — the public key is permanently committed on-chain.
+- `ALWAYS` — exposed by construction (P2TR, P2PK, bare multisig, Solana EOA).
+- `NA` — no private key to recover (contract account, program-derived address).
+- `EMPTY` — the address never received funds.
+- `ERROR` — the lookup failed.
+
+## Current figures
+
+- Snapshot date: 2026-11-29
+- Bitcoin already exposed: 7,223,596 BTC (35.9% of the 20,121,270 BTC supply) sits in outputs whose public keys are already visible on-chain.
+- Source of the figure: https://chainquery.com/reports/data/quantum_exposure.json — recomputed by a scheduled build, so the number on the site is the number in this file.
+
+## Reference facts
+
+- Bitcoin P2TR (Taproot) outputs contain the tweaked public key directly, so they are exposed even if never spent.
+- Bitcoin address reuse exposes the key from the first spend onward; a fresh P2WPKH address per transaction keeps it hashed.
+- Solana has no hash layer: an on-curve account address *is* the Ed25519 public key, so every such account is already exposed.
+- A derived Solana token account (ATA) has no key of its own, but its tokens are controlled by an on-curve wallet, so it inherits that wallet's exposure.
+- The verdict is a **lower bound**. It cannot see off-chain signature leaks (published `personal_sign`, EIP-712 signatures, shared PSBTs), cross-chain private-key reuse, or keys already broken but not yet spent.
+
+## Pages
+
+- [English](https://btcquantumradar.com/): Check whether a Bitcoin, Ethereum, BNB Smart Chain or Solana address has already revealed its public key on-chain, and is therefore exposed to a quantum attacker running Shor's algorithm.
+- [简体中文](https://btcquantumradar.com/zh/): 检查某个比特币、以太坊、BNB Smart Chain或索拉纳地址是否已在链上公开公钥，从而暴露在运行 Shor 算法的量子攻击者面前。
+- [繁體中文](https://btcquantumradar.com/zh-hant/): 檢查 Bitcoin、Ethereum、BNB Smart Chain 或 Solana 地址是否已在鏈上公開公鑰，因而暴露於執行 Shor 演算法的量子攻擊者。
+- [日本語](https://btcquantumradar.com/ja/): ビットコイン、イーサリアム、BNB Smart Chain、ソラナのアドレスが公開鍵をすでにオンチェーンで露出させていないか、Shorのアルゴリズムを用いた量子攻撃にどれだけさらされているかを確認します。
+- [한국어](https://btcquantumradar.com/ko/): 비트코인, 이더리움, BNB Smart Chain, 솔라나 주소가 이미 온체인에 공개키를 드러냈는지 확인하세요. 공개키가 노출된 주소는 Shor 알고리즘을 돌리는 양자 공격자의 표적이 됩니다.
+- [Русский](https://btcquantumradar.com/ru/): Проверьте, раскрыт ли уже публичный ключ адреса Bitcoin, Ethereum, BNB Smart Chain или Solana в блокчейне — и значит, доступен ли он квантовому атакующему, применяющему алгоритм Шора.
+- [Español](https://btcquantumradar.com/es/): Comprueba si una dirección de Bitcoin, Ethereum, BNB Smart Chain o Solana ya ha revelado su clave pública en la cadena y, por tanto, está expuesta a un atacante cuántico que ejecute el algoritmo de Shor.
+
+## Data sources
+
+- Bitcoin: `mempool.space/api` (Esplora)
+- Ethereum: `ethereum-rpc.publicnode.com`
+- BNB Smart Chain: `bsc-rpc.publicnode.com` (use `bnb:0x…`; bare EVM addresses default to Ethereum)
+- Solana: `solana-rpc.publicnode.com`
+- Exposure dashboard: `chainquery.com/reports/data/quantum_exposure.json`
+
+## Command line
+
+The same engine runs offline from the repository:
+
+```
+node bin/check.mjs 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa
+node bin/check.mjs --json btc:bc1p... eth:0x... bnb:0x... sol:...
+```

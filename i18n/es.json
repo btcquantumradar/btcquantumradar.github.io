@@ -1,0 +1,396 @@
+{
+  "lang": "es",
+  "htmlLang": "es",
+  "dir": "ltr",
+  "path": "es/",
+  "name": "Español",
+  "brand": "BTC Radar Cuántico",
+  "contentModified": "2026-12-06",
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "items": [
+      {
+        "q": "¿Podría la computación cuántica acabar con Bitcoin?",
+        "a": "No hay pruebas de que las firmas de Bitcoin puedan romperse hoy, pero tampoco conviene esperar a que se demuestre una ruptura. La amenaza para las claves públicas se entiende bien; lo incierto es cuándo habrá equipos capaces de materializarla. El protocolo puede cambiar. Diseñar una alternativa, acordar las reglas entre participantes independientes y dar tiempo a los usuarios para migrar es tan importante como elegir la criptografía."
+      },
+      {
+        "q": "¿Una clave pública expuesta significa que me han robado los fondos?",
+        "a": "No. Significa que un posible atacante cuántico puede obtener la clave pública. No es una prueba de robo."
+      },
+      {
+        "q": "¿Qué puede hacer hoy quien guarda bitcoins?",
+        "a": "- Revisar las salidas no gastadas (UTXO) e identificar P2PK antiguos y direcciones reutilizadas. Para una comprobación pública no se necesitan la frase semilla ni las claves privadas.\n- Usar una dirección nueva para cada cobro y dejar que la cartera gestione el cambio. P2WPKH y P2PKH ocultan la clave antes de gastar, siempre que no se haya revelado en otra parte.\n- Al planificar una custodia a largo plazo, tener presente que P2TR muestra la clave desde el depósito. Valorar también la compatibilidad de la cartera, las copias de seguridad y el coste de mover fondos.\n- Evitar consolidaciones apresuradas. Una dirección incorrecta, una copia de seguridad incompleta o una comisión mal calculada sí pueden causar pérdidas hoy.\n- Seguir las propuestas BIP y las instrucciones verificables de la propia cartera. Una propuesta de migración no es una orden de transferir fondos."
+      },
+      {
+        "q": "¿Qué amenaza el algoritmo de Shor? ¿También se rompería SHA-256?",
+        "a": "Shor afecta a las firmas. Un ordenador cuántico tolerante a fallos y suficientemente potente podría resolver el logaritmo discreto en secp256k1 y deducir la clave privada de una clave pública. Esto afectaría tanto a ECDSA como a Schnorr.\n\nGrover acelera de forma cuadrática la búsqueda genérica: en un modelo ideal, una preimagen de SHA-256 costaría del orden de 2¹²⁸ consultas cuánticas, no 2²⁵⁶ intentos clásicos. Esto no significa que todos los usos del hash tengan 128 bits de seguridad: HASH160 tiene una salida más corta y la minería busca un hash inferior a un objetivo, no una preimagen exacta. Ninguno de estos algoritmos cambia por sí mismo el límite de emisión. La prioridad para proteger los gastos son las firmas."
+      },
+      {
+        "q": "¿Cuándo podría existir un ordenador cuántico capaz de romper las firmas de Bitcoin?",
+        "a": "No se ha demostrado públicamente una máquina capaz de hacerlo y no hay una fecha fiable. Importan el número de cúbits lógicos corregidos, la fidelidad de las puertas y cuántas operaciones pueden ejecutarse antes de que se acumulen errores, no solo el número anunciado de cúbits físicos.\n\nAlgunas estimaciones requieren miles de cúbits lógicos y millones de físicos; otras dependen de arquitecturas, tasas de error y tiempos de ejecución distintos. Las ventanas publicadas van desde escenarios tan tempranos como 2027–2030 hasta plazos de 10–30 años o más allá de la década de 2040. No son fechas de entrega ni un consenso. Como una migración también llevaría años, es sensato prepararla sin apostar por un año concreto."
+      },
+      {
+        "q": "¿Cuántos bitcoins estaban expuestos y por qué aumentó la estimación?",
+        "a": "La instantánea del 11 de octubre de 2026 (bloque 970.878) contabilizó 7.105.243 BTC en 14.053.432 direcciones: el 35,4 % de la oferta en circulación, algo más de uno de cada tres bitcoins. No es un recuento de robos ni el dato más reciente: el panel muestra su propia fecha de corte.\n\n- Referencia del segundo trimestre de 2026: 5.071.264 BTC, el 25,3 %.\n- Junio, versión 1.1: una corrección del analizador incorporó cerca de 1,04 millones de BTC que se habían omitido en direcciones SegWit anidadas reutilizadas. La estimación subió al 30,5 %.\n- Una semana después, versión 1.2: al contrastar sus resultados con el recuento abierto de Wicked Smart Bitcoin, ChainQuery detectó un fallo al identificar claves públicas antiguas sin comprimir. La partida P2PK pasó de unos 850.000 a 1,72 millones de BTC. La cifra de octubre ya incorpora ambas correcciones.\n\nCorregir una omisión cambia lo que mide la herramienta, no el estado que tenían esas monedas en la cadena."
+      },
+      {
+        "q": "¿Qué pesa más: las monedas de los primeros mineros o las direcciones reutilizadas?",
+        "exposureChart": "BTC expuestos por tipo de salida · 2026-10-11",
+        "a": "Hay dos formas de exposición. En la instantánea de octubre, la reutilización sumaba 5.172.596 BTC, frente a unos 1,93 millones expuestos desde el momento del depósito. La mayor categoría individual no era la de los primeros mineros, sino P2WPKH reutilizada.\n\n- P2PK: 1.714.876 BTC en 39.458 direcciones. El script publica la clave. Muchas salidas corresponden a recompensas antiguas de 2009–2010. El patrón «Patoshi», asociado en algunas estimaciones a cerca del 60 %, es una inferencia sobre la minería, no prueba de que Satoshi posea las claves.\n- P2TR (Taproot): 217.771 BTC en 5.080.376 direcciones. La propia salida contiene la clave pública ajustada. La multifirma sin encapsular también publica las claves de los firmantes, pero representa una fracción mínima.\n\nEn las categorías protegidas inicialmente por un hash, un gasto anterior puede haber revelado la clave o el script que la contiene. El saldo que sigue bajo esa misma clave queda expuesto:\n\n- P2WPKH: 2.081.021 BTC; usar SegWit nativo no evita los efectos de reutilizar la dirección.\n- P2SH: 1.193.585 BTC, principalmente SegWit anidado.\n- P2PKH: 1.187.424 BTC en direcciones tradicionales.\n- P2WSH: 710.566 BTC; esta categoría incluye carteras multifirma, por ejemplo de dos firmas entre tres."
+      },
+      {
+        "q": "¿Qué respalda la estimación de «más de un tercio»?",
+        "a": "Varias referencias dan el mismo orden de magnitud, aunque no cuentan necesariamente las mismas salidas en el mismo bloque.\n\n- BIP-361 cita más del 34 % de la oferta con claves públicas expuestas a 1 de marzo de 2026. La cifra citada en una propuesta no equivale por sí sola a una medición independiente.\n- Wicked Smart Bitcoin aplica un criterio amplio: cuenta P2SH y P2WSH si se ha revelado el script. Obtuvo un 34,45 % en mayo y un 35,19 % en agosto de 2026.\n- ChainQuery aplica un filtro más estricto: busca una clave pública y una operación de comprobación de firma como CHECKSIG. Un script que solo exige esperar o revelar una preimagen de hash no expone una clave por ese motivo.\n\nEn la comparación citada, la diferencia atribuida al filtro fue de apenas unas decenas de BTC. Para comparar porcentajes exactos hay que igualar también la altura de bloque, las categorías y el denominador."
+      },
+      {
+        "q": "¿Por qué no basta con trasladar todas las monedas hoy?",
+        "a": "Mover fondos a una dirección nueva protegida por hash puede reducir la exposición de un usuario. No convierte la firma en poscuántica ni protege automáticamente el resto de la oferta.\n\n- No se pueden mover monedas si se ha perdido la clave. Además, Taproot publica la clave de salida; cambiar a otra dirección Taproot no elimina esa exposición.\n- Al gastar desde una dirección de clave oculta, la transacción revela la clave antes de confirmarse. El intervalo en la mempool es variable. Solo una máquina futura lo bastante rápida convertiría esa ventana en una amenaza cuántica práctica.\n- Una migración simultánea competiría por espacio de bloque, elevaría las comisiones y podría alargar las esperas. Una transición ordenada requiere tanto un destino adecuado como tiempo para usarlo."
+      },
+      {
+        "q": "¿Qué opciones está debatiendo la comunidad de Bitcoin?",
+        "a": "- Sin cambiar el protocolo: recibir en direcciones nuevas protegidas por hash, evitar reutilizar claves y revisar saldos P2PK antiguos. Reduce la exposición de quienes participan, pero no resuelve el riesgo de las monedas inaccesibles.\n- Retirar tipos de gasto antiguos mediante una bifurcación suave: fijar un periodo de transición tras el cual ciertos gastos ya no serían válidos. El coste es que quien no haya migrado a tiempo podría perder la posibilidad de gastar, incluso sin ataque.\n- Crear nuevos tipos de salida y mecanismos de firma. BIP-360 propone P2MR, un compromiso con una raíz de Merkle sin la vía de gasto por clave de Taproot. Ocultar la clave de salida no crea por sí solo una firma poscuántica. BIP-361 plantea una transición gradual que retiraría el uso de firmas vulnerables como ECDSA y Schnorr.\n\nTambién se han discutido variantes de Taproot como P2TRv2 o P2TRH. Una propuesta no es una regla activa: no hay autoridad central que pueda imponer una migración ni un calendario."
+      },
+      {
+        "q": "¿Qué firmas poscuánticas podrían usarse? ¿Hay ya una elegida?",
+        "a": "No se ha elegido una firma para Bitcoin. En agosto de 2024 el NIST publicó dos estándares con costes muy distintos para una cadena donde cada byte firmado ocupa espacio.\n\n| Característica | ML-DSA (Dilithium) | SLH-DSA (SPHINCS+) |\n| Estándar | FIPS 204 | FIPS 205 |\n| Base | Problemas sobre retículos modulares | Firmas basadas en árboles de hash |\n| Supuesto | Dificultad de problemas como MLWE y MSIS | Seguridad de las funciones hash utilizadas |\n| Firma, según parámetros | 2.420–4.627 bytes | 7.856–49.856 bytes |\n| Verificación | Generalmente más rápida | Generalmente más lenta |\n| Principal contrapartida | Firmas compactas, supuestos algebraicos adicionales | Supuestos más conservadores, firmas mayores |\n\nLas firmas basadas en hash interesan porque no dependen de nuevos problemas algebraicos. El diseño experimental SHRINCS describe firmas de 548 bytes cuando la cartera mantiene estado y una alternativa sin estado de 5.777 bytes. Esas cifras pertenecen a la propuesta, no a una función disponible en Bitcoin. También se estudian esquemas de retículos como Falcon y combinaciones de firmas clásicas y poscuánticas. Las comisiones, el estado que deba proteger la cartera y el coste de validación importan tanto como el tamaño."
+      },
+      {
+        "q": "¿Cuáles son las principales incógnitas?",
+        "a": "- Cuándo: no sabemos si el salto tecnológico tardará unos años o varias décadas.\n- Quién lo sabrá: una capacidad desarrollada en privado podría no anunciarse de inmediato, pero esa posibilidad no demuestra que ya exista.\n- Qué resistirá: los estándares poscuánticos se basan en hipótesis que la comunidad criptográfica sigue poniendo a prueba frente a métodos clásicos y cuánticos.\n- Si dará tiempo: SegWit y Taproot muestran que Bitcoin puede cambiar, no que una nueva bifurcación y la migración de millones de salidas vayan a completarse a tiempo.\n\nPreparar y debatir alternativas ahora deja margen para probarlas antes de necesitarlas."
+      },
+      {
+        "q": "¿Cómo consulto una dirección 0x en BNB Smart Chain?",
+        "a": "Escribe bnb: delante de la dirección. Sin prefijo se consulta Ethereum. Una misma dirección puede tener actividad distinta en cada red."
+      }
+    ]
+  },
+  "meta": {
+    "title": "BTC Radar Cuántico — ¿está tu dirección expuesta a un ataque cuántico?",
+    "description": "Comprueba si una dirección de Bitcoin, Ethereum, BNB Smart Chain o Solana ya ha revelado su clave pública en la cadena y, por tanto, está expuesta a un atacante cuántico que ejecute el algoritmo de Shor."
+  },
+  "nav": {
+    "check": "Comprobar",
+    "dashboard": "Exposición de Bitcoin",
+    "method": "Cómo funciona",
+    "source": "Código fuente"
+  },
+  "hero": {
+    "note": "Las comprobaciones se ejecutan en tu navegador. Los proveedores de datos públicos reciben las direcciones consultadas. El código es abierto.",
+    "tagline": "Comprueba si tu dirección está expuesta al riesgo de la computación cuántica."
+  },
+  "tool": {
+    "eyebrow": "Comprobación de direcciones",
+    "supported": "Admite BTC, ETH, BNB y Solana",
+    "hint": "Una dirección por línea, o separadas por comas. Una dirección 0x sin prefijo de red se consulta en ETH. Para BNB Smart Chain, usa bnb:0x… o una fila CSV como bnb,0x…",
+    "placeholder": "bc1q...\n0x...\nbnb:0x...\n9WzDX...",
+    "submit": "Comprobar exposición",
+    "example": "Cargar ejemplos",
+    "clear": "Limpiar",
+    "import": "Importar CSV",
+    "export": "Exportar CSV",
+    "progress": "Consultando nodos públicos…",
+    "unrecognized": "Dirección no reconocida: no es una dirección válida de Bitcoin, Ethereum, BNB Smart Chain ni Solana.",
+    "too_many": "Puedes comprobar hasta {n} direcciones a la vez.",
+    "copy": "Copiar dirección"
+  },
+  "status": {
+    "safe": {
+      "label": "No expuesta",
+      "tone": "la clave pública sigue detrás del hash"
+    },
+    "mempool": {
+      "label": "Ventana de mempool",
+      "tone": "la clave pública se está difundiendo ahora mismo — unos 10 minutos"
+    },
+    "exposed": {
+      "label": "Expuesta",
+      "tone": "la clave pública está permanentemente en la cadena"
+    },
+    "always": {
+      "label": "Expuesta por diseño",
+      "tone": "pública desde su creación; la reutilización es irrelevante"
+    },
+    "na": {
+      "label": "No aplicable",
+      "tone": "no hay clave privada que reconstruir"
+    },
+    "empty": {
+      "label": "Vacía",
+      "tone": "nunca recibió fondos"
+    },
+    "error": {
+      "label": "Consulta fallida",
+      "tone": ""
+    }
+  },
+  "result": {
+    "value_label": "En riesgo actualmente",
+    "created": "Primeros fondos recibidos",
+    "revealed": "Clave pública revelada",
+    "since_creation": "Desde su creación",
+    "keep": "Qué mantener",
+    "act": "Qué hacer",
+    "shown": "Mostrando",
+    "of": "de",
+    "addresses": "direcciones",
+    "at_risk": "en riesgo"
+  },
+  "dash": {
+    "plea": "Solución poscuántica, por favor",
+    "plea_error": "Contador no disponible. Inténtalo de nuevo.",
+    "title": "Exposición cuántica de Bitcoin",
+    "sub": "Cuántos BTC están en direcciones cuya clave pública ya se ha publicado en la cadena.",
+    "total_eyebrow": "Valor estimado en riesgo (USD)",
+    "composition": "Por qué están expuestos estos BTC",
+    "unexposed": "No expuesto",
+    "always_kind": "Clave pública visible desde la recepción",
+    "reuse_kind": "Clave pública revelada en un gasto anterior",
+    "pct": "del suministro en circulación",
+    "snapshot": "Instantánea",
+    "weekly": "variación semanal",
+    "of_exposure": "del total expuesto",
+    "source": "Fuente: conjunto de datos de exposición cuántica de ChainQuery. Las cifras son una estimación, no un recuento del libro mayor en tiempo real.",
+    "stale": "los datos pueden estar desactualizados",
+    "other_kind": "Otras causas",
+    "btc_count": "BTC en riesgo",
+    "address_count": "Direcciones BTC expuestas",
+    "price_reference": "Precio de referencia",
+    "market_price": "Precio de mercado"
+  },
+  "column": {
+    "status": "Estado",
+    "address": "Dirección",
+    "chain": "Cadena / tipo",
+    "value": "En riesgo",
+    "age": "Tiempo expuesta"
+  },
+  "types": {
+    "p2pk": {
+      "name": "P2PK",
+      "full": "Pay-to-Public-Key",
+      "headline": "La clave pública está escrita en el script de bloqueo",
+      "why": "P2PK no tiene formato de dirección. La clave pública completa está en el ScriptPubKey de la salida, así que es pública en el mismo momento en que llegan las monedas. No hay ninguna capa de hash por medio.",
+      "action": "Mueve las monedas a una dirección P2WPKH nueva. La salida antigua no se puede reconvertir; solo se puede abandonar."
+    },
+    "p2ms": {
+      "name": "P2MS",
+      "full": "Pay-to-Multi-Sig (multifirma desnuda)",
+      "headline": "Todas las claves del quórum son visibles",
+      "why": "Un script multisig desnudo enumera cada clave pública en el ScriptPubKey. Recuperar cualquiera de ellas basta para falsificar una firma válida.",
+      "action": "Migra a multisig P2WSH con claves recién generadas."
+    },
+    "p2pkh": {
+      "name": "P2PKH",
+      "full": "Pay-to-Public-Key-Hash",
+      "headline": "Protegida por hash, pero solo hasta el primer gasto",
+      "why": "La dirección es el HASH160 de la clave. Mientras no se gaste, la clave permanece oculta. En el momento en que esta dirección gasta una vez, la clave queda permanentemente en el scriptSig, y todas las monedas que se le envíen después pierden esa protección.",
+      "action": "Deja de recibir fondos aquí. Barre el saldo a una dirección que nunca se haya usado."
+    },
+    "p2wpkh": {
+      "name": "P2WPKH",
+      "full": "Pay-to-Witness-Public-Key-Hash",
+      "headline": "La misma protección por hash; la clave se filtra por el witness",
+      "why": "Protección idéntica a la de P2PKH, salvo que la clave aparece en el campo witness en lugar del scriptSig al gastar. Si la dirección se ha reutilizado alguna vez, trata la clave como pública.",
+      "action": "Deja de reutilizarla. Los nuevos pagos deberían ir a una dirección P2WPKH nueva: la opción correcta para una sola firma."
+    },
+    "p2sh": {
+      "name": "P2SH",
+      "full": "Pay-to-Script-Hash",
+      "headline": "Gastar revela el redeem script",
+      "why": "Un gasto revela todo el redeem script, incluidas las claves públicas que contenga. Los scripts multisig y los CHECKSIG de una sola clave se filtran; los de solo timelock o solo hashlock puede que no, pero hoy son poco frecuentes.",
+      "action": "Migra a P2WSH. En un multisig, trata todas y cada una de las claves que lo componen como ya expuestas."
+    },
+    "p2wsh": {
+      "name": "P2WSH",
+      "full": "Pay-to-Witness-Script-Hash",
+      "headline": "Gastar revela el witness script",
+      "why": "Como en P2SH, el script se hace público al gastar. Se revela cada clave de un multisig, y si alguna de esas claves firmó en su día un mensaje fuera de la cadena que se publicó, un atacante puede emparejarlo con el hash del script.",
+      "action": "Migra a un script P2WSH construido desde cero y rota todas las claves que lo componen."
+    },
+    "p2tr": {
+      "name": "P2TR",
+      "full": "Pay-to-Taproot",
+      "headline": "La dirección es la clave pública",
+      "why": "BIP-341 usa como dirección la propia clave pública x-only de 32 bytes, ya ajustada. No hay capa de hash, así que la clave se puede reconstruir solo con la dirección: no hace falta ningún gasto ni ninguna transacción.",
+      "action": "El único remedio es no mantener fondos a largo plazo en Taproot. Pasa a P2WPKH o P2WSH."
+    },
+    "unknown_witness": {
+      "name": "Versión de witness desconocida",
+      "full": "Versión de segwit desconocida",
+      "headline": "Una versión de witness que este comprobador no modela",
+      "why": "Se trata de una versión de witness futura o no estándar. No se puede determinar su modelo de exposición de la clave pública.",
+      "action": "Confirma el origen de la dirección antes de sacar conclusiones."
+    },
+    "testnet": {
+      "name": "Testnet",
+      "full": "Testnet / Regtest",
+      "headline": "No es una dirección de mainnet",
+      "why": "Es una dirección de testnet o regtest. Los fondos de mainnet no se ven afectados.",
+      "action": "No hay nada que hacer."
+    },
+    "eoa": {
+      "name": "EOA",
+      "full": "Cuenta de propiedad externa",
+      "headline": "Una dirección es un hash de la clave, hasta la primera transacción de salida",
+      "why": "La dirección de una cuenta externa (EOA) en una red EVM se forma con los últimos 20 bytes del hash Keccak-256 de su clave pública. Cualquiera puede recuperar la clave a partir de la firma de una transacción saliente, aunque la cuenta solo haya enviado transacciones en otra red.",
+      "action": "Esta cuenta ya no se puede volver a hacer segura. Crea una nueva, mueve los activos y da de baja la dirección antigua."
+    },
+    "eoa_7702": {
+      "name": "EOA (EIP-7702)",
+      "full": "Cuenta de propiedad externa delegada",
+      "headline": "Delegada a un contrato, pero sigue siendo una clave rompible",
+      "why": "Esta cuenta ha delegado la ejecución a un contrato según EIP-7702, pero sigue siendo una EOA: la controla una clave privada secp256k1. La delegación no aporta ninguna protección cuántica.",
+      "action": "Trátala como una EOA normal: migra los activos y da de baja la dirección."
+    },
+    "contract": {
+      "name": "Contrato",
+      "full": "Cuenta de contrato inteligente",
+      "headline": "No hay clave privada que robar, pero el control está en otro sitio",
+      "why": "Una cuenta de contrato no tiene una clave privada correspondiente, así que no es un objetivo directo para la recuperación de claves. El propietario o los firmantes que la controlan suelen ser EOAs, y el riesgo se traslada a ellos.",
+      "action": "Comprueba la EOA, o los firmantes del multisig, que controlan este contrato."
+    },
+    "sol_eoa": {
+      "name": "Cuenta de Solana",
+      "full": "Cuenta con par de claves Ed25519",
+      "headline": "La dirección es la clave pública",
+      "why": "La dirección de un par de claves de Solana codifica directamente en base58 la clave pública Ed25519 de 32 bytes. No hace falta una transacción para revelarla.",
+      "action": "En Solana no hay periodo de transición. La única opción es mover el valor antes de que la amenaza sea real."
+    },
+    "sol_pda": {
+      "name": "PDA",
+      "full": "Dirección derivada de un programa",
+      "headline": "Una dirección fuera de la curva, sin clave privada",
+      "why": "Un PDA se deriva deliberadamente fuera de la curva Ed25519, de modo que no puede existir ninguna clave privada para él. Los fondos se gobiernan mediante la lógica del programa, no mediante una clave que se pueda recuperar.",
+      "action": "Revisa en su lugar la autoridad de actualización y las claves de gobernanza del programa."
+    },
+    "sol_token_account": {
+      "name": "Cuenta de tokens",
+      "full": "Cuenta de tokens SPL (normalmente una ATA)",
+      "headline": "La dirección es un PDA, pero una clave real controla los tokens",
+      "why": "Las cuentas de tokens SPL son casi siempre PDA fuera de la curva, sin clave propia. Su campo owner apunta a una cartera normal sobre la curva: esa es la clave que guarda el saldo. Juzgar solo esta dirección devolvería por error «no aplicable».",
+      "action": "Comprueba la cartera propietaria en lugar de la propia cuenta de tokens."
+    }
+  },
+  "vectors": {
+    "title": "Tres formas en que una clave se vuelve pública",
+    "onchain": {
+      "title": "En la cadena",
+      "body": "La clave pública se escribe en la cadena de bloques para siempre. P2PK, P2MS y P2TR son así desde su creación; los tipos de dirección con hash llegan a ese punto en su primer gasto, cuando la clave acaba en el scriptSig o en el witness.",
+      "note": "Este es el caso de recolectar ahora y descifrar después: recopilar hoy, resolver cuando llegue el hardware."
+    },
+    "mempool": {
+      "title": "En el mempool",
+      "body": "Gastar un UTXO exige difundir la clave. Un atacante tiene que derivar la clave privada antes de que la transacción se mine: aproximadamente un bloque, unos diez minutos.",
+      "note": "Una vez confirmada, y suponiendo que la dirección no se reutilice, esa clave ya no protege ninguna moneda sin gastar."
+    },
+    "offchain": {
+      "title": "Fuera de la cadena",
+      "body": "Firmar un mensaje con la clave privada y publicar la firma —personal_sign, EIP-712, un PSBT compartido— expone la clave exactamente igual que un gasto.",
+      "note": "Este comprobador no puede detectarlo, así que cualquier resultado de «no expuesta» es un límite inferior."
+    }
+  },
+  "method": {
+    "title": "Cómo se calcula el veredicto",
+    "intro": "Una dirección es vulnerable a la computación cuántica por una única razón: su clave pública se ha hecho pública. El importe, la antigüedad y la novedad de la dirección no importan. Por eso cada comprobación responde a una sola pregunta: dónde está la clave pública ahora mismo.",
+    "table_title": "Riesgo por tipo de dirección",
+    "col_type": "Tipo",
+    "col_when": "La clave se vuelve pública",
+    "col_how": "Criterio del veredicto",
+    "rows": {
+      "p2pk": {
+        "when": "Al crear la salida",
+        "how": "La clave está literalmente en el ScriptPubKey"
+      },
+      "p2ms": {
+        "when": "Al crear la salida",
+        "how": "Las N claves están literalmente allí"
+      },
+      "p2tr": {
+        "when": "Al crear la dirección",
+        "how": "La dirección es la clave x-only"
+      },
+      "p2pkh": {
+        "when": "Tras el primer gasto",
+        "how": "La clave acaba en el scriptSig"
+      },
+      "p2wpkh": {
+        "when": "Tras el primer gasto",
+        "how": "La clave acaba en el witness"
+      },
+      "p2sh": {
+        "when": "Cuando se revela el script",
+        "how": "El redeem script contiene una clave"
+      },
+      "p2wsh": {
+        "when": "Cuando se revela el script",
+        "how": "El witness script contiene una clave"
+      },
+      "eoa": {
+        "when": "Tras la primera transacción de salida",
+        "how": "La dirección es keccak256(clave)[12:]"
+      },
+      "contract": {
+        "when": "No aplicable",
+        "how": "No existe ninguna clave privada"
+      },
+      "sol_eoa": {
+        "when": "Al crear la cuenta",
+        "how": "La dirección es la clave Ed25519"
+      },
+      "sol_pda": {
+        "when": "No aplicable",
+        "how": "Fuera de la curva, no existe ninguna clave"
+      }
+    },
+    "data_title": "Fuentes de datos y limitaciones",
+    "bullets": [
+      "<b>Bitcoin</b> — la decodificación de direcciones se hace en local (bech32, bech32m, base58check). Los saldos y el historial de gastos provienen de mempool.space vía Esplora; un recuento de salidas gastadas superior a cero significa que la clave está en la cadena.",
+      "<b>Ethereum y BNB Smart Chain</b> — Se consultan el saldo, el nonce y el código de la cuenta mediante JSON-RPC público en la red seleccionada. eth_getCode permite distinguir los contratos de las delegaciones EIP-7702. Un nonce de cero no descarta una firma en otra red. Las fechas de las transacciones de Ethereum proceden de Blockscout. No se consulta el historial de BNB Smart Chain, por lo que se desconoce la fecha de la primera exposición.",
+      "<b>Solana</b> — la descompresión del punto Ed25519 se hace en local para comprobar si la dirección está sobre la curva; los saldos y las tenencias SPL provienen de JSON-RPC público.",
+      "<b>Limitaciones</b> — esto es un límite inferior. Las filtraciones de firmas fuera de la cadena no se pueden ver. El recorrido del historial se limita a 250 transacciones, así que las direcciones más antiguas informan de su primera revelación como un límite inferior. El estado del mempool depende de la visión en tiempo real del nodo."
+    ],
+    "todo_title": "Qué puedes hacer",
+    "todo": [
+      "Mantén actualizado el software de tu cartera.",
+      "Usa P2WPKH para una sola firma y P2WSH para multisig. Evita mantener fondos a largo plazo en Taproot.",
+      "No reutilices nunca una dirección ni un hash de script: es la única protección que hoy funciona de verdad.",
+      "No firmes mensajes con una clave privada que proteja tenencias a largo plazo."
+    ]
+  },
+  "footer": {
+    "lang": "Idioma",
+    "disclaimer": "Un resultado de «no expuesta» significa únicamente que la clave pública no ha aparecido en la cadena. No es una garantía de seguridad. Los plazos de la computación cuántica son impredecibles; nada de esto es asesoramiento financiero ni jurídico.",
+    "license": "Licencia MIT · código abierto",
+    "credit": "El modelo de exposición se basa en el informe de exposición cuántica de ChainQuery y en la enumeración de claves públicas del BIP-361."
+  },
+  "notfound": {
+    "title": "Esta página no existe",
+    "body": "La URL a la que has llegado no lleva a ningún sitio: puede que se haya movido o que nunca existiera. El comprobador de exposición cuántica está en la portada.",
+    "cta": "Comprobar una dirección",
+    "method": "Cómo funciona"
+  },
+  "labels": {
+    "btc": "Bitcoin",
+    "eth": "Ethereum",
+    "bnb": "BNB Smart Chain",
+    "sol": "Solana",
+    "unknown": "Desconocido",
+    "structural": "Expuesta desde su creación",
+    "onchain": "Exposición en la cadena",
+    "mempool": "Ventana de mempool",
+    "not_onchain": "Clave nunca publicada",
+    "no_key": "Sin clave privada"
+  },
+  "age": {
+    "now": "hace un momento",
+    "minutes": "{n} min",
+    "hours": "{n} h",
+    "days": "{n} d",
+    "months": "{n} mes",
+    "years": "{n} a"
+  },
+  "errors": {
+    "invalid_address": "No es una dirección válida para esta cadena.",
+    "network": "La consulta falló. El nodo público puede estar limitando peticiones; inténtalo de nuevo en un momento."
+  }
+}

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC 量子風險檢查 — 你的地址是否暴露於量子攻擊之下？</title>
+<meta name="description" content="檢查 Bitcoin、Ethereum、BNB Smart Chain 或 Solana 地址是否已在鏈上公開公鑰，因而暴露於執行 Shor 演算法的量子攻擊者。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" title="Sitemap">
+<link rel="canonical" href="https://btcquantumradar.com/zh-hant/">
+<link rel="alternate" hreflang="en" href="https://btcquantumradar.com/">
+<link rel="alternate" hreflang="zh-Hans" href="https://btcquantumradar.com/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://btcquantumradar.com/zh-hant/">
+<link rel="alternate" hreflang="ja" href="https://btcquantumradar.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://btcquantumradar.com/ko/">
+<link rel="alternate" hreflang="ru" href="https://btcquantumradar.com/ru/">
+<link rel="alternate" hreflang="es" href="https://btcquantumradar.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://btcquantumradar.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BTC Quantum Radar">
+<meta property="og:title" content="BTC 量子風險檢查 — 你的地址是否暴露於量子攻擊之下？">
+<meta property="og:description" content="檢查 Bitcoin、Ethereum、BNB Smart Chain 或 Solana 地址是否已在鏈上公開公鑰，因而暴露於執行 Shor 演算法的量子攻擊者。">
+<meta property="og:url" content="https://btcquantumradar.com/zh-hant/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BTC 量子風險檢查 — 你的地址是否暴露於量子攻擊之下？">
+<meta name="twitter:description" content="檢查 Bitcoin、Ethereum、BNB Smart Chain 或 Solana 地址是否已在鏈上公開公鑰，因而暴露於執行 Shor 演算法的量子攻擊者。">
+<meta property="og:image" content="https://btcquantumradar.com/assets/og/zh-Hant.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BTC 量子風險檢查 — 檢查您的地址是否暴露於量子運算的風險之下。">
+<meta name="twitter:image" content="https://btcquantumradar.com/assets/og/zh-Hant.png">
+<meta name="twitter:image:alt" content="BTC 量子風險檢查 — 檢查您的地址是否暴露於量子運算的風險之下。">
+<script>
+/* Apply the saved theme before first paint. An explicit "light" must win over
+   a dark OS preference — otherwise choosing light at night reverts on reload. */
+(function(){try{var t=localStorage.getItem("theme");
+if(t==="dark"){document.documentElement.classList.add("dark");return;}
+if(t==="light"){return;}}catch(e){}
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.classList.add("dark");}})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://btcquantumradar.com/zh-hant/#page","url":"https://btcquantumradar.com/zh-hant/","name":"BTC 量子風險檢查 — 你的地址是否暴露於量子攻擊之下？","description":"檢查 Bitcoin、Ethereum、BNB Smart Chain 或 Solana 地址是否已在鏈上公開公鑰，因而暴露於執行 Shor 演算法的量子攻擊者。","inLanguage":"zh-Hant","dateModified":"2026-12-06","mainEntity":{"@id":"https://btcquantumradar.com/#app"},"hasPart":{"@id":"https://btcquantumradar.com/zh-hant/#faq"}},{"@type":"WebApplication","@id":"https://btcquantumradar.com/#app","name":"BTC Quantum Radar","url":"https://btcquantumradar.com/","applicationCategory":"SecurityApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","@id":"https://btcquantumradar.com/zh-hant/#faq","inLanguage":"zh-Hant","name":"常見問題","mainEntity":[{"@type":"Question","name":"面對“量子計算會摧毀比特幣”的爭論，怎樣判斷比較客觀？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>“明天就會被破解”和“幾十年後再管”都缺少依據。理論上的威脅很具體：若有人能用量子計算從公開的橢圓曲線公鑰推導私鑰，就可能偽造簽名。但目前沒有公開演示能對比特幣實際使用的金鑰做到這一點。\u003c/p>\n\u003cp>協議可以升級，升級卻不會自動發生。選擇新簽名、部署錢包支援、給持幣者留下遷移時間，都需要社區協調。值得提前準備的是這一段過程，而不是押注某個“量子末日”。\u003c/p>"}},{"@type":"Question","name":"公鑰已暴露，是否代表資金已被竊？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>不是。公鑰暴露代表潛在的量子攻擊者可以取得公鑰，不是資金遭竊的證據。\u003c/p>"}},{"@type":"Question","name":"普通持幣者現在具體能做甚麼？","acceptedAnswer":{"@type":"Answer","text":"\u003cul>\u003cli>先盤點，再決定是否轉賬。查看錢包控制的未花費輸出（UTXO），分清早期 P2PK、Taproot 和已經復用過的雜湊地址；查詢時不需要私鑰或助記詞。\u003c/li>\u003cli>收款和找零都使用錢包生成的新地址。P2WPKH 或 P2PKH 在對應公鑰未曾在別處公開的前提下，可在首次花費前隱藏公鑰。不要為方便一直使用同一地址。\u003c/li>\u003cli>做長期冷儲存安排時，把 Taproot 輸出會直接公開公鑰這一點，與備份、錢包兼容性和恢復流程一起考慮。\u003c/li>\u003cli>不必為一個預測日期恐慌歸集。如果確實要轉賬，先核對收款地址、網路、費用和備份；錯誤轉賬往往不可逆。\u003c/li>\u003cli>關注 BIP 的實際狀態和錢包正式發布的遷移指引，區分“正在討論”和“已經激活”。\u003c/li>\u003c/ul>"}},{"@type":"Question","name":"量子計算威脅的是簽名還是 SHA-256？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>比特幣的 ECDSA 和 Schnorr 簽名都使用 secp256k1 曲線。對足夠大的容錯量子計算機，肖爾演算法可以高效求解其離散對數問題。因此，已經公開的公鑰是簽章面臨長期風險的關鍵。\u003c/p>\n\u003cp>格羅弗演算法處理的是另一類問題：理想情況下，搜索 SHA-256 給定原像的工作量可從約 2²⁵⁶ 次降到 2¹²⁸ 次量級，仍然很大。不能把這個數字直接套到挖礦或所有地址上：挖礦搜索的是低於目標的雜湊，P2PKH、P2WPKH 用的是 160 位 HASH160。量子加速也不會自行改寫 2,100 萬枚的發行規則。遷移討論的核心是簽名授權，而不是簡單地“換掉 SHA-256”。\u003c/p>"}},{"@type":"Question","name":"真正能威脅比特幣金鑰的量子計算機還有多久才會出現？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>目前沒有公開證據表明已有能破解實際比特幣金鑰的設備。評估有密碼學意義的量子計算機（CRQC），不能只看廠商公佈的物理量子位元數；還要看糾錯後能用多少邏輯量子位元、能穩定執行多少量子門，以及一次計算要多久。\u003c/p>\n\u003cp>部分資源估算需要數千個邏輯量子位元，而為了糾錯，物理量子位元可能要多出幾個數量級。數字會隨演算法、電路、硬體錯誤率和允許的運行時間而變，不是一個固定的硬體門檻。\u003c/p>\n\u003cp>預測從激進的 2027–2030 年情景，到十至三十年後甚至更晚不等。它們不是經過驗證的倒計時。更有用的問題是：如果硬體比預期進展得快，錢包和使用者能否及時完成遷移？\u003c/p>"}},{"@type":"Question","name":"有多少比特幣已暴露？為甚麼歷史估算曾兩次上調？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>ChainQuery 的歷史快照在 2026 年 10 月 11 日（區塊 970,878）記錄了 7,105,243 BTC，分布在 14,053,432 個地址，約佔當時流通量的 35.4%。這是特定區塊的統計，不是即時餘額，也不是失竊數量；較新的估算請看本頁儀表板。\u003c/p>\n\u003cul>\u003cli>2026 年第二季度的初始估算為 5,071,264 BTC，約佔 25.3%。\u003c/li>\u003cli>6 月的 v1.1 修正瞭解析邏輯，補計約 104 萬 BTC 的嵌套隔離見證地址復用餘額，估算升至約 30.5%。\u003c/li>\u003cli>約一周後的 v1.2 在與 Wicked Smart Bitcoin 的獨立統計交叉核對後，修正了早期未壓縮公鑰的匹配問題。計入的 P2PK 餘額由約 85 萬升到約 172 萬 BTC。\u003c/li>\u003c/ul>\n\u003cp>這兩次大幅上調主要反映漏算得到糾正，不代表相同數量的幣在幾天內突然暴露。\u003c/p>"}},{"@type":"Question","name":"哪些幣從收款時就暴露，哪些是因為地址復用？最大的類別是中本聰的幣嗎？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>在 2026 年 10 月 11 日的快照中，最大單一類別是復用的 P2WPKH，而不是早期礦工的 P2PK。鏈上能識別腳本和餘額，不能僅憑地址認定某人擁有這些幣。\u003c/p>\n\u003cp>從收款時就暴露的輸出約有 193 萬 BTC：\u003c/p>\n\u003cul>\u003cli>P2PK：1,714,876 BTC，涉及 39,458 個地址。許多來自早期區塊獎勵。所謂 Patoshi 模式是根據挖礦痕跡對早期礦工的推斷，不是中本聰持幣的身份證明。\u003c/li>\u003cli>P2TR（Taproot）：217,771 BTC，涉及 5,080,376 個地址。輸出直接包含調整後的公鑰，無須等它被花費。\u003c/li>\u003cli>裸多簽：腳本直接列出簽名者公鑰，在這一統計中所佔份額很小。\u003c/li>\u003c/ul>\n\u003cp>地址復用類合計 5,172,596 BTC。花費時公開的公鑰或帶公鑰的腳本，會讓同一金鑰下剩餘或後來收到的餘額暴露：\u003c/p>\n\u003cul>\u003cli>P2WPKH：2,081,021 BTC，四類中最多。原生隔離見證並不能抵消復用同一地址的影響。\u003c/li>\u003cli>P2SH：1,193,585 BTC，包含嵌套隔離見證。\u003c/li>\u003cli>P2PKH：1,187,424 BTC，即常見的 1 開頭的傳統地址。\u003c/li>\u003cli>P2WSH：710,566 BTC，包含冷儲存常用的多簽腳本。\u003c/li>\u003c/ul>"}},{"@type":"Question","name":"為甚麼可以說“超過三分之一”，卻不該把比例看作精確常數？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>三個常被引用的數字測的不是同一個區塊，也不完全是同一件事：\u003c/p>\n\u003cul>\u003cli>BIP-361 提案引用的估算稱，截至 2026 年 3 月 1 日，公鑰已暴露的幣超過供應量的 34%。提案中的引述不是一次新的全鏈掃描。\u003c/li>\u003cli>Wicked Smart Bitcoin 把已經公開贖回腳本或見證腳本的 P2SH、P2WSH 餘額都列為潛在風險。按這個較寬的口徑，2026 年 5 月約為 34.45%，8 月約為 35.19%。\u003c/li>\u003cli>ChainQuery 檢查已公開腳本中是否實際包含公鑰及 CHECKSIG 一類的簽名驗證指令，排除僅靠時間鎖或雜湊原像解鎖的腳本。\u003c/li>\u003c/ul>\n\u003cp>同一快照的腳本篩選對比中，兩種口徑的差額據報只有幾十枚 BTC。它支援“三分之一以上”這個數量級，但不能保證每個日期都只差這麼多；對比時仍需對齊區塊高度、供應量分母與統計規則。\u003c/p>"}},{"@type":"Question","name":"既然地址復用是主要來源，為甚麼今天把幣轉走還不能徹底解決？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>把仍能控制的幣轉入一個使用新金鑰、尚未公開公鑰的雜湊地址，可以減少長期暴露，但不會讓現有簽章方案變成抗量子方案。還有三個現實限制：\u003c/p>\n\u003cul>\u003cli>失去私鑰的幣無法主動遷移；沈睡很久也不等於一定丟了私鑰。可控制的 Taproot 餘額能轉出，但目前的雜湊地址只是隱藏公鑰，而非提供抗量子簽名。\u003c/li>\u003cli>花費通常會在交易廣播時公開公鑰，直到交易確認前都存在一段等待時間。只有未來的量子設備能在這個窗口內完成計算，才會構成相應的在途風險；確認時間並不固定。\u003c/li>\u003cli>大量持幣者同時歸集會爭奪區塊空間，增加費用和等待時間。倉促轉賬也會帶來今天就可能發生的操作失誤。\u003c/li>\u003c/ul>\n\u003cp>減少復用是個人能做的事；讓全網有序遷移，還需要協議、錢包和托管服務一起配合。\u003c/p>"}},{"@type":"Question","name":"比特幣社區在討論哪些應對方案？","acceptedAnswer":{"@type":"Answer","text":"\u003cul>\u003cli>不改協議，先減少地址復用。使用新金鑰的雜湊地址可以縮短公鑰公開的時間；它不能保護已丟失私鑰的輸出，也不能替代抗量子簽名。\u003c/li>\u003cli>限制舊簽名或腳本的使用。若未來在某個高度後禁止花費尚未遷移的舊輸出，可以擋住一類量子風險，但也可能永久鎖住來不及操作的持幣者的幣。這是治理取捨，不是已經生效的規則。\u003c/li>\u003cli>引入新輸出並分階段遷移。BIP-360 的 P2MR（支付到默克爾根）取消了 Taproot 式金鑰路徑，不必在收款時公開支出公鑰，但它本身不是新的抗量子簽名。P2TRv2、P2TRH 等也屬於設計討論。BIP-361 則討論如何用多年時間過渡、逐步停用脆弱的簽名路徑。\u003c/li>\u003c/ul>\n\u003cp>提案有編號並不代表已經獲採納。節點、錢包、礦工和使用者如何協調，以及要不要為舊幣設截止日期，仍是彼此獨立的問題。\u003c/p>"}},{"@type":"Question","name":"備選的抗量子簽名有哪些？比特幣已經選定了嗎？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>沒有。NIST 在 2024 年 8 月發布了兩項抗量子數位簽章標準，但標準發布並不等於比特幣採用。簽名越大，一筆交易可能佔用越多區塊空間；驗證成本還會落在完整節點上。\u003c/p>\n\u003cdiv class=\"faq-scroll\">\u003ctable>\u003cthead>\u003ctr>\u003cth scope=\"col\">對比維度\u003c/th>\u003cth scope=\"col\">ML-DSA（Dilithium）\u003c/th>\u003cth scope=\"col\">SLH-DSA（SPHINCS+）\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">數學基礎\u003c/th>\u003ctd>模格上的難題（MLWE、MSIS）\u003c/td>\u003ctd>雜湊樹與一次性或少次簽名\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">安全假設\u003c/th>\u003ctd>相關格問題在經典與量子計算下仍難解\u003c/td>\u003ctd>主要依賴所選雜湊函數的安全性質\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">簽章大小\u003c/th>\u003ctd>2,420–4,627 位元組\u003c/td>\u003ctd>7,856–49,856 位元組\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">驗證與取捨\u003c/th>\u003ctd>通常較快、簽名較小，但引入格假設\u003c/td>\u003ctd>驗證性能取決於參數；簽名較大，基礎假設較保守\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">標準編號\u003c/th>\u003ctd>FIPS 204\u003c/td>\u003ctd>FIPS 205\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\n\u003cp>雜湊類候選受到關注，不等於已有社區共識。例如 SHRINCS 草案以錢包管理少量狀態為代價，在其參數下給出 548 位元組的簽名，無狀態備援為 5,777 位元組。這些不能當作現行比特幣交易的大小。格類候選（如 Falcon）以及經典與抗量子簽名並用的混合方案也在討論中。\u003c/p>"}},{"@type":"Question","name":"這場量子博弈中，哪些未知數最重要？","acceptedAnswer":{"@type":"Answer","text":"\u003cul>\u003cli>時間：達到能影響真實金鑰的能力還要多久？從能運行演算法，到能在一次交易確認前運行完，還有一段距離。\u003c/li>\u003cli>可見性：首台可用設備及其實際能力是否會及時公開，外界未必能知道。\u003c/li>\u003cli>新簽名的安全性：標準化不是永久保證；新的經典或量子密碼分析都可能改變對候選方案的評價。\u003c/li>\u003cli>治理速度：SegWit 和 Taproot 說明比特幣可以升級，但不能保證下一次共識會及時形成，或每個使用者都能按時遷移。\u003c/li>\u003c/ul>\n\u003cp>因此，值得提早做的是研究、測試、錢包支援和遷移計劃，而不是把某一種未來情景當作既定事實。\u003c/p>"}},{"@type":"Question","name":"如何檢查 BNB Smart Chain 上的 0x 地址？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>在地址前加上 bnb:。若省略前綴，工具預設查詢以太坊。同一地址在兩條鏈上的交易紀錄可能不同。\u003c/p>"}}]}]}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="brand" href="../">
+    <img class="brand-logo" src="../assets/logo.svg" alt="" width="48" height="48">
+    <span class="brand-name">BTC Quantum Radar</span>
+  </a>
+  <div class="head-tools">
+    <a class="icon-btn" href="https://github.com/btcquantumradar/btcquantumradar.github.io" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <details class="lang-switch">
+      <summary class="icon-btn" title="Language" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></summary>
+      <nav class="lang-menu" aria-label="Language">
+        <a href="/" hreflang="en"><span>English</span></a>
+        <a href="/zh/" hreflang="zh-Hans"><span>简体中文</span></a>
+        <a href="/zh-hant/" hreflang="zh-Hant" class="is-current" aria-current="page"><span>繁體中文</span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></a>
+        <a href="/ja/" hreflang="ja"><span>日本語</span></a>
+        <a href="/ko/" hreflang="ko"><span>한국어</span></a>
+        <a href="/ru/" hreflang="ru"><span>Русский</span></a>
+        <a href="/es/" hreflang="es"><span>Español</span></a>
+      </nav>
+    </details>
+    <button class="icon-btn" id="theme-toggle" type="button" title="Theme" aria-label="Toggle theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <h1 class="hero-title">BTC 量子風險檢查</h1>
+    <p class="hero-tagline">檢查您的地址是否暴露於量子運算的風險之下。</p>
+    <p class="hero-note">檢查在瀏覽器中執行。公開資料服務會收到你查詢的地址。程式碼已開源。</p>
+  </section>
+
+  <section class="brut dotted rounded-3xl bg-card tool" id="check">
+    <h2 class="check-title">地址檢查 <span>(支援 BTC、ETH、BNB、Solana)</span></h2>
+    <form id="form" method="post" autocomplete="off">
+      <label class="hint" for="input">每行一個地址，或以逗號分隔。未指定網路的 0x 地址預設以 ETH 查詢。查詢 BNB Smart Chain 時，請輸入 bnb:0x…；CSV 中寫作 bnb,0x…。</label>
+      <textarea id="input" rows="4" spellcheck="false" placeholder="bc1q...
+0x...
+bnb:0x...
+9WzDX..."></textarea>
+      <div class="tool-actions">
+        <button class="btn primary" id="check-btn" type="submit">檢查暴露狀況</button>
+        <button class="btn" id="example" type="button">載入範例</button>
+        <button class="btn" id="clear" type="button">清除</button>
+        <span class="gap"></span>
+        <label class="btn file-btn">匯入 CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
+        <button class="btn" id="export" type="button">匯出 CSV</button>
+      </div>
+      <p class="progress" id="progress" hidden>正在查詢公開節點…</p>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <section class="summary" id="summary" hidden></section>
+  <section class="results" id="results" aria-live="polite"></section>
+
+  <section class="dash-section" id="dashboard">
+    <h2 class="section-title">Bitcoin 量子暴露狀況</h2>
+    <p class="section-sub">有多少 BTC 位於公鑰已在鏈上公開的地址上。</p>
+<div class="dash">
+      <div class="dash-headline">
+        <p class="eyebrow">受威脅 BTC 總值（美元）</p>
+        <div class="headline-row">
+          <div class="headline-badge"><span class="headline-usd" data-btc="7223596.085123">≈ US$4329.7億</span></div>
+          <div class="plea" hidden data-error="暫時無法取得計數，請重試。">
+            <button type="button" class="btn plea-btn" disabled><span aria-hidden="true">🙏</span> 求抗量子方案 · <span data-count aria-live="polite" aria-atomic="true">—</span></button>
+            <small role="status" aria-live="polite"></small>
+          </div>
+        </div>
+        <p class="headline-formula">7,223,596 BTC × <b data-unit-price>US$59,938.80</b> <small data-quote-label data-market="市場價">(參考價 · 2026-11-29)</small></p>
+        <p class="headline-sub" data-asof="2026-11-29" data-stale="資料可能已過時">快照 2026-11-29 · 週增減 <b>+28,367 BTC</b></p>
+      </div>
+      <div class="stats"><div class="stat"><p class="eyebrow">受威脅 BTC 數量</p><p class="stat-value">7,223,596 BTC</p></div><div class="stat"><p class="eyebrow">佔流通供給量</p><p class="stat-value">35.9%</p></div><div class="stat"><p class="eyebrow">受威脅 BTC 位址數</p><p class="stat-value">14,096,812</p><p class="stat-sub"><a href="https://chainquery.com/reports/quantum-exposure">快照 2026-11-29</a></p></div></div>
+      <div class="composition"><p class="eyebrow">這些 BTC 為什麼會暴露？</p><ul class="reason-list"><li><span>收款時公鑰就已公開</span><span class="legend-value">1,930,815 BTC · 26.7%</span>
+      <span class="reason-track" aria-hidden="true"><i style="width:26.729%"></i></span></li><li><span>先前花費時公開了公鑰</span><span class="legend-value">5,292,781 BTC · 73.3%</span>
+      <span class="reason-track" aria-hidden="true"><i style="width:73.271%"></i></span></li></ul></div>
+      <p class="fine">資料來源：ChainQuery 量子暴露資料集。數字為估算值，並非即時帳本統計。</p>
+    </div>
+  </section>
+
+  <section class="vectors" id="vectors">
+    <h2 class="section-title">公鑰變公開的三種途徑</h2>
+    <div class="vector-grid">
+      <article>
+        <p class="eyebrow">01</p>
+        <h3>鏈上</h3>
+        <p>公鑰被永久寫進區塊鏈。P2PK、P2MS 與 P2TR 從建立當下就是如此；雜湊式地址則要到第一次花費時才會如此，公鑰在那時落進 scriptSig 或 witness。</p>
+        <p class="fine">這就是「先收集、後解密」的情況：今天蒐集，等硬體到位再求解。</p>
+      </article>
+      <article>
+        <p class="eyebrow">02</p>
+        <h3>在 mempool 中</h3>
+        <p>花費 UTXO 必須廣播公鑰。攻擊者得在交易被打包進區塊之前推導出私鑰——大約一個區塊，約十分鐘。</p>
+        <p class="fine">一旦交易確認，且假設地址沒有被重複使用，這把公鑰就不再守護任何未花費的幣。</p>
+      </article>
+      <article>
+        <p class="eyebrow">03</p>
+        <h3>鏈下</h3>
+        <p>用私鑰簽署訊息並公開簽章——personal_sign、EIP-712、共享的 PSBT——洩漏的程度與實際花費完全相同。</p>
+        <p class="fine">本檢查工具偵測不到這種情況，因此任何「未暴露」的結果都只是下限。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="method" id="method">
+    <h2 class="section-title">判定是怎麼算出來的</h2>
+    <p class="section-sub">地址會有量子風險，原因只有一個：它的公鑰已經公開。金額多寡、持有多久、地址新舊都不影響。因此每一次檢查都只回答一個問題——公鑰現在在哪裡。</p>
+
+    <h3 class="sub-title">依地址類型區分的風險</h3>
+    <div class="table-wrap">
+      <table class="type-table">
+        <thead>
+          <tr>
+            <th>類型</th>
+            <th>公鑰何時公開</th>
+            <th>判定依據</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2PK</span><span class="t-full">Pay-to-Public-Key（直接付給公鑰）</span></th><td>輸出建立時</td><td>公鑰明文寫在 ScriptPubKey 中</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2MS</span><span class="t-full">Pay-to-Multi-Sig（裸多簽）</span></th><td>輸出建立時</td><td>N 把公鑰全部明文列出</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2TR</span><span class="t-full">Pay-to-Taproot（付給 Taproot）</span></th><td>地址建立時</td><td>地址就是 x-only 公鑰</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2PKH</span><span class="t-full">Pay-to-Public-Key-Hash（付給公鑰雜湊）</span></th><td>第一次花費之後</td><td>公鑰落進 scriptSig</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2WPKH</span><span class="t-full">Pay-to-Witness-Public-Key-Hash（付給 witness 公鑰雜湊）</span></th><td>第一次花費之後</td><td>公鑰落進 witness</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2SH</span><span class="t-full">Pay-to-Script-Hash（付給腳本雜湊）</span></th><td>腳本被揭露時</td><td>redeem script 中含有公鑰</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2WSH</span><span class="t-full">Pay-to-Witness-Script-Hash（付給 witness script 雜湊）</span></th><td>腳本被揭露時</td><td>witness script 中含有公鑰</td></tr>
+          <tr class="r-eoa"><th scope="row"><span class="t-name">EOA</span><span class="t-full">外部擁有帳戶（Externally Owned Account）</span></th><td>第一筆轉出交易之後</td><td>地址是 keccak256(公鑰)[12:]</td></tr>
+          <tr class="r-na"><th scope="row"><span class="t-name">合約</span><span class="t-full">智慧合約帳戶</span></th><td>不適用</td><td>不存在私鑰</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">Solana 帳戶</span><span class="t-full">Ed25519 金鑰對帳戶</span></th><td>帳戶建立時</td><td>地址就是 Ed25519 公鑰</td></tr>
+          <tr class="r-na"><th scope="row"><span class="t-name">PDA</span><span class="t-full">Program Derived Address（程式衍生地址）</span></th><td>不適用</td><td>在曲線外，不存在金鑰</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">資料來源與限制</h3>
+    <ul class="bullets">
+      <li><b>Bitcoin</b>——地址解碼在本機執行（bech32、bech32m、base58check）。餘額與花費紀錄來自行 mempool.space 的 Esplora 介面；已花費輸出的筆數只要大於零，就代表公鑰已在鏈上。</li>
+      <li><b>Ethereum 與 BNB Smart Chain</b> — 透過所選網路的公開 JSON-RPC 查詢餘額、nonce 與帳戶程式碼。eth_getCode 可用來區分合約與 EIP-7702 委派帳戶。nonce 為零不代表這個帳戶從未在其他鏈上簽署交易。Ethereum 的交易時間來自 Blockscout。工具不查詢 BNB Smart Chain 的交易紀錄，因此無法確定公鑰首次暴露的時間。</li>
+      <li><b>Solana</b>——在本機執行 Ed25519 點解壓縮，判斷地址是否落在曲線上；餘額與 SPL 持倉來自公開 JSON-RPC。</li>
+      <li><b>限制</b>——這只是下限。鏈下的簽章洩漏無法偵測。歷史紀錄最多回溯 250 筆交易，因此較舊的地址所回報的首次揭露時間也只是下限。mempool 狀態取決於節點的即時視野。</li>
+    </ul>
+
+    <h3 class="sub-title">你可以做的事</h3>
+    <ul class="bullets">
+      <li>讓錢包軟體保持更新。</li>
+      <li>單簽使用 P2WPKH，多簽使用 P2WSH。避免把長期資金放在 Taproot。</li>
+      <li>絕不重複使用地址或腳本雜湊——這是目前唯一真正有效的保護。</li>
+      <li>不要用守護長期資產的私鑰簽署訊息。</li>
+    </ul>
+  </section>
+
+  <section class="method faq" id="faq" aria-labelledby="faq-title">
+    <h2 class="section-title" id="faq-title">常見問題</h2>
+    <details><summary>面對“量子計算會摧毀比特幣”的爭論，怎樣判斷比較客觀？</summary><p>“明天就會被破解”和“幾十年後再管”都缺少依據。理論上的威脅很具體：若有人能用量子計算從公開的橢圓曲線公鑰推導私鑰，就可能偽造簽名。但目前沒有公開演示能對比特幣實際使用的金鑰做到這一點。</p>
+<p>協議可以升級，升級卻不會自動發生。選擇新簽名、部署錢包支援、給持幣者留下遷移時間，都需要社區協調。值得提前準備的是這一段過程，而不是押注某個“量子末日”。</p></details>
+<details><summary>公鑰已暴露，是否代表資金已被竊？</summary><p>不是。公鑰暴露代表潛在的量子攻擊者可以取得公鑰，不是資金遭竊的證據。</p></details>
+<details><summary>普通持幣者現在具體能做甚麼？</summary><ul><li>先盤點，再決定是否轉賬。查看錢包控制的未花費輸出（UTXO），分清早期 P2PK、Taproot 和已經復用過的雜湊地址；查詢時不需要私鑰或助記詞。</li><li>收款和找零都使用錢包生成的新地址。P2WPKH 或 P2PKH 在對應公鑰未曾在別處公開的前提下，可在首次花費前隱藏公鑰。不要為方便一直使用同一地址。</li><li>做長期冷儲存安排時，把 Taproot 輸出會直接公開公鑰這一點，與備份、錢包兼容性和恢復流程一起考慮。</li><li>不必為一個預測日期恐慌歸集。如果確實要轉賬，先核對收款地址、網路、費用和備份；錯誤轉賬往往不可逆。</li><li>關注 BIP 的實際狀態和錢包正式發布的遷移指引，區分“正在討論”和“已經激活”。</li></ul></details>
+<details><summary>量子計算威脅的是簽名還是 SHA-256？</summary><p>比特幣的 ECDSA 和 Schnorr 簽名都使用 secp256k1 曲線。對足夠大的容錯量子計算機，肖爾演算法可以高效求解其離散對數問題。因此，已經公開的公鑰是簽章面臨長期風險的關鍵。</p>
+<p>格羅弗演算法處理的是另一類問題：理想情況下，搜索 SHA-256 給定原像的工作量可從約 2²⁵⁶ 次降到 2¹²⁸ 次量級，仍然很大。不能把這個數字直接套到挖礦或所有地址上：挖礦搜索的是低於目標的雜湊，P2PKH、P2WPKH 用的是 160 位 HASH160。量子加速也不會自行改寫 2,100 萬枚的發行規則。遷移討論的核心是簽名授權，而不是簡單地“換掉 SHA-256”。</p></details>
+<details><summary>真正能威脅比特幣金鑰的量子計算機還有多久才會出現？</summary><p>目前沒有公開證據表明已有能破解實際比特幣金鑰的設備。評估有密碼學意義的量子計算機（CRQC），不能只看廠商公佈的物理量子位元數；還要看糾錯後能用多少邏輯量子位元、能穩定執行多少量子門，以及一次計算要多久。</p>
+<p>部分資源估算需要數千個邏輯量子位元，而為了糾錯，物理量子位元可能要多出幾個數量級。數字會隨演算法、電路、硬體錯誤率和允許的運行時間而變，不是一個固定的硬體門檻。</p>
+<p>預測從激進的 2027–2030 年情景，到十至三十年後甚至更晚不等。它們不是經過驗證的倒計時。更有用的問題是：如果硬體比預期進展得快，錢包和使用者能否及時完成遷移？</p></details>
+<details><summary>有多少比特幣已暴露？為甚麼歷史估算曾兩次上調？</summary><p>ChainQuery 的歷史快照在 2026 年 10 月 11 日（區塊 970,878）記錄了 7,105,243 BTC，分布在 14,053,432 個地址，約佔當時流通量的 35.4%。這是特定區塊的統計，不是即時餘額，也不是失竊數量；較新的估算請看本頁儀表板。</p>
+<ul><li>2026 年第二季度的初始估算為 5,071,264 BTC，約佔 25.3%。</li><li>6 月的 v1.1 修正瞭解析邏輯，補計約 104 萬 BTC 的嵌套隔離見證地址復用餘額，估算升至約 30.5%。</li><li>約一周後的 v1.2 在與 Wicked Smart Bitcoin 的獨立統計交叉核對後，修正了早期未壓縮公鑰的匹配問題。計入的 P2PK 餘額由約 85 萬升到約 172 萬 BTC。</li></ul>
+<p>這兩次大幅上調主要反映漏算得到糾正，不代表相同數量的幣在幾天內突然暴露。</p></details>
+<details><summary>哪些幣從收款時就暴露，哪些是因為地址復用？最大的類別是中本聰的幣嗎？</summary><p>在 2026 年 10 月 11 日的快照中，最大單一類別是復用的 P2WPKH，而不是早期礦工的 P2PK。鏈上能識別腳本和餘額，不能僅憑地址認定某人擁有這些幣。</p>
+<p>從收款時就暴露的輸出約有 193 萬 BTC：</p>
+<ul><li>P2PK：1,714,876 BTC，涉及 39,458 個地址。許多來自早期區塊獎勵。所謂 Patoshi 模式是根據挖礦痕跡對早期礦工的推斷，不是中本聰持幣的身份證明。</li><li>P2TR（Taproot）：217,771 BTC，涉及 5,080,376 個地址。輸出直接包含調整後的公鑰，無須等它被花費。</li><li>裸多簽：腳本直接列出簽名者公鑰，在這一統計中所佔份額很小。</li></ul>
+<p>地址復用類合計 5,172,596 BTC。花費時公開的公鑰或帶公鑰的腳本，會讓同一金鑰下剩餘或後來收到的餘額暴露：</p>
+<ul><li>P2WPKH：2,081,021 BTC，四類中最多。原生隔離見證並不能抵消復用同一地址的影響。</li><li>P2SH：1,193,585 BTC，包含嵌套隔離見證。</li><li>P2PKH：1,187,424 BTC，即常見的 1 開頭的傳統地址。</li><li>P2WSH：710,566 BTC，包含冷儲存常用的多簽腳本。</li></ul><figure class="faq-chart"><figcaption>各類輸出的公鑰暴露餘額 · 2026-10-11 · <a href="https://chainquery.com/reports/data/quantum_exposure.json">ChainQuery</a></figcaption><table><tbody><tr title="P2WPKH: 2,081,021 BTC"><th scope="row">P2WPKH</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="100" height="8" rx="1"/></svg></td><td>2,081,021 BTC</td></tr><tr title="P2PK: 1,714,876 BTC"><th scope="row">P2PK</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="82.40551152535222" height="8" rx="1"/></svg></td><td>1,714,876 BTC</td></tr><tr title="P2SH: 1,193,585 BTC"><th scope="row">P2SH</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="57.35574028325519" height="8" rx="1"/></svg></td><td>1,193,585 BTC</td></tr><tr title="P2PKH: 1,187,424 BTC"><th scope="row">P2PKH</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="57.059683684114674" height="8" rx="1"/></svg></td><td>1,187,424 BTC</td></tr><tr title="P2WSH: 710,566 BTC"><th scope="row">P2WSH</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="34.14506629197879" height="8" rx="1"/></svg></td><td>710,566 BTC</td></tr><tr title="P2TR: 217,771 BTC"><th scope="row">P2TR</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="10.464622894242778" height="8" rx="1"/></svg></td><td>217,771 BTC</td></tr></tbody></table></figure></details>
+<details><summary>為甚麼可以說“超過三分之一”，卻不該把比例看作精確常數？</summary><p>三個常被引用的數字測的不是同一個區塊，也不完全是同一件事：</p>
+<ul><li>BIP-361 提案引用的估算稱，截至 2026 年 3 月 1 日，公鑰已暴露的幣超過供應量的 34%。提案中的引述不是一次新的全鏈掃描。</li><li>Wicked Smart Bitcoin 把已經公開贖回腳本或見證腳本的 P2SH、P2WSH 餘額都列為潛在風險。按這個較寬的口徑，2026 年 5 月約為 34.45%，8 月約為 35.19%。</li><li>ChainQuery 檢查已公開腳本中是否實際包含公鑰及 CHECKSIG 一類的簽名驗證指令，排除僅靠時間鎖或雜湊原像解鎖的腳本。</li></ul>
+<p>同一快照的腳本篩選對比中，兩種口徑的差額據報只有幾十枚 BTC。它支援“三分之一以上”這個數量級，但不能保證每個日期都只差這麼多；對比時仍需對齊區塊高度、供應量分母與統計規則。</p></details>
+<details><summary>既然地址復用是主要來源，為甚麼今天把幣轉走還不能徹底解決？</summary><p>把仍能控制的幣轉入一個使用新金鑰、尚未公開公鑰的雜湊地址，可以減少長期暴露，但不會讓現有簽章方案變成抗量子方案。還有三個現實限制：</p>
+<ul><li>失去私鑰的幣無法主動遷移；沈睡很久也不等於一定丟了私鑰。可控制的 Taproot 餘額能轉出，但目前的雜湊地址只是隱藏公鑰，而非提供抗量子簽名。</li><li>花費通常會在交易廣播時公開公鑰，直到交易確認前都存在一段等待時間。只有未來的量子設備能在這個窗口內完成計算，才會構成相應的在途風險；確認時間並不固定。</li><li>大量持幣者同時歸集會爭奪區塊空間，增加費用和等待時間。倉促轉賬也會帶來今天就可能發生的操作失誤。</li></ul>
+<p>減少復用是個人能做的事；讓全網有序遷移，還需要協議、錢包和托管服務一起配合。</p></details>
+<details><summary>比特幣社區在討論哪些應對方案？</summary><ul><li>不改協議，先減少地址復用。使用新金鑰的雜湊地址可以縮短公鑰公開的時間；它不能保護已丟失私鑰的輸出，也不能替代抗量子簽名。</li><li>限制舊簽名或腳本的使用。若未來在某個高度後禁止花費尚未遷移的舊輸出，可以擋住一類量子風險，但也可能永久鎖住來不及操作的持幣者的幣。這是治理取捨，不是已經生效的規則。</li><li>引入新輸出並分階段遷移。BIP-360 的 P2MR（支付到默克爾根）取消了 Taproot 式金鑰路徑，不必在收款時公開支出公鑰，但它本身不是新的抗量子簽名。P2TRv2、P2TRH 等也屬於設計討論。BIP-361 則討論如何用多年時間過渡、逐步停用脆弱的簽名路徑。</li></ul>
+<p>提案有編號並不代表已經獲採納。節點、錢包、礦工和使用者如何協調，以及要不要為舊幣設截止日期，仍是彼此獨立的問題。</p></details>
+<details><summary>備選的抗量子簽名有哪些？比特幣已經選定了嗎？</summary><p>沒有。NIST 在 2024 年 8 月發布了兩項抗量子數位簽章標準，但標準發布並不等於比特幣採用。簽名越大，一筆交易可能佔用越多區塊空間；驗證成本還會落在完整節點上。</p>
+<div class="faq-scroll"><table><thead><tr><th scope="col">對比維度</th><th scope="col">ML-DSA（Dilithium）</th><th scope="col">SLH-DSA（SPHINCS+）</th></tr></thead><tbody><tr><th scope="row">數學基礎</th><td>模格上的難題（MLWE、MSIS）</td><td>雜湊樹與一次性或少次簽名</td></tr><tr><th scope="row">安全假設</th><td>相關格問題在經典與量子計算下仍難解</td><td>主要依賴所選雜湊函數的安全性質</td></tr><tr><th scope="row">簽章大小</th><td>2,420–4,627 位元組</td><td>7,856–49,856 位元組</td></tr><tr><th scope="row">驗證與取捨</th><td>通常較快、簽名較小，但引入格假設</td><td>驗證性能取決於參數；簽名較大，基礎假設較保守</td></tr><tr><th scope="row">標準編號</th><td>FIPS 204</td><td>FIPS 205</td></tr></tbody></table></div>
+<p>雜湊類候選受到關注，不等於已有社區共識。例如 SHRINCS 草案以錢包管理少量狀態為代價，在其參數下給出 548 位元組的簽名，無狀態備援為 5,777 位元組。這些不能當作現行比特幣交易的大小。格類候選（如 Falcon）以及經典與抗量子簽名並用的混合方案也在討論中。</p></details>
+<details><summary>這場量子博弈中，哪些未知數最重要？</summary><ul><li>時間：達到能影響真實金鑰的能力還要多久？從能運行演算法，到能在一次交易確認前運行完，還有一段距離。</li><li>可見性：首台可用設備及其實際能力是否會及時公開，外界未必能知道。</li><li>新簽名的安全性：標準化不是永久保證；新的經典或量子密碼分析都可能改變對候選方案的評價。</li><li>治理速度：SegWit 和 Taproot 說明比特幣可以升級，但不能保證下一次共識會及時形成，或每個使用者都能按時遷移。</li></ul>
+<p>因此，值得提早做的是研究、測試、錢包支援和遷移計劃，而不是把某一種未來情景當作既定事實。</p></details>
+<details><summary>如何檢查 BNB Smart Chain 上的 0x 地址？</summary><p>在地址前加上 bnb:。若省略前綴，工具預設查詢以太坊。同一地址在兩條鏈上的交易紀錄可能不同。</p></details>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>「未暴露」的結果，只代表公鑰尚未出現在鏈上，並不構成安全保證。量子電腦的時間表難以預測；本站內容不構成投資或法律建議。</p>
+  <p class="fine">
+    <a href="https://github.com/btcquantumradar/btcquantumradar.github.io" target="_blank" rel="noopener">MIT 授權 · 開源</a>
+    — 暴露模型參考 ChainQuery 的量子暴露報告，以及 BIP-361 中的公鑰列舉。
+  </p>
+  <nav class="foot-lang" aria-label="語言">
+    <a href="/" hreflang="en" lang="en">English</a>
+    <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+    <strong aria-current="page">繁體中文</strong>
+    <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
+    <a href="/ko/" hreflang="ko" lang="ko">한국어</a>
+    <a href="/ru/" hreflang="ru" lang="ru">Русский</a>
+    <a href="/es/" hreflang="es" lang="es">Español</a>
+  </nav>
+</footer>
+
+<script type="module" src="../assets/js/app.js"></script>
+<script type="module" src="../assets/js/plea.js"></script>
+</body>
+</html>
