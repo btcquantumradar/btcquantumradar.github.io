@@ -59,6 +59,30 @@ answers one question — where is the public key right now.
 - [Русский](https://btcquantumradar.com/ru/): Проверьте, раскрыт ли уже публичный ключ адреса Bitcoin, Ethereum, BNB Smart Chain или Solana в блокчейне — и значит, доступен ли он квантовому атакующему, применяющему алгоритм Шора.
 - [Español](https://btcquantumradar.com/es/): Comprueba si una dirección de Bitcoin, Ethereum, BNB Smart Chain o Solana ya ha revelado su clave pública en la cadena y, por tanto, está expuesta a un atacante cuántico que ejecute el algoritmo de Shor.
 
+## Topic checkers
+
+- [Check an Ethereum account](https://btcquantumradar.com/ethereum-quantum-risk/) (English)
+- [检查以太坊账户](https://btcquantumradar.com/zh/ethereum-quantum-risk/) (简体中文)
+- [檢查以太坊帳戶](https://btcquantumradar.com/zh-hant/ethereum-quantum-risk/) (繁體中文)
+- [イーサリアムのアカウントを調べる](https://btcquantumradar.com/ja/ethereum-quantum-risk/) (日本語)
+- [이더리움 계정 확인하기](https://btcquantumradar.com/ko/ethereum-quantum-risk/) (한국어)
+- [Проверить аккаунт Ethereum](https://btcquantumradar.com/ru/ethereum-quantum-risk/) (Русский)
+- [Comprobar una cuenta de Ethereum](https://btcquantumradar.com/es/ethereum-quantum-risk/) (Español)
+- [Check a Solana wallet or token account](https://btcquantumradar.com/solana-quantum-risk/) (English)
+- [检查 Solana 钱包或代币账户](https://btcquantumradar.com/zh/solana-quantum-risk/) (简体中文)
+- [檢查 Solana 錢包或代幣帳戶](https://btcquantumradar.com/zh-hant/solana-quantum-risk/) (繁體中文)
+- [Solana のウォレットやトークン口座を調べる](https://btcquantumradar.com/ja/solana-quantum-risk/) (日本語)
+- [솔라나 지갑이나 토큰 계정 확인하기](https://btcquantumradar.com/ko/solana-quantum-risk/) (한국어)
+- [Проверить кошелёк или счёт токенов Solana](https://btcquantumradar.com/ru/solana-quantum-risk/) (Русский)
+- [Comprobar una cartera o cuenta de tokens de Solana](https://btcquantumradar.com/es/solana-quantum-risk/) (Español)
+- [Check a Bitcoin Taproot address](https://btcquantumradar.com/taproot-quantum-risk/) (English)
+- [检查比特币 Taproot 地址](https://btcquantumradar.com/zh/taproot-quantum-risk/) (简体中文)
+- [檢查比特幣 Taproot 地址](https://btcquantumradar.com/zh-hant/taproot-quantum-risk/) (繁體中文)
+- [ビットコインの Taproot アドレスを調べる](https://btcquantumradar.com/ja/taproot-quantum-risk/) (日本語)
+- [비트코인 탭루트 주소 확인하기](https://btcquantumradar.com/ko/taproot-quantum-risk/) (한국어)
+- [Проверить биткоин-адрес Taproot](https://btcquantumradar.com/ru/taproot-quantum-risk/) (Русский)
+- [Comprobar una dirección Taproot de Bitcoin](https://btcquantumradar.com/es/taproot-quantum-risk/) (Español)
+
 ## Data sources
 
 - Bitcoin: `mempool.space/api` (Esplora)

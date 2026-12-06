@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка открытого ключа аккаунта Ethereum</title>
+<meta name="description" content="Узнайте, есть ли признаки публикации подписи аккаунта Ethereum и почему получение ETH само по себе не раскрывает открытый ключ.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" title="Sitemap">
+<link rel="canonical" href="https://btcquantumradar.com/ru/ethereum-quantum-risk/">
+<link rel="alternate" hreflang="en" href="https://btcquantumradar.com/ethereum-quantum-risk/">
+<link rel="alternate" hreflang="zh-Hans" href="https://btcquantumradar.com/zh/ethereum-quantum-risk/">
+<link rel="alternate" hreflang="zh-Hant" href="https://btcquantumradar.com/zh-hant/ethereum-quantum-risk/">
+<link rel="alternate" hreflang="ja" href="https://btcquantumradar.com/ja/ethereum-quantum-risk/">
+<link rel="alternate" hreflang="ko" href="https://btcquantumradar.com/ko/ethereum-quantum-risk/">
+<link rel="alternate" hreflang="ru" href="https://btcquantumradar.com/ru/ethereum-quantum-risk/">
+<link rel="alternate" hreflang="es" href="https://btcquantumradar.com/es/ethereum-quantum-risk/">
+<link rel="alternate" hreflang="x-default" href="https://btcquantumradar.com/ethereum-quantum-risk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BTC Quantum Radar">
+<meta property="og:title" content="Проверка открытого ключа аккаунта Ethereum">
+<meta property="og:description" content="Узнайте, есть ли признаки публикации подписи аккаунта Ethereum и почему получение ETH само по себе не раскрывает открытый ключ.">
+<meta property="og:url" content="https://btcquantumradar.com/ru/ethereum-quantum-risk/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Проверка открытого ключа аккаунта Ethereum">
+<meta name="twitter:description" content="Узнайте, есть ли признаки публикации подписи аккаунта Ethereum и почему получение ETH само по себе не раскрывает открытый ключ.">
+<meta property="og:image" content="https://btcquantumradar.com/assets/og/ru.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BTC Квантовый радар — Проверьте, подвержен ли ваш адрес риску квантового взлома.">
+<meta name="twitter:image" content="https://btcquantumradar.com/assets/og/ru.png">
+<meta name="twitter:image:alt" content="BTC Квантовый радар — Проверьте, подвержен ли ваш адрес риску квантового взлома.">
+<script>
+/* Apply the saved theme before first paint. An explicit "light" must win over
+   a dark OS preference — otherwise choosing light at night reverts on reload. */
+(function(){try{var t=localStorage.getItem("theme");
+if(t==="dark"){document.documentElement.classList.add("dark");return;}
+if(t==="light"){return;}}catch(e){}
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.classList.add("dark");}})();
+</script>
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://btcquantumradar.com/ru/ethereum-quantum-risk/#page","url":"https://btcquantumradar.com/ru/ethereum-quantum-risk/","name":"Проверка открытого ключа аккаунта Ethereum","description":"Узнайте, есть ли признаки публикации подписи аккаунта Ethereum и почему получение ETH само по себе не раскрывает открытый ключ.","inLanguage":"ru","dateModified":"2026-12-06","mainEntity":{"@id":"https://btcquantumradar.com/#app"},"hasPart":{"@id":"https://btcquantumradar.com/ru/ethereum-quantum-risk/#faq"}},{"@type":["SoftwareApplication","WebApplication"],"@id":"https://btcquantumradar.com/#app","name":"BTC Quantum Radar","url":"https://btcquantumradar.com/","applicationCategory":"SecurityApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","@id":"https://btcquantumradar.com/ru/ethereum-quantum-risk/#faq","inLanguage":"ru","name":"Частые вопросы","mainEntity":[{"@type":"Question","name":"Действительно ли квантовые компьютеры уничтожат биткоин?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Нет оснований утверждать ни что биткоин взломают завтра, ни что вопрос можно отложить на десятилетия. Угроза для раскрытых открытых ключей понятна; неизвестно, когда появится техника, способная её реализовать. Протокол можно обновить. Но мало выбрать новую криптографию: независимым участникам предстоит согласовать правила и дать владельцам монет время на переход.\u003c/p>"}},{"@type":"Question","name":"Если открытый ключ раскрыт, значит ли это, что средства уже украдены?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Нет. Это означает, что открытый ключ доступен потенциальному квантовому атакующему. Само по себе это не свидетельствует о краже.\u003c/p>"}},{"@type":"Question","name":"Что владелец биткоинов может сделать уже сейчас?","acceptedAnswer":{"@type":"Answer","text":"\u003cul>\u003cli>Проверить свои неизрасходованные выходы (UTXO): есть ли среди них старые P2PK и повторно использованные адреса? Для публичной проверки не нужны сид-фраза и закрытые ключи.\u003c/li>\u003cli>Получать каждый платёж на новый адрес, а сдачу поручить кошельку. P2WPKH и P2PKH скрывают ключ до траты, если он не раскрывался где-либо ещё.\u003c/li>\u003cli>При выборе долгосрочного хранения помнить, что P2TR показывает ключ с момента получения средств. Учитывать также совместимость кошелька, резервные копии и цену перевода.\u003c/li>\u003cli>Не объединять выходы в панике: ошибка в адресе, резервной копии или комиссии может привести к потерям уже сегодня.\u003c/li>\u003cli>Следить за предложениями BIP и проверяемыми сообщениями разработчиков своего кошелька. Публикация проекта миграции — не распоряжение немедленно переводить биткоины.\u003c/li>\u003c/ul>"}},{"@type":"Question","name":"Чему угрожает алгоритм Шора? Будет ли взломан SHA-256?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Алгоритм Шора угрожает подписям. Достаточно мощный отказоустойчивый квантовый компьютер мог бы решить задачу дискретного логарифмирования на secp256k1 и восстановить закрытый ключ по открытому. Это относится и к ECDSA, и к подписям Шнорра.\u003c/p>\n\u003cp>Алгоритм Гровера даёт квадратичное ускорение перебора: в идеальной модели поиск прообраза SHA-256 потребовал бы порядка 2¹²⁸ квантовых запросов вместо 2²⁵⁶ классических попыток. Это не даёт единой оценки для всех применений хешей: у HASH160 выход короче, а при майнинге ищут любое значение ниже порога, не конкретный прообраз. Ни один из алгоритмов сам по себе не меняет предел эмиссии. Для защиты права тратить монеты в первую очередь нужны новые подписи.\u003c/p>"}},{"@type":"Question","name":"Когда появится квантовый компьютер, способный взломать подписи биткоина?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Работа такой машины публично не продемонстрирована, надёжной даты нет. Важны не только физические кубиты, но и число логических кубитов с коррекцией ошибок, точность операций и длина вычисления, которое можно завершить без сбоя.\u003c/p>\n\u003cp>Некоторые оценки требуют тысяч логических и миллионов физических кубитов. Результат зависит от архитектуры, частоты ошибок и допустимого времени работы. Встречаются как ранние сценарии 2027–2030 годов, так и горизонты в 10–30 лет или позже 2040-х. Это не согласованный прогноз и не график поставок. Подготовку имеет смысл начинать заранее: переход сети тоже займёт годы.\u003c/p>"}},{"@type":"Question","name":"Сколько биткоинов подвержено квантовой угрозе и почему оценка выросла?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>На 11 октября 2026 года (блок 970 878) подсчёт дал 7 105 243 BTC на 14 053 432 адресах, или 35,4 % монет в обращении — чуть больше одной трети. Это исторический срез, а не объём краж. Дата более свежего среза указана на панели сайта.\u003c/p>\n\u003cul>\u003cli>Исходная оценка за II квартал 2026 года: 5 071 264 BTC (25,3 %).\u003c/li>\u003cli>Июнь, версия 1.1: после исправления анализатора в подсчёт попали ещё около 1,04 млн BTC на повторно использованных адресах вложенного SegWit. Оценка поднялась до 30,5 %.\u003c/li>\u003cli>Через неделю, версия 1.2: сверка с открытым подсчётом Wicked Smart Bitcoin помогла ChainQuery обнаружить ошибку сопоставления старых несжатых открытых ключей. Оценка по P2PK выросла примерно с 850 тыс. до 1,72 млн BTC. Октябрьский срез уже учитывает обе поправки.\u003c/li>\u003c/ul>\n\u003cp>Исправления изменили измерение, а не задним числом состояние монет в блокчейне.\u003c/p>"}},{"@type":"Question","name":"Где больше подверженных риску монет: у первых майнеров или на повторно использованных адресах?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>В октябрьском срезе повторное использование адресов дало 5 172 596 BTC против примерно 1,93 млн BTC на выходах с изначально видимым ключом. Крупнейшая отдельная группа — повторно использованные адреса P2WPKH, а не ранние майнерские награды.\u003c/p>\n\u003cul>\u003cli>P2PK: 1 714 876 BTC на 39 458 адресах. Ключ записан прямо в скрипте. Многие выходы связаны с наградами 2009–2010 годов. По опубликованной оценке, около 60 % соответствуют паттерну Patoshi, который часто связывают с Сатоши Накамото. Это гипотеза об одном из первых майнеров, а не доказательство того, что ключами владеет конкретный человек.\u003c/li>\u003cli>P2TR (Taproot): 217 771 BTC на 5 080 376 адресах. В выходе записан модифицированный открытый ключ. Скрипты открытой мультиподписи (bare multisig) также сразу показывают ключи, но их доля мала.\u003c/li>\u003c/ul>\n\u003cp>На адресах, изначально защищённых хешем, предыдущая трата могла раскрыть ключ или содержащий его скрипт. Монеты, оставшиеся под тем же ключом или поступившие позже, тогда уже не скрыты за хешем:\u003c/p>\n\u003cul>\u003cli>P2WPKH: 2 081 021 BTC. Переход на нативный SegWit сам по себе не устраняет риск повторного использования адреса.\u003c/li>\u003cli>P2SH: 1 193 585 BTC, в основном вложенный SegWit.\u003c/li>\u003cli>P2PKH: 1 187 424 BTC на адресах традиционного формата.\u003c/li>\u003cli>P2WSH: 710 566 BTC; сюда входят, например, кошельки с мультиподписью «два из трёх».\u003c/li>\u003c/ul>"}},{"@type":"Question","name":"Почему оценка «больше трети» заслуживает внимания?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Разные источники дают близкий порядок величины, хотя не обязательно учитывают одни и те же выходы на одной высоте блока.\u003c/p>\n\u003cul>\u003cli>В BIP-361 приводится оценка: на 1 марта 2026 года открытые ключи раскрыты более чем у 34 % предложения. Ссылка в предложении сама по себе не означает независимого повторного измерения.\u003c/li>\u003cli>Wicked Smart Bitcoin использует широкий критерий: для P2SH и P2WSH достаточно, чтобы в блокчейне появился скрипт. Результаты за 2026 год — 34,45 % в мае и 35,19 % в августе.\u003c/li>\u003cli>ChainQuery ищет в раскрытом скрипте открытый ключ и операцию проверки подписи вроде CHECKSIG. Одно лишь условие по времени или предъявлению прообраза хеша ключ не раскрывает.\u003c/li>\u003c/ul>\n\u003cp>В приведённой сверке разница из-за фильтра скриптов составила всего несколько десятков BTC. Для точного сравнения процентов нужно также согласовать высоту блока, категории выходов и объём предложения в знаменателе.\u003c/p>"}},{"@type":"Question","name":"Почему нельзя решить проблему, просто переведя все монеты сегодня?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Перевод на новый адрес, защищённый хешем, может сократить срок раскрытия ключа для отдельного владельца. Но подпись от этого не становится постквантовой, а защита не распространяется на остальные монеты.\u003c/p>\n\u003cul>\u003cli>Монеты с утраченными ключами переместить нельзя. Кроме того, перевод с одного адреса Taproot на другой не скроет ключ нового выхода.\u003c/li>\u003cli>При трате с адреса, где ключ был скрыт, транзакция раскрывает его ещё до подтверждения. Время ожидания в мемпуле меняется; квантовая угроза в этом интервале предполагает достаточно быструю машину, существование которой пока не продемонстрировано.\u003c/li>\u003cli>Одновременный переход создаст конкуренцию за место в блоке, повысит комиссии и может увеличить время ожидания. Для организованной миграции нужны и подходящий тип выхода, и время.\u003c/li>\u003c/ul>"}},{"@type":"Question","name":"Какие решения обсуждает сообщество биткоина?","acceptedAnswer":{"@type":"Answer","text":"\u003cul>\u003cli>Без изменения протокола: получать средства на новые адреса, защищённые хешем, не использовать ключи повторно и проверить старые остатки P2PK. Это добровольные меры; монетам с утраченными ключами они не помогут.\u003c/li>\u003cli>Ограничить устаревшие способы траты через софтфорк: после переходного периода определённые траты перестанут быть допустимыми. Тогда даже без атаки владелец, не успевший перевести монеты, может лишиться возможности их потратить.\u003c/li>\u003cli>Добавить новые типы выходов и способы проверки подписей. BIP-360 предлагает P2MR: выход фиксирует корень дерева Меркла, но не предусматривает характерную для Taproot трату напрямую по ключу. Сокрытие ключа выхода само по себе не создаёт постквантовой подписи. BIP-361 описывает постепенный отказ от уязвимых подписей ECDSA и Шнорра.\u003c/li>\u003c/ul>\n\u003cp>Обсуждались и варианты развития Taproot, в том числе P2TRv2 и P2TRH. Предложение ещё не правило сети: центрального органа, который мог бы назначить переход и его дату, нет.\u003c/p>"}},{"@type":"Question","name":"Какие постквантовые подписи рассматривают и выбрал ли биткоин одну из них?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Сеть пока не выбрала схему. В августе 2024 года NIST опубликовал два стандарта с разными требованиями к месту в блоке и вычислениям.\u003c/p>\n\u003cdiv class=\"faq-scroll\">\u003ctable>\u003cthead>\u003ctr>\u003cth scope=\"col\">Характеристика\u003c/th>\u003cth scope=\"col\">ML-DSA (Dilithium)\u003c/th>\u003cth scope=\"col\">SLH-DSA (SPHINCS+)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Стандарт\u003c/th>\u003ctd>FIPS 204\u003c/td>\u003ctd>FIPS 205\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Основа\u003c/th>\u003ctd>Задачи на модульных решётках\u003c/td>\u003ctd>Деревья хеш-подписей\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Допущение\u003c/th>\u003ctd>Трудность задач типа MLWE и MSIS\u003c/td>\u003ctd>Стойкость используемых хеш-функций\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Размер подписи по наборам параметров\u003c/th>\u003ctd>2 420–4 627 байт\u003c/td>\u003ctd>7 856–49 856 байт\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Проверка\u003c/th>\u003ctd>Как правило, быстрее\u003c/td>\u003ctd>Как правило, медленнее\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Компромисс\u003c/th>\u003ctd>Компактность при дополнительных алгебраических допущениях\u003c/td>\u003ctd>Более консервативные допущения ценой размера\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\n\u003cp>Хеш-подписи интересны тем, что не требуют новых алгебраических допущений. В экспериментальной схеме SHRINCS описаны подписи размером 548 байт, если кошелёк хранит состояние, и резервный вариант без состояния размером 5 777 байт. Это параметры предложения, а не доступная функция биткоина. Среди альтернатив — схемы на решётках вроде Falcon и сочетание классической и постквантовой подписей. Важны комиссии, затраты на проверку и способность кошелька надёжно вести состояние.\u003c/p>"}},{"@type":"Question","name":"Какие вопросы остаются открытыми?","acceptedAnswer":{"@type":"Answer","text":"\u003cul>\u003cli>Сроки: до появления нужной техники могут пройти как годы, так и десятилетия.\u003c/li>\u003cli>Публичность: о разработанной в закрытом порядке машине могут объявить не сразу. Такая возможность не доказывает, что машина уже есть.\u003c/li>\u003cli>Стойкость замены: криптоаналитики продолжают проверять допущения новых схем на устойчивость и к классическим, и к квантовым методам.\u003c/li>\u003cli>Темп принятия решений: SegWit и Taproot показали, что правила можно обновить, но не гарантируют, что следующий софтфорк и перенос миллионов выходов успеют завершиться вовремя.\u003c/li>\u003c/ul>\n\u003cp>Обсуждать и испытывать альтернативы заранее полезно именно потому, что ответов на эти вопросы ещё нет.\u003c/p>"}},{"@type":"Question","name":"Как проверить адрес 0x в сети BNB Smart Chain?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Добавьте bnb: перед адресом. Без префикса проверяется Ethereum. У одного и того же адреса могут быть разные истории транзакций в этих сетях.\u003c/p>"}},{"@type":"Question","name":"Защищён ли мой кошелёк Ledger, Trezor, MetaMask или Phantom от квантовых атак?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Важны тип адреса и то, что вы подписывали, а не марка кошелька. Ledger и Trezor помогают защитить закрытые ключи от вредоносного ПО, но не могут скрыть уже раскрытый открытый ключ. В Bitcoin трата с адреса P2WPKH раскрывает ключ для всех средств, которые по-прежнему им защищены. У Taproot ключ выхода виден ещё до первой траты. Исходящая транзакция, подписанная в MetaMask в сети EVM, раскрывает открытый ключ. В Solana обычный адрес Phantom на кривой с момента создания сам является открытым ключом.\u003c/p>"}},{"@type":"Question","name":"Уязвимы ли адреса Ethereum и аккаунты EIP-7702 для квантовых компьютеров?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Адрес внешнего аккаунта (EOA) — это keccak256(pubkey)[12:], последние 20 байт хеша открытого ключа. Само получение средств ключ не раскрывает. Его можно восстановить по подписи исходящей транзакции, даже если она прошла в другой сети EVM с тем же ключом. Для этого также достаточно опубликованной подписи personal_sign или EIP-712 и подписанного сообщения. У контракта нет собственного закрытого ключа, но ключи его администраторов могут быть раскрыты. При делегировании по EIP-7702 ключ secp256k1 аккаунта остаётся в силе, а опубликованная подпись разрешения на делегирование раскрывает открытый ключ.\u003c/p>"}},{"@type":"Question","name":"Устойчива ли Solana к квантовым атакам? Чем обычный аккаунт отличается от PDA?","acceptedAnswer":{"@type":"Answer","text":"\u003cp>Нет. В отличие от адреса на основе хеша, обычный адрес Solana кодирует непосредственно открытый ключ Ed25519. Чтобы узнать его по адресу, не нужно ждать поступления или траты средств. Программно производный адрес (PDA) лежит вне кривой: у него нет закрытого ключа, который можно было бы восстановить. Однако важно, кто вправе распоряжаться средствами по правилам программы и кто может обновить саму программу.\u003c/p>"}}]}]}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="brand" href="/ru/">
+    <img class="brand-logo" src="../../assets/logo.svg" alt="" width="48" height="48">
+    <span class="brand-name">BTC Quantum Radar</span>
+  </a>
+  <div class="head-tools">
+    <a class="icon-btn" href="https://github.com/btcquantumradar/btcquantumradar.github.io" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <details class="lang-switch">
+      <summary class="icon-btn" title="Language" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></summary>
+      <nav class="lang-menu" aria-label="Language">
+        <a href="/ethereum-quantum-risk/" hreflang="en"><span>English</span></a>
+        <a href="/zh/ethereum-quantum-risk/" hreflang="zh-Hans"><span>简体中文</span></a>
+        <a href="/zh-hant/ethereum-quantum-risk/" hreflang="zh-Hant"><span>繁體中文</span></a>
+        <a href="/ja/ethereum-quantum-risk/" hreflang="ja"><span>日本語</span></a>
+        <a href="/ko/ethereum-quantum-risk/" hreflang="ko"><span>한국어</span></a>
+        <a href="/ru/ethereum-quantum-risk/" hreflang="ru" class="is-current" aria-current="page"><span>Русский</span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></a>
+        <a href="/es/ethereum-quantum-risk/" hreflang="es"><span>Español</span></a>
+      </nav>
+    </details>
+    <button class="icon-btn" id="theme-toggle" type="button" title="Theme" aria-label="Toggle theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <h1 class="hero-title">Раскрыт ли открытый ключ моего аккаунта Ethereum?</h1>
+    <p class="hero-tagline">Проверьте, подвержен ли ваш адрес риску квантового взлома.</p>
+<p class="section-sub">Адрес кошелька Ethereum получают из хеша открытого ключа. Для получения ETH подпись не нужна, но из подписанной исходящей транзакции любой может восстановить открытый ключ отправителя. Сервис использует счётчик аккаунта (nonce) как признак того, что аккаунт что-то подписывал. Нулевой счётчик не исключает публикации подписи вне блокчейна. Адрес контракта сам по себе не подписывает транзакции.</p>
+    <p class="hero-note">Проверка выполняется в браузере. Публичные сервисы данных получают адреса, которые вы проверяете. Исходный код открыт.</p>
+  </section>
+
+  <section class="brut dotted rounded-3xl bg-card tool" id="check">
+    <h2 class="check-title">Проверка адресов <span>(Поддерживаются BTC, ETH, BNB и Solana)</span></h2>
+    <form id="form" method="post" autocomplete="off">
+      <label class="hint" for="input">Введите публичный адрес, начинающийся с 0x. Чтобы выбрать Ethereum, а не BNB Smart Chain, добавьте перед адресом eth:.</label>
+      <textarea id="input" rows="4" spellcheck="false" placeholder="eth:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"></textarea>
+      <div class="tool-actions">
+        <button class="btn primary" id="check-btn" type="submit">Проверить экспозицию</button>
+        <button class="btn" id="example" type="button">Загрузить примеры</button>
+        <button class="btn" id="clear" type="button">Очистить</button>
+        <span class="gap"></span>
+        <label class="btn file-btn">Импорт CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
+        <button class="btn" id="export" type="button">Экспорт CSV</button>
+      </div>
+      <p class="progress" id="progress" hidden>Запрос к публичным нодам…</p>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <section class="summary" id="summary" hidden></section>
+  <section class="results" id="results" aria-live="polite"></section>
+
+  <section class="dash-section" id="dashboard">
+    <h2 class="section-title">Квантовая экспозиция Bitcoin</h2>
+    <p class="section-sub">Сколько BTC находится на адресах, чей публичный ключ уже опубликован в блокчейне.</p>
+<div class="dash">
+      <div class="dash-headline">
+        <p class="eyebrow">Стоимость BTC под угрозой (USD)</p>
+        <div class="headline-row">
+          <div class="headline-badge"><span class="headline-usd" data-btc="7223596.085123">≈ 433,0 млрд $</span></div>
+          <div class="plea" hidden data-error="Счётчик недоступен. Попробуйте ещё раз.">
+            <button type="button" class="btn plea-btn" disabled><span aria-hidden="true">🙏</span> Просим квантовую защиту · <span data-count aria-live="polite" aria-atomic="true">—</span></button>
+            <small role="status" aria-live="polite"></small>
+          </div>
+        </div>
+        <p class="headline-formula">7 223 596 BTC × <b data-unit-price>59 938,80 $</b> <small data-quote-label data-market="Рыночная цена">(Справочная цена · 2026-11-29)</small></p>
+        <p class="headline-sub" data-asof="2026-11-29" data-stale="данные могут быть устаревшими">Срез на дату 2026-11-29 · к прошлой неделе <b>+28,367 BTC</b></p>
+      </div>
+      <div class="stats"><div class="stat"><p class="eyebrow">Количество BTC под угрозой</p><p class="stat-value">7 223 596 BTC</p></div><div class="stat"><p class="eyebrow">от предложения в обращении</p><p class="stat-value">35,9 %</p></div><div class="stat"><p class="eyebrow">Адреса BTC с раскрытым ключом</p><p class="stat-value">14 096 812</p><p class="stat-sub"><a href="https://chainquery.com/reports/quantum-exposure">Срез на дату 2026-11-29</a></p></div></div>
+      <div class="composition"><p class="eyebrow">Почему эти BTC под угрозой</p><ul class="reason-list"><li><span>Открытый ключ виден с момента получения</span><span class="legend-value">1 930 815 BTC · 26,7 %</span>
+      <span class="reason-track" aria-hidden="true"><i style="width:26.729%"></i></span></li><li><span>Ключ раскрыт при предыдущей трате</span><span class="legend-value">5 292 781 BTC · 73,3 %</span>
+      <span class="reason-track" aria-hidden="true"><i style="width:73.271%"></i></span></li></ul></div>
+      <p class="fine">Источник: набор данных о квантовой экспозиции ChainQuery. Цифры представляют собой оценку, а не точный подсчёт по реестру в реальном времени. <button type="button" class="copy-btn" data-citation data-copied="Скопировано" hidden>Скопировать цитату</button> <span role="status" data-copy-status></span></p>
+      <p class="fine" data-citation-text tabindex="-1" hidden>На 2026-11-29 объём биткоинов с раскрытыми публичными ключами составляет 7 223 596 BTC (35,9 % от объёма в обращении). Источник: BTC Quantum Radar (https://btcquantumradar.com) по данным ChainQuery.</p>
+    </div>
+  </section>
+
+  <section class="vectors" id="vectors">
+    <h2 class="section-title">Три способа, которыми ключ становится публичным</h2>
+    <div class="vector-grid">
+      <article>
+        <p class="eyebrow">01</p>
+        <h3>В блокчейне</h3>
+        <p>Публичный ключ навсегда записывается в блокчейн. P2PK, P2MS и P2TR выглядят так с момента создания; адресные типы на основе хешей приходят к этому при первой трате, когда ключ попадает в scriptSig или в witness.</p>
+        <p class="fine">Это случай «собирай сейчас, расшифровывай потом»: собрать сегодня, решить, когда появится железо.</p>
+      </article>
+      <article>
+        <p class="eyebrow">02</p>
+        <h3>В mempool</h3>
+        <p>Трата UTXO требует трансляции ключа. Атакующий должен вывести приватный ключ до того, как транзакция попадёт в блок, — примерно один блок, около десяти минут.</p>
+        <p class="fine">После подтверждения — и при условии, что адрес не используется повторно, — этот ключ больше не охраняет непотраченные монеты.</p>
+      </article>
+      <article>
+        <p class="eyebrow">03</p>
+        <h3>Вне сети</h3>
+        <p>Подпись сообщения приватным ключом с публикацией подписи — personal_sign, EIP-712, переданный кем-то PSBT — раскрывает ключ точно так же, как трата.</p>
+        <p class="fine">Этот чекер не может такое обнаружить, поэтому любой результат «не раскрыт» — лишь нижняя граница.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="method" id="method">
+    <h2 class="section-title">Как вычисляется вердикт</h2>
+    <p class="section-sub">Адрес уязвим к квантовой атаке ровно по одной причине: его публичный ключ стал публичным. Сумма, возраст и новизна адреса значения не имеют. Поэтому каждая проверка отвечает на один вопрос — где сейчас находится публичный ключ.</p>
+
+    <h3 class="sub-title">Риск по типу адреса</h3>
+    <div class="table-wrap">
+      <table class="type-table">
+        <thead>
+          <tr>
+            <th>Тип</th>
+            <th>Когда ключ становится публичным</th>
+            <th>Критерий вердикта</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2PK</span><span class="t-full">Pay-to-Public-Key</span></th><td>При создании выхода</td><td>Ключ присутствует в ScriptPubKey в явном виде</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2MS</span><span class="t-full">Pay-to-Multi-Sig (bare)</span></th><td>При создании выхода</td><td>Все N ключей присутствуют в явном виде</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2TR (bc1p...)</span><span class="t-full">Pay-to-Taproot</span></th><td>При создании адреса</td><td>Адрес и есть x-only ключ</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2PKH (1...)</span><span class="t-full">Pay-to-Public-Key-Hash</span></th><td>После первой траты</td><td>Ключ попадает в scriptSig</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2WPKH (bc1q...)</span><span class="t-full">Pay-to-Witness-Public-Key-Hash</span></th><td>После первой траты</td><td>Ключ попадает в witness</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2SH (3...)</span><span class="t-full">Pay-to-Script-Hash</span></th><td>При раскрытии скрипта</td><td>Redeem script содержит ключ</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2WSH</span><span class="t-full">Pay-to-Witness-Script-Hash</span></th><td>При раскрытии скрипта</td><td>Witness script содержит ключ</td></tr>
+          <tr class="r-eoa"><th scope="row"><span class="t-name">EOA</span><span class="t-full">Externally Owned Account</span></th><td>После первой исходящей транзакции</td><td>Адрес — это keccak256(key)[12:]</td></tr>
+          <tr class="r-na"><th scope="row"><span class="t-name">Контракт</span><span class="t-full">Аккаунт смарт-контракта</span></th><td>Не применимо</td><td>Приватного ключа не существует</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">Аккаунт Solana</span><span class="t-full">Аккаунт с ключевой парой Ed25519</span></th><td>При создании аккаунта</td><td>Адрес и есть ключ Ed25519</td></tr>
+          <tr class="r-na"><th scope="row"><span class="t-name">PDA</span><span class="t-full">Program Derived Address</span></th><td>Не применимо</td><td>Вне кривой, ключа не существует</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">Источники данных и ограничения</h3>
+    <ul class="bullets">
+      <li><b>Bitcoin</b> — декодирование адресов выполняется локально (bech32, bech32m, base58check). Балансы и история трат поступают с mempool.space через Esplora; ненулевое число потраченных выходов означает, что ключ уже в блокчейне.</li>
+      <li><b>Ethereum и BNB Smart Chain</b> — Баланс, nonce и код аккаунта запрашиваются через публичный JSON-RPC выбранной сети. Метод eth_getCode позволяет отличить контракт от делегирования EIP-7702. Нулевой nonce не исключает наличия подписи в другой сети. Даты транзакций в Ethereum берутся из Blockscout. История BNB Smart Chain не запрашивается, поэтому дата первого раскрытия неизвестна.</li>
+      <li><b>Solana</b> — декомпрессия точки Ed25519 выполняется локально, чтобы проверить, лежит ли адрес на кривой; балансы и остатки SPL приходят по публичному JSON-RPC.</li>
+      <li><b>Ограничения</b> — это нижняя граница. Утечки подписей вне сети увидеть нельзя. Просмотр истории ограничен 250 транзакциями, поэтому для старых адресов первое раскрытие указывается как нижняя граница. Состояние mempool зависит от того, что нода видит в реальном времени.</li>
+    </ul>
+
+    <h3 class="sub-title">Что можно сделать</h3>
+    <ul class="bullets">
+      <li>Держите кошелёк в актуальном состоянии.</li>
+      <li>Используйте P2WPKH (bc1q...) для одиночного ключа и P2WSH для multisig. Избегайте хранения долгосрочных средств в Taproot (bc1p...).</li>
+      <li>Никогда не используйте повторно адрес или хеш скрипта — сегодня это единственная защита, которая действительно работает.</li>
+      <li>Не подписывайте сообщения приватным ключом, который охраняет долгосрочные средства.</li>
+    </ul>
+  </section>
+
+  <section class="method faq" id="faq" aria-labelledby="faq-title">
+    <h2 class="section-title" id="faq-title">Частые вопросы</h2>
+    <details><summary>Действительно ли квантовые компьютеры уничтожат биткоин?</summary><p>Нет оснований утверждать ни что биткоин взломают завтра, ни что вопрос можно отложить на десятилетия. Угроза для раскрытых открытых ключей понятна; неизвестно, когда появится техника, способная её реализовать. Протокол можно обновить. Но мало выбрать новую криптографию: независимым участникам предстоит согласовать правила и дать владельцам монет время на переход.</p></details>
+<details><summary>Если открытый ключ раскрыт, значит ли это, что средства уже украдены?</summary><p>Нет. Это означает, что открытый ключ доступен потенциальному квантовому атакующему. Само по себе это не свидетельствует о краже.</p></details>
+<details><summary>Что владелец биткоинов может сделать уже сейчас?</summary><ul><li>Проверить свои неизрасходованные выходы (UTXO): есть ли среди них старые P2PK и повторно использованные адреса? Для публичной проверки не нужны сид-фраза и закрытые ключи.</li><li>Получать каждый платёж на новый адрес, а сдачу поручить кошельку. P2WPKH и P2PKH скрывают ключ до траты, если он не раскрывался где-либо ещё.</li><li>При выборе долгосрочного хранения помнить, что P2TR показывает ключ с момента получения средств. Учитывать также совместимость кошелька, резервные копии и цену перевода.</li><li>Не объединять выходы в панике: ошибка в адресе, резервной копии или комиссии может привести к потерям уже сегодня.</li><li>Следить за предложениями BIP и проверяемыми сообщениями разработчиков своего кошелька. Публикация проекта миграции — не распоряжение немедленно переводить биткоины.</li></ul></details>
+<details><summary>Чему угрожает алгоритм Шора? Будет ли взломан SHA-256?</summary><p>Алгоритм Шора угрожает подписям. Достаточно мощный отказоустойчивый квантовый компьютер мог бы решить задачу дискретного логарифмирования на secp256k1 и восстановить закрытый ключ по открытому. Это относится и к ECDSA, и к подписям Шнорра.</p>
+<p>Алгоритм Гровера даёт квадратичное ускорение перебора: в идеальной модели поиск прообраза SHA-256 потребовал бы порядка 2¹²⁸ квантовых запросов вместо 2²⁵⁶ классических попыток. Это не даёт единой оценки для всех применений хешей: у HASH160 выход короче, а при майнинге ищут любое значение ниже порога, не конкретный прообраз. Ни один из алгоритмов сам по себе не меняет предел эмиссии. Для защиты права тратить монеты в первую очередь нужны новые подписи.</p></details>
+<details><summary>Когда появится квантовый компьютер, способный взломать подписи биткоина?</summary><p>Работа такой машины публично не продемонстрирована, надёжной даты нет. Важны не только физические кубиты, но и число логических кубитов с коррекцией ошибок, точность операций и длина вычисления, которое можно завершить без сбоя.</p>
+<p>Некоторые оценки требуют тысяч логических и миллионов физических кубитов. Результат зависит от архитектуры, частоты ошибок и допустимого времени работы. Встречаются как ранние сценарии 2027–2030 годов, так и горизонты в 10–30 лет или позже 2040-х. Это не согласованный прогноз и не график поставок. Подготовку имеет смысл начинать заранее: переход сети тоже займёт годы.</p></details>
+<details><summary>Сколько биткоинов подвержено квантовой угрозе и почему оценка выросла?</summary><p>На 11 октября 2026 года (блок 970 878) подсчёт дал 7 105 243 BTC на 14 053 432 адресах, или 35,4 % монет в обращении — чуть больше одной трети. Это исторический срез, а не объём краж. Дата более свежего среза указана на панели сайта.</p>
+<ul><li>Исходная оценка за II квартал 2026 года: 5 071 264 BTC (25,3 %).</li><li>Июнь, версия 1.1: после исправления анализатора в подсчёт попали ещё около 1,04 млн BTC на повторно использованных адресах вложенного SegWit. Оценка поднялась до 30,5 %.</li><li>Через неделю, версия 1.2: сверка с открытым подсчётом Wicked Smart Bitcoin помогла ChainQuery обнаружить ошибку сопоставления старых несжатых открытых ключей. Оценка по P2PK выросла примерно с 850 тыс. до 1,72 млн BTC. Октябрьский срез уже учитывает обе поправки.</li></ul>
+<p>Исправления изменили измерение, а не задним числом состояние монет в блокчейне.</p></details>
+<details><summary>Где больше подверженных риску монет: у первых майнеров или на повторно использованных адресах?</summary><p>В октябрьском срезе повторное использование адресов дало 5 172 596 BTC против примерно 1,93 млн BTC на выходах с изначально видимым ключом. Крупнейшая отдельная группа — повторно использованные адреса P2WPKH, а не ранние майнерские награды.</p>
+<ul><li>P2PK: 1 714 876 BTC на 39 458 адресах. Ключ записан прямо в скрипте. Многие выходы связаны с наградами 2009–2010 годов. По опубликованной оценке, около 60 % соответствуют паттерну Patoshi, который часто связывают с Сатоши Накамото. Это гипотеза об одном из первых майнеров, а не доказательство того, что ключами владеет конкретный человек.</li><li>P2TR (Taproot): 217 771 BTC на 5 080 376 адресах. В выходе записан модифицированный открытый ключ. Скрипты открытой мультиподписи (bare multisig) также сразу показывают ключи, но их доля мала.</li></ul>
+<p>На адресах, изначально защищённых хешем, предыдущая трата могла раскрыть ключ или содержащий его скрипт. Монеты, оставшиеся под тем же ключом или поступившие позже, тогда уже не скрыты за хешем:</p>
+<ul><li>P2WPKH: 2 081 021 BTC. Переход на нативный SegWit сам по себе не устраняет риск повторного использования адреса.</li><li>P2SH: 1 193 585 BTC, в основном вложенный SegWit.</li><li>P2PKH: 1 187 424 BTC на адресах традиционного формата.</li><li>P2WSH: 710 566 BTC; сюда входят, например, кошельки с мультиподписью «два из трёх».</li></ul><figure class="faq-chart"><figcaption>Объём раскрытых BTC по типу выхода · 2026-10-11 · <a href="https://chainquery.com/reports/data/quantum_exposure.json">ChainQuery</a></figcaption><table><tbody><tr title="P2WPKH: 2 081 021 BTC"><th scope="row">P2WPKH</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="100" height="8" rx="1"/></svg></td><td>2 081 021 BTC</td></tr><tr title="P2PK: 1 714 876 BTC"><th scope="row">P2PK</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="82.40551152535222" height="8" rx="1"/></svg></td><td>1 714 876 BTC</td></tr><tr title="P2SH: 1 193 585 BTC"><th scope="row">P2SH</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="57.35574028325519" height="8" rx="1"/></svg></td><td>1 193 585 BTC</td></tr><tr title="P2PKH: 1 187 424 BTC"><th scope="row">P2PKH</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="57.059683684114674" height="8" rx="1"/></svg></td><td>1 187 424 BTC</td></tr><tr title="P2WSH: 710 566 BTC"><th scope="row">P2WSH</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="34.14506629197879" height="8" rx="1"/></svg></td><td>710 566 BTC</td></tr><tr title="P2TR: 217 771 BTC"><th scope="row">P2TR</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="10.464622894242778" height="8" rx="1"/></svg></td><td>217 771 BTC</td></tr></tbody></table></figure></details>
+<details><summary>Почему оценка «больше трети» заслуживает внимания?</summary><p>Разные источники дают близкий порядок величины, хотя не обязательно учитывают одни и те же выходы на одной высоте блока.</p>
+<ul><li>В BIP-361 приводится оценка: на 1 марта 2026 года открытые ключи раскрыты более чем у 34 % предложения. Ссылка в предложении сама по себе не означает независимого повторного измерения.</li><li>Wicked Smart Bitcoin использует широкий критерий: для P2SH и P2WSH достаточно, чтобы в блокчейне появился скрипт. Результаты за 2026 год — 34,45 % в мае и 35,19 % в августе.</li><li>ChainQuery ищет в раскрытом скрипте открытый ключ и операцию проверки подписи вроде CHECKSIG. Одно лишь условие по времени или предъявлению прообраза хеша ключ не раскрывает.</li></ul>
+<p>В приведённой сверке разница из-за фильтра скриптов составила всего несколько десятков BTC. Для точного сравнения процентов нужно также согласовать высоту блока, категории выходов и объём предложения в знаменателе.</p></details>
+<details><summary>Почему нельзя решить проблему, просто переведя все монеты сегодня?</summary><p>Перевод на новый адрес, защищённый хешем, может сократить срок раскрытия ключа для отдельного владельца. Но подпись от этого не становится постквантовой, а защита не распространяется на остальные монеты.</p>
+<ul><li>Монеты с утраченными ключами переместить нельзя. Кроме того, перевод с одного адреса Taproot на другой не скроет ключ нового выхода.</li><li>При трате с адреса, где ключ был скрыт, транзакция раскрывает его ещё до подтверждения. Время ожидания в мемпуле меняется; квантовая угроза в этом интервале предполагает достаточно быструю машину, существование которой пока не продемонстрировано.</li><li>Одновременный переход создаст конкуренцию за место в блоке, повысит комиссии и может увеличить время ожидания. Для организованной миграции нужны и подходящий тип выхода, и время.</li></ul></details>
+<details><summary>Какие решения обсуждает сообщество биткоина?</summary><ul><li>Без изменения протокола: получать средства на новые адреса, защищённые хешем, не использовать ключи повторно и проверить старые остатки P2PK. Это добровольные меры; монетам с утраченными ключами они не помогут.</li><li>Ограничить устаревшие способы траты через софтфорк: после переходного периода определённые траты перестанут быть допустимыми. Тогда даже без атаки владелец, не успевший перевести монеты, может лишиться возможности их потратить.</li><li>Добавить новые типы выходов и способы проверки подписей. BIP-360 предлагает P2MR: выход фиксирует корень дерева Меркла, но не предусматривает характерную для Taproot трату напрямую по ключу. Сокрытие ключа выхода само по себе не создаёт постквантовой подписи. BIP-361 описывает постепенный отказ от уязвимых подписей ECDSA и Шнорра.</li></ul>
+<p>Обсуждались и варианты развития Taproot, в том числе P2TRv2 и P2TRH. Предложение ещё не правило сети: центрального органа, который мог бы назначить переход и его дату, нет.</p></details>
+<details><summary>Какие постквантовые подписи рассматривают и выбрал ли биткоин одну из них?</summary><p>Сеть пока не выбрала схему. В августе 2024 года NIST опубликовал два стандарта с разными требованиями к месту в блоке и вычислениям.</p>
+<div class="faq-scroll"><table><thead><tr><th scope="col">Характеристика</th><th scope="col">ML-DSA (Dilithium)</th><th scope="col">SLH-DSA (SPHINCS+)</th></tr></thead><tbody><tr><th scope="row">Стандарт</th><td>FIPS 204</td><td>FIPS 205</td></tr><tr><th scope="row">Основа</th><td>Задачи на модульных решётках</td><td>Деревья хеш-подписей</td></tr><tr><th scope="row">Допущение</th><td>Трудность задач типа MLWE и MSIS</td><td>Стойкость используемых хеш-функций</td></tr><tr><th scope="row">Размер подписи по наборам параметров</th><td>2 420–4 627 байт</td><td>7 856–49 856 байт</td></tr><tr><th scope="row">Проверка</th><td>Как правило, быстрее</td><td>Как правило, медленнее</td></tr><tr><th scope="row">Компромисс</th><td>Компактность при дополнительных алгебраических допущениях</td><td>Более консервативные допущения ценой размера</td></tr></tbody></table></div>
+<p>Хеш-подписи интересны тем, что не требуют новых алгебраических допущений. В экспериментальной схеме SHRINCS описаны подписи размером 548 байт, если кошелёк хранит состояние, и резервный вариант без состояния размером 5 777 байт. Это параметры предложения, а не доступная функция биткоина. Среди альтернатив — схемы на решётках вроде Falcon и сочетание классической и постквантовой подписей. Важны комиссии, затраты на проверку и способность кошелька надёжно вести состояние.</p></details>
+<details><summary>Какие вопросы остаются открытыми?</summary><ul><li>Сроки: до появления нужной техники могут пройти как годы, так и десятилетия.</li><li>Публичность: о разработанной в закрытом порядке машине могут объявить не сразу. Такая возможность не доказывает, что машина уже есть.</li><li>Стойкость замены: криптоаналитики продолжают проверять допущения новых схем на устойчивость и к классическим, и к квантовым методам.</li><li>Темп принятия решений: SegWit и Taproot показали, что правила можно обновить, но не гарантируют, что следующий софтфорк и перенос миллионов выходов успеют завершиться вовремя.</li></ul>
+<p>Обсуждать и испытывать альтернативы заранее полезно именно потому, что ответов на эти вопросы ещё нет.</p></details>
+<details><summary>Как проверить адрес 0x в сети BNB Smart Chain?</summary><p>Добавьте bnb: перед адресом. Без префикса проверяется Ethereum. У одного и того же адреса могут быть разные истории транзакций в этих сетях.</p></details>
+<details><summary>Защищён ли мой кошелёк Ledger, Trezor, MetaMask или Phantom от квантовых атак?</summary><p>Важны тип адреса и то, что вы подписывали, а не марка кошелька. Ledger и Trezor помогают защитить закрытые ключи от вредоносного ПО, но не могут скрыть уже раскрытый открытый ключ. В Bitcoin трата с адреса P2WPKH раскрывает ключ для всех средств, которые по-прежнему им защищены. У Taproot ключ выхода виден ещё до первой траты. Исходящая транзакция, подписанная в MetaMask в сети EVM, раскрывает открытый ключ. В Solana обычный адрес Phantom на кривой с момента создания сам является открытым ключом.</p></details>
+<details><summary>Уязвимы ли адреса Ethereum и аккаунты EIP-7702 для квантовых компьютеров?</summary><p>Адрес внешнего аккаунта (EOA) — это keccak256(pubkey)[12:], последние 20 байт хеша открытого ключа. Само получение средств ключ не раскрывает. Его можно восстановить по подписи исходящей транзакции, даже если она прошла в другой сети EVM с тем же ключом. Для этого также достаточно опубликованной подписи personal_sign или EIP-712 и подписанного сообщения. У контракта нет собственного закрытого ключа, но ключи его администраторов могут быть раскрыты. При делегировании по EIP-7702 ключ secp256k1 аккаунта остаётся в силе, а опубликованная подпись разрешения на делегирование раскрывает открытый ключ.</p></details>
+<details><summary>Устойчива ли Solana к квантовым атакам? Чем обычный аккаунт отличается от PDA?</summary><p>Нет. В отличие от адреса на основе хеша, обычный адрес Solana кодирует непосредственно открытый ключ Ed25519. Чтобы узнать его по адресу, не нужно ждать поступления или траты средств. Программно производный адрес (PDA) лежит вне кривой: у него нет закрытого ключа, который можно было бы восстановить. Однако важно, кто вправе распоряжаться средствами по правилам программы и кто может обновить саму программу.</p></details>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>Результат «не раскрыт» означает лишь то, что публичный ключ не появлялся в блокчейне. Это не гарантия безопасности. Сроки появления квантовых компьютеров непредсказуемы; всё здесь не является инвестиционным или юридическим советом.</p>
+  <p class="fine">
+    <a href="https://github.com/btcquantumradar/btcquantumradar.github.io" target="_blank" rel="noopener">Лицензия MIT · открытый исходный код</a>
+    — Модель экспозиции построена по отчёту ChainQuery о квантовой экспозиции и перечислению публичных ключей в BIP-361.
+  </p>
+<nav class="topic-links foot-lang" aria-labelledby="topic-links-title"><strong id="topic-links-title">Когда виден открытый ключ</strong>
+<a href="/ru/ethereum-quantum-risk/" aria-current="page">Проверить аккаунт Ethereum</a>
+<a href="/ru/solana-quantum-risk/">Проверить кошелёк или счёт токенов Solana</a>
+<a href="/ru/taproot-quantum-risk/">Проверить биткоин-адрес Taproot</a>
+  </nav>
+  <nav class="foot-lang" aria-label="Язык">
+    <a href="/ethereum-quantum-risk/" hreflang="en" lang="en">English</a>
+    <a href="/zh/ethereum-quantum-risk/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+    <a href="/zh-hant/ethereum-quantum-risk/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+    <a href="/ja/ethereum-quantum-risk/" hreflang="ja" lang="ja">日本語</a>
+    <a href="/ko/ethereum-quantum-risk/" hreflang="ko" lang="ko">한국어</a>
+    <strong aria-current="page">Русский</strong>
+    <a href="/es/ethereum-quantum-risk/" hreflang="es" lang="es">Español</a>
+  </nav>
+</footer>
+
+<script type="module" src="../../assets/js/app.js"></script>
+<script type="module" src="../../assets/js/plea.js"></script>
+</body>
+</html>

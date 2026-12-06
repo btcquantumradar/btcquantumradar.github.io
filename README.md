@@ -57,7 +57,9 @@ Each locale is a directory with its own static page, cross-linked with `hreflang
 /es/index.html         es
 ```
 
-Strings live in `i18n/*.json`. The build fails if any locale is missing a key or has an extra one, so translations cannot silently drift.
+Each locale also has `ethereum-quantum-risk/`, `solana-quantum-risk/` and `taproot-quantum-risk/` beneath its home URL. The three landing pages share the checker; their titles, explanations and hints live in `content/topics.json`. Switching languages stays on the same topic.
+
+Shared strings live in `i18n/*.json`. The build fails if any locale is missing a key or has an extra one, so translations cannot silently drift.
 
 Runtime-only strings (the notes produced by the check engine) live in `assets/js/core/notes.js` and are keyed by a `code` the engine returns — the engine never emits prose.
 
@@ -93,9 +95,9 @@ npm run build
 ## Development
 
 ```bash
-npm run build      # regenerate all 7 pages + the dashboard
+npm run build      # regenerate all 28 localized pages and their snapshots
 npm run check      # fail if any page is stale (used in CI)
-npm test           # 53 tests, fully offline
+npm test           # run the offline JavaScript tests
 npm run serve      # http://localhost:8080
 ```
 
@@ -174,7 +176,7 @@ test/engine.test.mjs          engine tests with a stubbed fetch
 ### SEO
 
 - Every page is static HTML; only check results are rendered at runtime.
-- Reciprocal `hreflang` on all seven pages plus `x-default`, mirrored in `sitemap.xml`.
+- Reciprocal `hreflang` across the seven translations of each route, plus a route-specific English `x-default`, mirrored in `sitemap.xml`.
 - Regenerate only the seven Open Graph / Twitter PNGs with `python3 scripts/generate-og.py` after changing `brand`, `hero.tagline` or `assets/logo.svg` (macOS font and dependency setup at the top of the script). Check them with `node --test test/og.test.mjs`; neither command builds pages.
 - Localized Open Graph / Twitter cards. Each page describes the shared `WebApplication`, its own `WebPage`, and the FAQ actually shown on the page. The translated homepages are peers, not a breadcrumb hierarchy.
 - On a substantive content or feature change, bump `contentModified` in each affected `i18n/*.json` (all seven for a shared change). The newer of this date and the displayed dashboard snapshot supplies both `WebPage.dateModified` and sitemap `lastmod`. A routine rebuild does not advance either date.

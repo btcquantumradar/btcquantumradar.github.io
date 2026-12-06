@@ -65,21 +65,21 @@ export const DICT = {
       "action": "새로 생성한 키로 P2WSH multisig로 이전하세요."
     },
     "p2pkh": {
-      "name": "P2PKH",
+      "name": "P2PKH (1...)",
       "full": "공개키 해시 지급",
       "headline": "해시로 보호됩니다 — 첫 지출까지만",
       "why": "주소는 키의 HASH160입니다. 사용되지 않은 동안에는 키가 숨겨져 있습니다. 이 주소가 한 번이라도 지출하는 순간 키는 scriptSig에 영구히 남고, 이후 이 주소로 보내는 모든 코인은 그 보호를 잃습니다.",
       "action": "이 주소로는 더 이상 받지 마세요. 잔액을 한 번도 쓰지 않은 주소로 옮기세요."
     },
     "p2wpkh": {
-      "name": "P2WPKH",
+      "name": "P2WPKH (bc1q...)",
       "full": "witness 공개키 해시 지급",
       "headline": "보호 방식은 같지만, 키는 witness를 통해 새어 나갑니다",
       "why": "보호 수준은 P2PKH와 같습니다. 다만 지출할 때 키가 scriptSig 대신 witness 필드에 나타납니다. 이 주소를 한 번이라도 재사용했다면 키는 이미 공개된 것으로 보세요.",
       "action": "재사용을 그만두세요. 새 결제는 새 P2WPKH 주소로 받는 것이 단일 서명에 맞는 선택입니다."
     },
     "p2sh": {
-      "name": "P2SH",
+      "name": "P2SH (3...)",
       "full": "스크립트 해시 지급",
       "headline": "지출하면 redeem script가 드러납니다",
       "why": "지출 한 번이면 redeem script 전체가 공개되고, 그 안의 공개키도 함께 드러납니다. multisig와 단일 키 CHECKSIG 스크립트는 키가 새지만, 순수 타임락이나 순수 해시락 스크립트는 그렇지 않을 수 있습니다. 다만 오늘날에는 드뭅니다.",
@@ -93,7 +93,7 @@ export const DICT = {
       "action": "새로 만든 P2WSH 스크립트로 이전하고, 구성 키를 모두 교체하세요."
     },
     "p2tr": {
-      "name": "P2TR",
+      "name": "P2TR (bc1p...)",
       "full": "Taproot 지급",
       "headline": "주소 자체가 공개키입니다",
       "why": "BIP-341은 조정된(tweaked) 32바이트 x-only 공개키를 그대로 주소로 씁니다. 해시 계층이 없으므로 지출도 트랜잭션도 없이 주소만으로 키를 복원할 수 있습니다.",

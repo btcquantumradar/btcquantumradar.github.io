@@ -1,0 +1,191 @@
+{
+  "en": {
+    "linksTitle": "Public key exposure by address type",
+    "ethereum": {
+      "title": "Ethereum public key exposure checker",
+      "description": "Check whether an Ethereum account shows signs of a public signature and learn why receiving ETH alone does not reveal the signing key.",
+      "h1": "Has my Ethereum public key been revealed?",
+      "hint": "Enter your public 0x address. Put eth: before it to specify Ethereum rather than BNB Smart Chain.",
+      "explanation": "An Ethereum wallet address contains a hash of the public key, not the key itself. Receiving ETH does not reveal that key, but anyone can recover it from a signed outgoing transaction. The checker uses the account nonce as evidence of signing activity. A zero nonce cannot rule out a signature shared off-chain, and a contract address is not itself a signer.",
+      "link": "Check an Ethereum account"
+    },
+    "solana": {
+      "title": "Solana wallet and token account exposure checker",
+      "description": "Find out whether a Solana address is a signing key and whose key matters when you check an SPL token account.",
+      "h1": "Which key controls my Solana account?",
+      "hint": "Enter a public Solana wallet or token account address in Base58. Use sol: before the address to specify Solana.",
+      "explanation": "For an ordinary Solana wallet, the address is the Ed25519 public key. It is visible even if the wallet has never signed a transaction. A program-derived address lies off the curve and has no matching private key. For an SPL token account, the checker looks at the owner recorded in the account data: that owner may be a signing wallet even when the token account itself is off the curve.",
+      "link": "Check a Solana wallet or token account"
+    },
+    "taproot": {
+      "title": "Bitcoin Taproot public key exposure checker",
+      "description": "Check a Bitcoin Taproot address and see why its output key is visible before the first spend.",
+      "h1": "What does my Taproot address reveal?",
+      "hint": "Enter a Bitcoin mainnet Taproot address beginning with bc1p. You can put btc: before the address.",
+      "explanation": "A Taproot (P2TR) address encodes the output public key rather than a hash of it. When someone pays the address, that key appears in the Bitcoin output; no spending transaction is needed to reveal it. The visible key is the tweaked output key, not the wallet’s private key. Its visibility alone does not mean someone can spend the funds today.",
+      "link": "Check a Bitcoin Taproot address"
+    }
+  },
+  "zh-Hans": {
+    "linksTitle": "不同地址的公钥何时可见？",
+    "ethereum": {
+      "title": "以太坊账户公钥暴露检查",
+      "description": "查看以太坊账户是否有公开签名的迹象，了解为什么只接收 ETH 不会暴露公钥。",
+      "h1": "我的以太坊公钥已经公开了吗？",
+      "hint": "输入以 0x 开头的公开地址。在地址前加上 eth: 可指定查询以太坊，而不是 BNB 智能链。",
+      "explanation": "以太坊钱包地址取自公钥的哈希值，不是公钥本身。收款不需要签名，但钱包一旦签名并发出交易，任何人都可以从这笔交易恢复公钥。检查器用账户的 nonce 判断是否有签名活动。即使 nonce 为零，也不能排除有人在链下见过签名。合约地址本身不是签名者。",
+      "link": "检查以太坊账户"
+    },
+    "solana": {
+      "title": "Solana 钱包与代币账户公钥检查",
+      "description": "区分 Solana 钱包地址和程序派生地址，了解检查 SPL 代币账户时要看谁的公钥。",
+      "h1": "哪个公钥控制着我的 Solana 账户？",
+      "hint": "输入 Base58 格式的 Solana 钱包地址或代币账户地址。可在地址前加上 sol: 指定网络。",
+      "explanation": "普通 Solana 钱包的地址就是 Ed25519 公钥，即使从未发过交易，知道地址的人也知道公钥。程序派生地址不在曲线上，没有对应的私钥。对于 SPL 代币账户，检查器会查看账户数据中记录的所有者：代币账户本身即使不在曲线上，控制它的仍可能是一个能签名的钱包。",
+      "link": "检查 Solana 钱包或代币账户"
+    },
+    "taproot": {
+      "title": "比特币 Taproot 地址公钥暴露检查",
+      "description": "检查比特币 Taproot 地址，了解为什么不用等到支出时就能看到输出公钥。",
+      "h1": "我的 Taproot 地址公开了什么？",
+      "hint": "输入以 bc1p 开头的比特币主网 Taproot 地址。可在地址前加上 btc:。",
+      "explanation": "Taproot（P2TR）地址编码的是输出公钥，而不是公钥的哈希值。有人向该地址付款时，输出公钥就会出现在比特币交易输出中，无需等收款人花掉这笔钱。公开的是经过调整的输出公钥，不是钱包私钥；公钥可见并不意味着别人现在就能动用资金。",
+      "link": "检查比特币 Taproot 地址"
+    }
+  },
+  "zh-Hant": {
+    "linksTitle": "各類地址何時會公開金鑰？",
+    "ethereum": {
+      "title": "以太坊帳戶公鑰曝露檢查",
+      "description": "查看以太坊帳戶是否有公開簽章的跡象，了解為什麼單純收到 ETH 不會曝露公鑰。",
+      "h1": "我的以太坊公鑰已經公開了嗎？",
+      "hint": "輸入以 0x 開頭的公開地址。在地址前加上 eth: 可指定查詢以太坊，而非 BNB 智慧鏈。",
+      "explanation": "以太坊錢包地址取自公鑰的雜湊值，不是公鑰本身。收款不必簽章，但只要錢包簽署並送出交易，任何人都能從該筆交易還原公鑰。檢查工具會依帳戶的 nonce 判斷是否有簽署紀錄。即使 nonce 為零，仍無法排除簽章曾在鏈下公開的可能。合約地址本身並非簽署者。",
+      "link": "檢查以太坊帳戶"
+    },
+    "solana": {
+      "title": "Solana 錢包與代幣帳戶公鑰檢查",
+      "description": "分辨 Solana 錢包地址與程式衍生地址，了解檢查 SPL 代幣帳戶時該看誰的公鑰。",
+      "h1": "哪個公鑰控制我的 Solana 帳戶？",
+      "hint": "輸入 Base58 格式的 Solana 錢包地址或代幣帳戶地址。可在地址前加上 sol: 指定網路。",
+      "explanation": "一般 Solana 錢包的地址就是 Ed25519 公鑰，即使從未簽署交易，知道地址的人也知道公鑰。程式衍生地址不在曲線上，沒有對應的私鑰。檢查 SPL 代幣帳戶時，工具會查看帳戶資料中記載的擁有者：即使代幣帳戶本身不在曲線上，控制它的仍可能是能簽署交易的錢包。",
+      "link": "檢查 Solana 錢包或代幣帳戶"
+    },
+    "taproot": {
+      "title": "比特幣 Taproot 地址公鑰曝露檢查",
+      "description": "檢查比特幣 Taproot 地址，了解為什麼不必等到花費時就能看見輸出公鑰。",
+      "h1": "我的 Taproot 地址公開了什麼？",
+      "hint": "輸入以 bc1p 開頭的比特幣主網 Taproot 地址。可在地址前加上 btc:。",
+      "explanation": "Taproot（P2TR）地址編碼的是輸出公鑰，而不是公鑰的雜湊值。有人付款到這個地址時，輸出公鑰就會出現在比特幣交易輸出中，不必等收款人花掉這筆錢。公開的是經過調整的輸出公鑰，不是錢包私鑰；看得見公鑰，不代表別人現在就能動用資金。",
+      "link": "檢查比特幣 Taproot 地址"
+    }
+  },
+  "ja": {
+    "linksTitle": "アドレスの種類と公開鍵の見え方",
+    "ethereum": {
+      "title": "イーサリアムの公開鍵露出チェッカー",
+      "description": "イーサリアムのアカウントに署名の痕跡があるかを調べます。ETH の受け取りだけでは公開鍵がわからない理由も解説します。",
+      "h1": "自分のイーサリアムの公開鍵は知られている？",
+      "hint": "0x で始まる公開アドレスを入力してください。先頭に eth: を付けると、BNB Smart Chain ではなくイーサリアムを指定できます。",
+      "explanation": "イーサリアムのウォレットアドレスは公開鍵のハッシュから作られます。受け取りに署名は不要ですが、自分で署名してトランザクションを送ると、その署名から誰でも公開鍵を復元できます。このツールはアカウントの nonce を署名履歴の手がかりにします。nonce がゼロでも、チェーン外で署名が公開された可能性は残ります。コントラクトのアドレス自体は署名者ではありません。",
+      "link": "イーサリアムのアカウントを調べる"
+    },
+    "solana": {
+      "title": "Solana ウォレットとトークン口座の公開鍵チェック",
+      "description": "Solana のウォレットとプログラム派生アドレスの違い、SPL トークン口座で確認すべき鍵を説明します。",
+      "h1": "自分の Solana アカウントを管理する鍵は？",
+      "hint": "Solana のウォレットまたはトークン口座の公開アドレスを Base58 形式で入力してください。先頭に sol: を付けてネットワークを指定できます。",
+      "explanation": "通常の Solana ウォレットでは、アドレスがそのまま Ed25519 公開鍵です。一度も署名していなくても、アドレスを知れば公開鍵がわかります。一方、プログラム派生アドレスは曲線上になく、対応する秘密鍵はありません。SPL トークン口座の場合、ツールは口座データに記録された所有者を調べます。口座のアドレスが曲線上になくても、所有者は署名できるウォレットかもしれません。",
+      "link": "Solana のウォレットやトークン口座を調べる"
+    },
+    "taproot": {
+      "title": "ビットコイン Taproot アドレスの公開鍵チェック",
+      "description": "Taproot の出力公開鍵が、受け取ったビットコインを使う前から見える理由を確認できます。",
+      "h1": "Taproot アドレスから何がわかる？",
+      "hint": "bc1p で始まるビットコインのメインネット用 Taproot アドレスを入力してください。先頭に btc: を付けることもできます。",
+      "explanation": "Taproot（P2TR）アドレスに含まれるのは、出力公開鍵のハッシュではなく出力公開鍵そのものです。そのアドレスへの支払いがあると、受取人がまだビットコインを使っていなくても、トランザクションの出力に鍵が記録されます。見えているのは調整済みの出力公開鍵で、ウォレットの秘密鍵ではありません。それだけで今すぐ他人が資金を使えるわけではありません。",
+      "link": "ビットコインの Taproot アドレスを調べる"
+    }
+  },
+  "ko": {
+    "linksTitle": "주소 유형별 공개키 노출 확인",
+    "ethereum": {
+      "title": "이더리움 계정 공개키 노출 검사",
+      "description": "이더리움 계정에 공개된 서명의 흔적이 있는지 확인하고 ETH를 받는 것만으로는 공개키가 드러나지 않는 이유를 알아보세요.",
+      "h1": "내 이더리움 공개키가 드러났을까?",
+      "hint": "0x로 시작하는 공개 주소를 입력하세요. 주소 앞에 eth:를 붙이면 BNB 스마트 체인이 아닌 이더리움을 지정할 수 있습니다.",
+      "explanation": "이더리움 지갑 주소는 공개키 자체가 아니라 공개키의 해시에서 나옵니다. ETH를 받을 때는 서명이 필요 없지만, 지갑에서 트랜잭션에 서명해 전송하면 누구나 그 서명으로 공개키를 복원할 수 있습니다. 검사기는 계정의 논스(nonce)를 서명 활동의 단서로 씁니다. 논스가 0이어도 체인 밖에서 서명을 공유했을 가능성은 남습니다. 컨트랙트 주소 자체는 서명자가 아닙니다.",
+      "link": "이더리움 계정 확인하기"
+    },
+    "solana": {
+      "title": "솔라나 지갑 및 토큰 계정 공개키 검사",
+      "description": "솔라나 지갑과 프로그램 파생 주소의 차이를 살펴보고 SPL 토큰 계정에서 누구의 키를 확인해야 하는지 알아보세요.",
+      "h1": "내 솔라나 계정을 제어하는 키는 무엇일까?",
+      "hint": "솔라나 지갑이나 토큰 계정의 공개 주소를 Base58 형식으로 입력하세요. 주소 앞에 sol:을 붙여 네트워크를 지정할 수 있습니다.",
+      "explanation": "일반 솔라나 지갑은 주소 자체가 Ed25519 공개키이므로 거래에 서명한 적이 없어도 주소를 알면 공개키를 알 수 있습니다. 반면 프로그램 파생 주소는 곡선 밖에 있어 대응하는 개인키가 없습니다. SPL 토큰 계정을 입력하면 검사기는 계정 데이터에 기록된 소유자를 확인합니다. 토큰 계정 주소가 곡선 밖에 있더라도 그 소유자는 서명이 가능한 지갑일 수 있습니다.",
+      "link": "솔라나 지갑이나 토큰 계정 확인하기"
+    },
+    "taproot": {
+      "title": "비트코인 탭루트 주소 공개키 노출 검사",
+      "description": "탭루트 주소로 받은 비트코인을 아직 쓰지 않았는데도 출력 공개키가 보이는 이유를 알아보세요.",
+      "h1": "내 탭루트 주소에는 어떤 정보가 담겨 있을까?",
+      "hint": "bc1p로 시작하는 비트코인 메인넷 탭루트 주소를 입력하세요. 주소 앞에 btc:를 붙여도 됩니다.",
+      "explanation": "탭루트(P2TR) 주소에는 출력 공개키의 해시가 아니라 출력 공개키 자체가 들어 있습니다. 이 주소로 비트코인을 보내면 수신자가 아직 돈을 쓰지 않았더라도 거래 출력에 공개키가 기록됩니다. 이때 보이는 것은 조정된 출력 공개키이지 지갑의 개인키가 아닙니다. 공개키가 보인다는 사실만으로 지금 다른 사람이 자금을 쓸 수 있는 것은 아닙니다.",
+      "link": "비트코인 탭루트 주소 확인하기"
+    }
+  },
+  "ru": {
+    "linksTitle": "Когда виден открытый ключ",
+    "ethereum": {
+      "title": "Проверка открытого ключа аккаунта Ethereum",
+      "description": "Узнайте, есть ли признаки публикации подписи аккаунта Ethereum и почему получение ETH само по себе не раскрывает открытый ключ.",
+      "h1": "Раскрыт ли открытый ключ моего аккаунта Ethereum?",
+      "hint": "Введите публичный адрес, начинающийся с 0x. Чтобы выбрать Ethereum, а не BNB Smart Chain, добавьте перед адресом eth:.",
+      "explanation": "Адрес кошелька Ethereum получают из хеша открытого ключа. Для получения ETH подпись не нужна, но из подписанной исходящей транзакции любой может восстановить открытый ключ отправителя. Сервис использует счётчик аккаунта (nonce) как признак того, что аккаунт что-то подписывал. Нулевой счётчик не исключает публикации подписи вне блокчейна. Адрес контракта сам по себе не подписывает транзакции.",
+      "link": "Проверить аккаунт Ethereum"
+    },
+    "solana": {
+      "title": "Проверка открытого ключа кошелька или токен-счёта Solana",
+      "description": "Чем адрес кошелька Solana отличается от программного адреса и чей ключ имеет значение для счёта токенов SPL?",
+      "h1": "Какой ключ управляет моим аккаунтом Solana?",
+      "hint": "Введите публичный адрес кошелька Solana или счёта токенов в формате Base58. Перед адресом можно добавить sol:, чтобы указать сеть.",
+      "explanation": "Адрес обычного кошелька Solana — это и есть открытый ключ Ed25519. Он виден, даже если кошелёк ни разу не подписывал транзакцию. Программный адрес (PDA) лежит вне кривой и не имеет соответствующего закрытого ключа. Для счёта токенов SPL сервис проверяет владельца, указанного в данных счёта: даже если адрес самого счёта лежит вне кривой, токенами может управлять обычный кошелёк.",
+      "link": "Проверить кошелёк или счёт токенов Solana"
+    },
+    "taproot": {
+      "title": "Проверка открытого ключа биткоин-адреса Taproot",
+      "description": "Узнайте, почему открытый ключ выхода Taproot виден ещё до того, как получатель потратит биткоины.",
+      "h1": "Что раскрывает мой адрес Taproot?",
+      "hint": "Введите адрес Taproot основной сети Биткоина, начинающийся с bc1p. Перед адресом можно добавить btc:.",
+      "explanation": "Адрес Taproot (P2TR) кодирует открытый ключ выхода, а не его хеш. Как только на адрес поступают биткоины, этот ключ виден в выходе транзакции: ждать, пока получатель потратит средства, не нужно. В блокчейн попадает модифицированный открытый ключ выхода, а не закрытый ключ кошелька. Видимость открытого ключа сама по себе не означает, что кто-то уже может потратить средства.",
+      "link": "Проверить биткоин-адрес Taproot"
+    }
+  },
+  "es": {
+    "linksTitle": "Cuándo se revela la clave pública",
+    "ethereum": {
+      "title": "Comprobador de exposición de claves públicas en Ethereum",
+      "description": "Comprueba si una cuenta de Ethereum muestra indicios de haber firmado y descubre por qué recibir ETH no basta para revelar su clave pública.",
+      "h1": "¿Se ha revelado la clave pública de mi cuenta de Ethereum?",
+      "hint": "Introduce tu dirección pública que empieza por 0x. Añade eth: delante de la dirección para indicar Ethereum en lugar de BNB Smart Chain.",
+      "explanation": "La dirección de una cartera de Ethereum se obtiene del hash de la clave pública. Recibir ETH no requiere una firma, pero si firmas y envías una transacción, cualquiera puede recuperar tu clave pública a partir de ella. El comprobador utiliza el contador de la cuenta (nonce) como indicio de que se ha firmado. Un valor de cero no descarta que se haya compartido una firma fuera de la cadena. La dirección de un contrato no es en sí misma un firmante.",
+      "link": "Comprobar una cuenta de Ethereum"
+    },
+    "solana": {
+      "title": "Comprobador de claves de carteras y cuentas de tokens de Solana",
+      "description": "Distingue una dirección de cartera de una dirección derivada de un programa y descubre qué clave importa en una cuenta de tokens SPL.",
+      "h1": "¿Qué clave controla mi cuenta de Solana?",
+      "hint": "Introduce la dirección pública de una cartera o cuenta de tokens de Solana en formato Base58. Puedes añadir sol: delante para indicar la red.",
+      "explanation": "En una cartera ordinaria de Solana, la dirección es la propia clave pública Ed25519, incluso si la cartera nunca ha firmado una transacción. Una dirección derivada de un programa queda fuera de la curva y no tiene una clave privada correspondiente. Si introduces una cuenta de tokens SPL, el comprobador consulta el propietario registrado en sus datos: aunque la dirección de la cuenta quede fuera de la curva, el propietario puede ser una cartera capaz de firmar.",
+      "link": "Comprobar una cartera o cuenta de tokens de Solana"
+    },
+    "taproot": {
+      "title": "Comprobador de exposición de claves Taproot de Bitcoin",
+      "description": "Comprueba una dirección Taproot de Bitcoin y descubre por qué la clave de salida es visible antes de que se gasten los fondos.",
+      "h1": "¿Qué revela mi dirección Taproot?",
+      "hint": "Introduce una dirección Taproot de la red principal de Bitcoin que empiece por bc1p. Puedes añadir btc: delante de la dirección.",
+      "explanation": "Una dirección Taproot (P2TR) codifica la clave pública de salida, no su hash. Cuando alguien paga a esa dirección, la clave aparece en la salida de la transacción sin que el destinatario tenga que gastar los fondos. Lo que se ve es la clave pública de salida ya ajustada, no la clave privada de la cartera. Que sea visible no significa que otra persona pueda gastar hoy esos fondos.",
+      "link": "Comprobar una dirección Taproot de Bitcoin"
+    }
+  }
+}

@@ -65,21 +65,21 @@ export const DICT = {
       "action": "Migrate to P2WSH multisig using freshly generated keys."
     },
     "p2pkh": {
-      "name": "P2PKH",
+      "name": "P2PKH (1...)",
       "full": "Pay-to-Public-Key-Hash",
       "headline": "Hash-protected — but only until the first spend",
       "why": "The address is HASH160 of the key. While unspent, the key stays hidden. The moment this address spends once, the key is permanently in the scriptSig, and every coin sent to it afterwards loses that protection.",
       "action": "Stop receiving here. Sweep the balance to an address that has never been used."
     },
     "p2wpkh": {
-      "name": "P2WPKH",
+      "name": "P2WPKH (bc1q...)",
       "full": "Pay-to-Witness-Public-Key-Hash",
       "headline": "Same hash protection, key leaks via the witness",
       "why": "Identical protection to P2PKH, except the key appears in the witness field instead of the scriptSig when spent. If the address has ever been reused, treat the key as public.",
       "action": "Stop reusing it. New payments should go to a fresh P2WPKH address — the right choice for single-sig."
     },
     "p2sh": {
-      "name": "P2SH",
+      "name": "P2SH (3...)",
       "full": "Pay-to-Script-Hash",
       "headline": "Spending reveals the redeem script",
       "why": "A spend reveals the whole redeem script, including any public keys inside it. Multisig and single-key CHECKSIG scripts leak; pure timelock or pure hashlock scripts may not, but those are rare today.",
@@ -93,7 +93,7 @@ export const DICT = {
       "action": "Migrate to a freshly built P2WSH script and rotate every constituent key."
     },
     "p2tr": {
-      "name": "P2TR",
+      "name": "P2TR (bc1p...)",
       "full": "Pay-to-Taproot",
       "headline": "The address is the public key",
       "why": "BIP-341 uses the tweaked 32-byte x-only public key itself as the address. There is no hash layer, so the key can be reconstructed from the address alone — no spend and no transaction required.",

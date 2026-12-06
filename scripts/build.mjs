@@ -19,6 +19,13 @@ import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const I18N_DIR = join(ROOT, 'i18n');
 const TEMPLATE = join(ROOT, 'template.html');
+const TOPIC_EXAMPLES = {
+  ethereum: 'eth:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045',
+  solana: 'sol:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
+  taproot: 'btc:bc1pn7dxdhk8sts6kva90usdy3lhlsukarlt7hk4qqnqpmvzmj3ykt7qgfqxc6',
+};
+const TOPICS = Object.keys(TOPIC_EXAMPLES);
+const topicPath = (locale, key) => `${locale.homePath}${key}-quantum-risk/`;
 
 const SITE = 'https://btcquantumradar.com';
 const SOURCE = 'https://chainquery.com/reports/data/quantum_exposure.json';
@@ -104,6 +111,9 @@ function dashBlock(s, t) {
   const n = (value, options = {}) => new Intl.NumberFormat(t.htmlLang, options).format(value);
   const dollars = (value, compact = false) => n(value, { style: 'currency', currency: 'USD',
     ...(compact ? { notation: 'compact', maximumFractionDigits: 1 } : { maximumFractionDigits: 2 }) });
+  const btc = n(Math.round(s.total));
+  const share = n(s.share / 100, {style:'percent', maximumFractionDigits:1});
+  const citation = d.citation.replace('{btc}', btc).replace('{share}', share).replace('{date}', s.asOf).replace('{site}', SITE);
   const groups = { always_kind: 0, reuse_kind: 0, other_kind: 0 };
   for (const row of s.series) {
     const reason = row.label.split(' · ')[0];
@@ -130,7 +140,8 @@ function dashBlock(s, t) {
       </div>
       <div class="stats">${card(d.btc_count, n(Math.round(s.total)) + ' BTC')}${card(d.pct, n(s.share / 100, {style:'percent', maximumFractionDigits:1}))}${card(d.address_count, n(addressSnapshot.count), `<a href="https://chainquery.com/reports/quantum-exposure">${esc(d.snapshot)} ${addressSnapshot.date}</a>`)}</div>
       <div class="composition"><p class="eyebrow">${esc(d.composition)}</p><ul class="reason-list">${legend}</ul></div>
-      <p class="fine">${esc(t.dash.source)}</p>
+      <p class="fine">${esc(d.source)} <button type="button" class="copy-btn" data-citation data-copied="${esc(d.copied)}" hidden>${esc(d.copy_citation)}</button> <span role="status" data-copy-status></span></p>
+      <p class="fine" data-citation-text tabindex="-1" hidden>${esc(citation)}</p>
     </div>`;
 }
 
@@ -220,15 +231,15 @@ function exposureFigure(t, caption) {
   }).join('')}</tbody></table></figure>`;
 }
 
-function pageSchema(t, series) {
+function pageSchema(t, modified) {
   const url = `${SITE}/${t.path}`;
   const appId = `${SITE}/#app`;
   const graph = [
     { '@type': 'WebPage', '@id': url + '#page', url, name: t.meta.title,
-      description: t.meta.description, inLanguage: t.htmlLang, dateModified: pageModified(t, series.asOf),
+      description: t.meta.description, inLanguage: t.htmlLang, dateModified: modified,
       mainEntity: { '@id': appId }, hasPart: { '@id': url + '#faq' } },
-    { '@type': 'WebApplication', '@id': appId, name: 'BTC Quantum Radar', url: SITE + '/',
-      applicationCategory: 'SecurityApplication', operatingSystem: 'Web',
+    { '@type': ['SoftwareApplication', 'WebApplication'], '@id': appId, name: 'BTC Quantum Radar', url: SITE + '/',
+      applicationCategory: 'SecurityApplication', operatingSystem: 'Any', isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', '@id': url + '#faq', inLanguage: t.htmlLang, name: t.faq.title,
       mainEntity: t.faq.items.map(({ q, a }) => ({ '@type': 'Question', name: q,
@@ -237,26 +248,32 @@ function pageSchema(t, series) {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
 }
 
-function renderPage(tpl, t, locales, series) {
-  const root = t.path ? '../'.repeat(t.path.split('/').filter(Boolean).length) : '';
+function topicLinks(t) {
+  return `<nav class="topic-links foot-lang" aria-labelledby="topic-links-title"><strong id="topic-links-title">${esc(t.topics.linksTitle)}</strong>
+${TOPICS.map(key => `<a href="/${topicPath(t, key)}"${key === t.topic ? ' aria-current="page"' : ''}>${esc(t.topics[key].link)}</a>`).join('\n')}
+  </nav>`;
+}
 
-  const vars = {
-    htmlLang: t.htmlLang,
-    path: t.path,
-    root,
-    'site.base': SITE + '/',
-    hreflang: hreflangBlock(locales),
-    HEADER: resolve(HEADER_TPL, t, { langmenu: langMenu(locales, t), root }),
-    FOOTER: resolve(FOOTER_TPL, t, { footerlang: footerLang(locales, t) }),
-    SCHEMA: pageSchema(t, series),
+function renderPage(tpl, t, locales, series) {
+  const root = '../'.repeat(t.path.split('/').filter(Boolean).length);
+  const copy = t.topic && t.topics[t.topic];
+  return resolve(tpl, t, {
     FAQ: t.faq.items.map(({ q, a, exposureChart }) => `<details><summary>${esc(q)}</summary>${answerHTML(a)}${exposureChart ? exposureFigure(t, exposureChart) : ''}</details>`).join('\n'),
     typetable: typeTable(t),
     bullets: t.method.bullets.map((b) => `      <li>${b}</li>`).join('\n'),
     todo: t.method.todo.map((b) => `      <li>${b}</li>`).join('\n'),
     DASH: dashBlock(series, t),
-  };
-
-  return resolve(tpl, t, vars);
+    root, 'site.base': SITE + '/',
+    'meta.title': esc(t.meta.title), 'meta.description': esc(t.meta.description),
+    heading: esc(copy ? copy.h1 : t.brand),
+    inputHint: esc(copy ? copy.hint : t.tool.hint),
+    hreflang: hreflangBlock(locales),
+    HEADER: resolve(HEADER_TPL, t, { langmenu: langMenu(locales, t), home: '/' + t.homePath, root }),
+    FOOTER: resolve(FOOTER_TPL, t, { footerlang: footerLang(locales, t), TOPIC_LINKS: topicLinks(t) }),
+    SCHEMA: pageSchema(t, pageModified(t, series.asOf)),
+    TOPIC_EXPLANATION: copy ? `<p class="section-sub">${esc(copy.explanation)}</p>` : '',
+    inputPlaceholder: esc(TOPIC_EXAMPLES[t.topic] || t.tool.placeholder),
+  });
 }
 
 /** Replaces `{{key}}` with a runtime variable first, then a locale string. */
@@ -282,8 +299,8 @@ function render404(tpl, locales) {
     htmlLang: en.htmlLang,
     root: '/',
     'site.base': SITE + '/',
-    HEADER: resolve(HEADER_TPL, en, { langmenu: langMenu(locales, en), root: '/' }),
-    FOOTER: resolve(FOOTER_TPL, en, { footerlang: footerLang(locales, en) }),
+    HEADER: resolve(HEADER_TPL, en, { langmenu: langMenu(locales, en), home: '/', root: '/' }),
+    FOOTER: resolve(FOOTER_TPL, en, { footerlang: footerLang(locales, en), TOPIC_LINKS: '' }),
     MAP: JSON.stringify(map),
   };
 
@@ -294,10 +311,10 @@ function render404(tpl, locales) {
  * Sitemap
  * ------------------------------------------------------------------ */
 
-function sitemapXml(locales, asOf) {
+function sitemapEntries(locales, asOf) {
   const en = locales.find((l) => l.lang === 'en') || locales[0];
 
-  const alternates = (current) =>
+  const alternates =
     locales
       .map(
         (o) =>
@@ -306,11 +323,11 @@ function sitemapXml(locales, asOf) {
       .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/${en.path}"/>`)
       .join('\n');
 
-  const urls = locales
+  return locales
     .map(
       (l) => `  <url>
     <loc>${SITE}/${l.path}</loc>
-${alternates(l)}
+${alternates}
     <lastmod>${pageModified(l, asOf)}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>${l.lang === en.lang ? '1.0' : '0.8'}</priority>
@@ -318,6 +335,10 @@ ${alternates(l)}
     )
     .join('\n');
 
+}
+
+function sitemapXml(groups, asOf) {
+  const urls = groups.map(group => sitemapEntries(group, asOf)).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -340,7 +361,7 @@ const robotsTxt = () => `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml
  * Deliberately English-only: it describes the site to a model, and the seven
  * human pages are already listed with their own descriptions.
  */
-function llmsTxt(locales, s) {
+function llmsTxt(locales, s, topicGroups) {
   const pages = locales
     .map((l) => `- [${l.name}](${SITE}/${l.path}): ${l.meta.description}`)
     .join('\n');
@@ -399,6 +420,10 @@ answers one question — where is the public key right now.
 ## Pages
 
 ${pages}
+
+## Topic checkers
+
+${topicGroups.flatMap(group => group.map(t => `- [${t.topics[t.topic].link}](${SITE}/${t.path}) (${t.name})`)).join('\n')}
 
 ## Data sources
 
@@ -465,14 +490,24 @@ async function main() {
   FOOTER_TPL = (await readFile(join(PARTIALS, 'footer.html'), 'utf8')).trimEnd();
   const series = await loadSeries();
 
-  const expected = locales.map((t) => ({
+  const topics = JSON.parse(await readFile(join(ROOT, 'content/topics.json'), 'utf8'));
+  const homes = locales.map(l => ({ ...l, homePath: l.path, topics: topics[l.lang] }));
+  const groups = [homes, ...TOPICS.map(topic => homes.map(l => {
+    const copy = l.topics?.[topic];
+    for (const field of ['title', 'description', 'h1', 'hint', 'explanation', 'link']) {
+      if (typeof copy?.[field] !== 'string' || !copy[field].trim()) throw new Error(`Missing ${l.lang}.${topic}.${field}`);
+    }
+    if (!l.topics.linksTitle?.trim()) throw new Error(`Missing ${l.lang}.linksTitle`);
+    return { ...l, topic, path: topicPath(l, topic), meta: { title: copy.title, description: copy.description } };
+  }))];
+  const expected = groups.flatMap(group => group.map(t => ({
     file: join(ROOT, t.path, 'index.html'),
     label: `${t.path || './'}index.html`,
-    html: renderPage(tpl, t, locales, series),
-  }));
-  expected.push({ file: join(ROOT, 'sitemap.xml'), label: 'sitemap.xml', html: sitemapXml(locales, series.asOf) });
+    html: renderPage(tpl, t, group, series),
+  })));
+  expected.push({ file: join(ROOT, 'sitemap.xml'), label: 'sitemap.xml', html: sitemapXml(groups, series.asOf) });
   expected.push({ file: join(ROOT, 'robots.txt'), label: 'robots.txt', html: robotsTxt() });
-  expected.push({ file: join(ROOT, 'llms.txt'), label: 'llms.txt', html: llmsTxt(locales, series) });
+  expected.push({ file: join(ROOT, 'llms.txt'), label: 'llms.txt', html: llmsTxt(locales, series, groups.slice(1)) });
   expected.push({ file: join(ROOT, '404.html'), label: '404.html', html: render404(tpl404, locales) });
 
   let stale = 0;
@@ -512,11 +547,8 @@ async function main() {
     );
   }
 
-  await writeFile(join(ROOT, 'sitemap.xml'), sitemapXml(locales, series.asOf));
-  await writeFile(join(ROOT, 'robots.txt'), robotsTxt());
-
   console.log(
-    `built ${locales.length} pages · ${num(series.total, 0)} BTC (${series.share.toFixed(1)}%) as of ${series.asOf}`,
+    `built ${groups.flat().length} pages · ${num(series.total, 0)} BTC (${series.share.toFixed(1)}%) as of ${series.asOf}`,
   );
 }
 

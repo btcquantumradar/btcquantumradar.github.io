@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['template.html', 'i18n/**', 'scripts/build.mjs']
+    paths: ['template.html', '404.template.html', 'partials/**', 'i18n/**', 'content/topics.json', 'scripts/build.mjs']
 
 permissions:
   contents: write

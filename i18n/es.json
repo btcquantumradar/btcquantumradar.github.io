@@ -36,7 +36,7 @@
       {
         "q": "¿Qué pesa más: las monedas de los primeros mineros o las direcciones reutilizadas?",
         "exposureChart": "BTC expuestos por tipo de salida · 2026-10-11",
-        "a": "Hay dos formas de exposición. En la instantánea de octubre, la reutilización sumaba 5.172.596 BTC, frente a unos 1,93 millones expuestos desde el momento del depósito. La mayor categoría individual no era la de los primeros mineros, sino P2WPKH reutilizada.\n\n- P2PK: 1.714.876 BTC en 39.458 direcciones. El script publica la clave. Muchas salidas corresponden a recompensas antiguas de 2009–2010. El patrón «Patoshi», asociado en algunas estimaciones a cerca del 60 %, es una inferencia sobre la minería, no prueba de que Satoshi posea las claves.\n- P2TR (Taproot): 217.771 BTC en 5.080.376 direcciones. La propia salida contiene la clave pública ajustada. La multifirma sin encapsular también publica las claves de los firmantes, pero representa una fracción mínima.\n\nEn las categorías protegidas inicialmente por un hash, un gasto anterior puede haber revelado la clave o el script que la contiene. El saldo que sigue bajo esa misma clave queda expuesto:\n\n- P2WPKH: 2.081.021 BTC; usar SegWit nativo no evita los efectos de reutilizar la dirección.\n- P2SH: 1.193.585 BTC, principalmente SegWit anidado.\n- P2PKH: 1.187.424 BTC en direcciones tradicionales.\n- P2WSH: 710.566 BTC; esta categoría incluye carteras multifirma, por ejemplo de dos firmas entre tres."
+        "a": "Hay dos formas de exposición. En la instantánea de octubre, la reutilización sumaba 5.172.596 BTC, frente a unos 1,93 millones expuestos desde el momento del depósito. La mayor categoría individual no era la de los primeros mineros, sino P2WPKH reutilizada.\n\n- P2PK: 1.714.876 BTC en 39.458 direcciones. El script publica la clave. Muchas salidas corresponden a recompensas antiguas de 2009–2010. Según la estimación, cerca del 60 % encaja en el patrón Patoshi, que suele atribuirse a Satoshi Nakamoto. Es una inferencia sobre un minero de los primeros años, no una prueba de que una persona concreta posea las claves.\n- P2TR (Taproot): 217.771 BTC en 5.080.376 direcciones. La propia salida contiene la clave pública ajustada. La multifirma sin encapsular también publica las claves de los firmantes, pero representa una fracción mínima.\n\nEn las categorías protegidas inicialmente por un hash, un gasto anterior puede haber revelado la clave o el script que la contiene. El saldo que sigue bajo esa misma clave queda expuesto:\n\n- P2WPKH: 2.081.021 BTC; usar SegWit nativo no evita los efectos de reutilizar la dirección.\n- P2SH: 1.193.585 BTC, principalmente SegWit anidado.\n- P2PKH: 1.187.424 BTC en direcciones tradicionales.\n- P2WSH: 710.566 BTC; esta categoría incluye carteras multifirma, por ejemplo de dos firmas entre tres."
       },
       {
         "q": "¿Qué respalda la estimación de «más de un tercio»?",
@@ -61,6 +61,18 @@
       {
         "q": "¿Cómo consulto una dirección 0x en BNB Smart Chain?",
         "a": "Escribe bnb: delante de la dirección. Sin prefijo se consulta Ethereum. Una misma dirección puede tener actividad distinta en cada red."
+      },
+      {
+        "q": "¿Mi cartera Ledger, Trezor, MetaMask o Phantom es segura frente a la computación cuántica?",
+        "a": "Importan el tipo de dirección y lo que hayas firmado, no la marca. Ledger y Trezor ayudan a proteger las claves privadas frente al malware, pero no ocultan una clave pública ya visible. En Bitcoin, gastar desde una dirección P2WPKH revela la clave de los fondos que sigan usándola. Taproot muestra su clave de salida incluso antes del primer gasto. Una transacción saliente firmada con MetaMask en una red EVM revela la clave pública. En Solana, una dirección estándar de Phantom situada en la curva es la propia clave pública desde su creación."
+      },
+      {
+        "q": "¿Son vulnerables las direcciones de Ethereum y las cuentas EIP-7702 a los ordenadores cuánticos?",
+        "a": "La dirección de una cuenta externa (EOA) es keccak256(pubkey)[12:]: los últimos 20 bytes del hash de la clave pública. Recibir fondos no revela la clave. Una transacción saliente firmada sí la revela, incluso en otra red EVM si se usa la misma clave. También se puede recuperar la clave pública a partir de una firma personal_sign o EIP-712 publicada junto con el mensaje firmado. Un contrato no tiene clave privada propia, pero las claves de sus administradores pueden estar expuestas. Delegar mediante EIP-7702 no elimina la clave secp256k1 de la EOA: la propia firma de autorización publicada revela la clave pública."
+      },
+      {
+        "q": "¿Es Solana resistente a la computación cuántica? ¿En qué se distingue una cuenta normal de una PDA?",
+        "a": "No. A diferencia de una dirección basada en un hash, una dirección estándar de Solana codifica directamente la clave pública Ed25519, sin necesidad de recibir ni gastar fondos. Una dirección derivada de un programa (PDA) está fuera de la curva: no existe una clave privada que se pueda recuperar. Revisa quién puede mover los fondos según las reglas del programa y quién tiene permiso para actualizarlo."
       }
     ]
   },
@@ -150,6 +162,9 @@
     "weekly": "variación semanal",
     "of_exposure": "del total expuesto",
     "source": "Fuente: conjunto de datos de exposición cuántica de ChainQuery. Las cifras son una estimación, no un recuento del libro mayor en tiempo real.",
+    "copy_citation": "Copiar cita",
+    "copied": "Cita copiada",
+    "citation": "Exposición cuántica de Bitcoin al {date}: {btc} BTC ({share} del suministro en circulación). Fuente: BTC Quantum Radar ({site}), a partir de los datos de ChainQuery.",
     "stale": "los datos pueden estar desactualizados",
     "other_kind": "Otras causas",
     "btc_count": "BTC en riesgo",
@@ -180,21 +195,21 @@
       "action": "Migra a multisig P2WSH con claves recién generadas."
     },
     "p2pkh": {
-      "name": "P2PKH",
+      "name": "P2PKH (1...)",
       "full": "Pay-to-Public-Key-Hash",
       "headline": "Protegida por hash, pero solo hasta el primer gasto",
       "why": "La dirección es el HASH160 de la clave. Mientras no se gaste, la clave permanece oculta. En el momento en que esta dirección gasta una vez, la clave queda permanentemente en el scriptSig, y todas las monedas que se le envíen después pierden esa protección.",
       "action": "Deja de recibir fondos aquí. Barre el saldo a una dirección que nunca se haya usado."
     },
     "p2wpkh": {
-      "name": "P2WPKH",
+      "name": "P2WPKH (bc1q...)",
       "full": "Pay-to-Witness-Public-Key-Hash",
       "headline": "La misma protección por hash; la clave se filtra por el witness",
       "why": "Protección idéntica a la de P2PKH, salvo que la clave aparece en el campo witness en lugar del scriptSig al gastar. Si la dirección se ha reutilizado alguna vez, trata la clave como pública.",
       "action": "Deja de reutilizarla. Los nuevos pagos deberían ir a una dirección P2WPKH nueva: la opción correcta para una sola firma."
     },
     "p2sh": {
-      "name": "P2SH",
+      "name": "P2SH (3...)",
       "full": "Pay-to-Script-Hash",
       "headline": "Gastar revela el redeem script",
       "why": "Un gasto revela todo el redeem script, incluidas las claves públicas que contenga. Los scripts multisig y los CHECKSIG de una sola clave se filtran; los de solo timelock o solo hashlock puede que no, pero hoy son poco frecuentes.",
@@ -208,7 +223,7 @@
       "action": "Migra a un script P2WSH construido desde cero y rota todas las claves que lo componen."
     },
     "p2tr": {
-      "name": "P2TR",
+      "name": "P2TR (bc1p...)",
       "full": "Pay-to-Taproot",
       "headline": "La dirección es la clave pública",
       "why": "BIP-341 usa como dirección la propia clave pública x-only de 32 bytes, ya ajustada. No hay capa de hash, así que la clave se puede reconstruir solo con la dirección: no hace falta ningún gasto ni ninguna transacción.",
@@ -352,7 +367,7 @@
     "todo_title": "Qué puedes hacer",
     "todo": [
       "Mantén actualizado el software de tu cartera.",
-      "Usa P2WPKH para una sola firma y P2WSH para multisig. Evita mantener fondos a largo plazo en Taproot.",
+      "Usa P2WPKH (bc1q...) para una sola firma y P2WSH para multisig. Evita mantener fondos a largo plazo en Taproot (bc1p...).",
       "No reutilices nunca una dirección ni un hash de script: es la única protección que hoy funciona de verdad.",
       "No firmes mensajes con una clave privada que proteja tenencias a largo plazo."
     ]

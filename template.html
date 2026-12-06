@@ -47,16 +47,17 @@ if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){docume
 <main class="page">
 
   <section class="hero">
-    <h1 class="hero-title">{{brand}}</h1>
+    <h1 class="hero-title">{{heading}}</h1>
     <p class="hero-tagline">{{hero.tagline}}</p>
+{{TOPIC_EXPLANATION}}
     <p class="hero-note">{{hero.note}}</p>
   </section>
 
   <section class="brut dotted rounded-3xl bg-card tool" id="check">
     <h2 class="check-title">{{tool.eyebrow}} <span>({{tool.supported}})</span></h2>
     <form id="form" method="post" autocomplete="off">
-      <label class="hint" for="input">{{tool.hint}}</label>
-      <textarea id="input" rows="4" spellcheck="false" placeholder="{{tool.placeholder}}"></textarea>
+      <label class="hint" for="input">{{inputHint}}</label>
+      <textarea id="input" rows="4" spellcheck="false" placeholder="{{inputPlaceholder}}"></textarea>
       <div class="tool-actions">
         <button class="btn primary" id="check-btn" type="submit">{{tool.submit}}</button>
         <button class="btn" id="example" type="button">{{tool.example}}</button>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>イーサリアムの公開鍵露出チェッカー</title>
+<meta name="description" content="イーサリアムのアカウントに署名の痕跡があるかを調べます。ETH の受け取りだけでは公開鍵がわからない理由も解説します。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" title="Sitemap">
+<link rel="canonical" href="https://btcquantumradar.com/ja/ethereum-quantum-risk/">
+<link rel="alternate" hreflang="en" href="https://btcquantumradar.com/ethereum-quantum-risk/">
+<link rel="alternate" hreflang="zh-Hans" href="https://btcquantumradar.com/zh/ethereum-quantum-risk/">
+<link rel="alternate" hreflang="zh-Hant" href="https://btcquantumradar.com/zh-hant/ethereum-quantum-risk/">
+<link rel="alternate" hreflang="ja" href="https://btcquantumradar.com/ja/ethereum-quantum-risk/">
+<link rel="alternate" hreflang="ko" href="https://btcquantumradar.com/ko/ethereum-quantum-risk/">
+<link rel="alternate" hreflang="ru" href="https://btcquantumradar.com/ru/ethereum-quantum-risk/">
+<link rel="alternate" hreflang="es" href="https://btcquantumradar.com/es/ethereum-quantum-risk/">
+<link rel="alternate" hreflang="x-default" href="https://btcquantumradar.com/ethereum-quantum-risk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BTC Quantum Radar">
+<meta property="og:title" content="イーサリアムの公開鍵露出チェッカー">
+<meta property="og:description" content="イーサリアムのアカウントに署名の痕跡があるかを調べます。ETH の受け取りだけでは公開鍵がわからない理由も解説します。">
+<meta property="og:url" content="https://btcquantumradar.com/ja/ethereum-quantum-risk/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="イーサリアムの公開鍵露出チェッカー">
+<meta name="twitter:description" content="イーサリアムのアカウントに署名の痕跡があるかを調べます。ETH の受け取りだけでは公開鍵がわからない理由も解説します。">
+<meta property="og:image" content="https://btcquantumradar.com/assets/og/ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BTC 量子リスク診断 — あなたのアドレスが量子計算のリスクにさらされていないか確認します。">
+<meta name="twitter:image" content="https://btcquantumradar.com/assets/og/ja.png">
+<meta name="twitter:image:alt" content="BTC 量子リスク診断 — あなたのアドレスが量子計算のリスクにさらされていないか確認します。">
+<script>
+/* Apply the saved theme before first paint. An explicit "light" must win over
+   a dark OS preference — otherwise choosing light at night reverts on reload. */
+(function(){try{var t=localStorage.getItem("theme");
+if(t==="dark"){document.documentElement.classList.add("dark");return;}
+if(t==="light"){return;}}catch(e){}
+if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.classList.add("dark");}})();
+</script>
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://btcquantumradar.com/ja/ethereum-quantum-risk/#page","url":"https://btcquantumradar.com/ja/ethereum-quantum-risk/","name":"イーサリアムの公開鍵露出チェッカー","description":"イーサリアムのアカウントに署名の痕跡があるかを調べます。ETH の受け取りだけでは公開鍵がわからない理由も解説します。","inLanguage":"ja","dateModified":"2026-12-06","mainEntity":{"@id":"https://btcquantumradar.com/#app"},"hasPart":{"@id":"https://btcquantumradar.com/ja/ethereum-quantum-risk/#faq"}},{"@type":["SoftwareApplication","WebApplication"],"@id":"https://btcquantumradar.com/#app","name":"BTC Quantum Radar","url":"https://btcquantumradar.com/","applicationCategory":"SecurityApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","@id":"https://btcquantumradar.com/ja/ethereum-quantum-risk/#faq","inLanguage":"ja","name":"よくある質問","mainEntity":[{"@type":"Question","name":"「量子コンピューターがビットコインを破壊する」という議論をどう見ればよいですか？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>「明日にも破られる」と「何十年も先だから何もしなくてよい」は、どちらも根拠を欠きます。十分な性能の量子コンピューターが署名を脅かす理論は確立していますが、その性能がいつ実現するかは分かっていません。ビットコインのルールは更新できます。ただし、新しい署名方式を選び、利用者やノードが合意し、古い資金を移すには時間が必要です。準備を始める理由は、危機が目前だからではなく、移行に時間がかかるからです。\u003c/p>"}},{"@type":"Question","name":"公開鍵が露出していると、資産はすでに盗まれたのですか？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>いいえ。量子攻撃を試みる第三者が公開鍵を取得できるという意味で、盗難の証拠ではありません。\u003c/p>"}},{"@type":"Question","name":"保有者は今、具体的に何ができますか？","acceptedAnswer":{"@type":"Answer","text":"\u003cul>\u003cli>ウォレットの未使用取引出力（UTXO）を調べ、P2PK、P2TR、過去に使った鍵に結び付く残高を把握します。公開鍵の露出は盗難の証拠ではありません。\u003c/li>\u003cli>受け取りにはウォレットが生成する新しいアドレスを使い、古い受取先を再利用しないでください。未使用の P2WPKH や P2PKH は、他で鍵を公開していなければ、支払いまで公開鍵を隠せます。\u003c/li>\u003cli>長期保管では Taproot が受け取り時から出力鍵を示す点も考慮します。ただし方式名だけで保管先の安全性は決まりません。\u003c/li>\u003cli>資金を動かす前にバックアップ、送金先、手数料を確認します。慌てて多数の UTXO をまとめると、操作ミスやプライバシーの損失につながります。\u003c/li>\u003cli>BIP の議論と利用中のウォレットの正式な更新情報を追いましょう。診断サイトに秘密鍵や復元フレーズを入力する必要はありません。\u003c/li>\u003c/ul>"}},{"@type":"Question","name":"量子計算が脅かすのは署名ですか、それとも SHA-256 ですか？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>ショアのアルゴリズムは、十分に大きな誤り訂正付き量子コンピューターがあれば、公開鍵から楕円曲線の秘密鍵を求められます。ビットコインでは secp256k1 上の ECDSA と Schnorr の両方が対象です。\u003c/p>\n\u003cp>グローバーのアルゴリズムは探索を二次的に高速化します。理想モデルで SHA-256 の特定の出力に対応する入力を探すには、約 2 の 128 乗回の量子問い合わせが必要です。これは SHA-256 が破られたという意味ではなく、より短い HASH160 や採掘の難易度にそのまま当てはまる数字でもありません。採掘への影響は別問題で、速く採掘しても発行上限のルールを書き換えることはできません。優先課題は署名の更新です。\u003c/p>"}},{"@type":"Question","name":"ビットコインの鍵を解ける量子コンピューターはいつ登場しますか？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>暗号解読に使える規模の量子コンピューター（CRQC）がビットコインの鍵を解いたという公開実証はありません。装置が持つ物理量子ビットと、多数の物理量子ビットで誤りを訂正して作る論理量子ビットは別物です。必要数は誤り率、実装、許される計算時間に左右されます。数千の論理量子ビット、数百万の物理量子ビットを見込む試算も、普遍的なしきい値ではありません。\u003c/p>\n\u003cp>試作機の量子ビット数から完成年を外挿することはできません。10～30 年という見通し、2040 年代以降という想定、BIP-361 の議論で引用される 2027～2030 年という早期シナリオも、確定した期限ではありません。移行計画は複数の時間軸で検討する方が堅実です。\u003c/p>"}},{"@type":"Question","name":"どれだけの BTC が量子リスクにさらされていますか？ 推計値が上方修正された理由は？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>ChainQuery の 2026 年 10 月 11 日の集計（ブロック高 970,878）では、14,053,432 アドレスの計 7,105,243 BTC、当時の流通量の約 35.4% が該当しました。これは公開鍵が分かる出力の残高で、盗難額ではありません。最新の集計日はページ上部に表示しています。\u003c/p>\n\u003cul>\u003cli>2026 年第 2 四半期の当初推計は 5,071,264 BTC（25.3%）でした。\u003c/li>\u003cli>6 月の v1.1 では、再利用されたネスト型 SegWit アドレスの解析漏れを修正し、約 104 万 BTC を追加。比率は約 30.5% になりました。\u003c/li>\u003cli>翌週の v1.2 では、Wicked Smart Bitcoin の独立集計との照合で、非圧縮公開鍵の照合処理が初期の P2PK 残高の約半分を見落としていたと判明。P2PK の推計は約 85 万 BTC から約 172 万 BTC に増えました。\u003c/li>\u003c/ul>\n\u003cp>こうした集計方法の修正と、その後の残高変動は別物です。比率の急上昇は、それだけの BTC の公開鍵が一斉に露出したことを意味しません。\u003c/p>"}},{"@type":"Question","name":"公開鍵はどんな場合に露出しますか？ 最大の内訳はサトシのコインですか？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>2026 年 10 月 11 日の集計では、最大の単一項目は再利用された P2WPKH の 2,081,021 BTC です。SegWit ウォレットそのものが原因ではなく、一度公開された鍵を保有残高が引き続き使っていることが問題です。\u003c/p>\n\u003cp>受け取り時から露出する出力は約 193 万 BTC です。\u003c/p>\n\u003cul>\u003cli>P2PK は 1,714,876 BTC（集計上 39,458 アドレス）。初期の採掘報酬が多く含まれます。報告では約6割が「Patoshi パターン」に当てはまるとされています。このパターンはサトシ・ナカモトと結び付けられることが多いものの、初期の採掘者についての推定であり、特定の人物が鍵を持つ証拠ではありません。\u003c/li>\u003cli>P2TR は 217,771 BTC（5,080,376 アドレス）。Taproot の出力には調整済み公開鍵が最初から記録されます。\u003c/li>\u003cli>ベア・マルチシグも公開鍵を直接格納しますが、この集計での割合はごくわずかです。\u003c/li>\u003c/ul>\n\u003cp>再利用による露出は計 5,172,596 BTC。初回の支払いで鍵または署名用スクリプトが明らかになると、同じ条件でロックされた別の残高にも影響します。\u003c/p>\n\u003cul>\u003cli>P2WPKH：2,081,021 BTC。ネイティブ SegWit のうち公開鍵ハッシュを使う出力です。\u003c/li>\u003cli>P2SH：1,193,585 BTC。多くはネスト型 SegWit です。\u003c/li>\u003cli>P2PKH：1,187,424 BTC。従来の「1」で始まるアドレスです。\u003c/li>\u003cli>P2WSH：710,566 BTC。2-of-3 などのマルチシグにも用いられます。\u003c/li>\u003c/ul>"}},{"@type":"Question","name":"「供給量の 3 分の 1 超」という推計にはどんな裏付けがありますか？","acceptedAnswer":{"@type":"Answer","text":"\u003cul>\u003cli>BIP-361 の提案文は、2026 年 3 月 1 日時点で 34% 超の BTC の公開鍵が露出していたという推計を挙げています。提案文の引用は、独立した再測定とは限りません。\u003c/li>\u003cli>Wicked Smart Bitcoin は、P2SH や P2WSH で使用条件となるスクリプトが公開された場合を広く含め、5 月に 34.45%、8 月に 35.19% と推計しました。\u003c/li>\u003cli>ChainQuery は、公開されたスクリプトに公開鍵と CHECKSIG 系の署名検証命令がある場合に絞ります。タイムロックやハッシュの原像だけで使える出力は、それだけでは鍵の露出を意味しません。\u003c/li>\u003c/ul>\n\u003cp>同じ時点での比較では、この条件の違いによる差は数十 BTC 程度と報告されています。数値の近さは規模を裏付けますが、厳密に比較するにはブロック高、流通量の定義、集計コードの版もそろえる必要があります。\u003c/p>"}},{"@type":"Question","name":"今すぐ全員が新しいアドレスに移せば解決しませんか？","acceptedAnswer":{"@type":"Answer","text":"\u003cul>\u003cli>秘密鍵を失った人は、初期の P2PK などの残高を移せません。鍵を持つ人は未使用のハッシュ型アドレスに移して長期の露出を減らせますが、既存の署名方式そのものが耐量子になるわけではありません。\u003c/li>\u003cli>ハッシュ型出力を使う際も、取引の公開からブロック承認までの間に公開鍵が見えます。将来、その短い時間内に鍵を解ける装置ができれば、この待ち時間もリスクになります。承認までの時間は一定ではありません。\u003c/li>\u003cli>一斉移動は手数料と混雑を招き、多くの未使用取引出力（UTXO）が同時に承認待ちになります。慌てて送金先やバックアップを誤る危険もあります。\u003c/li>\u003c/ul>\n\u003cp>個人ができるのは自分の露出を減らすことです。ネットワーク全体では新しい支払い方式と段階的な移行が必要です。\u003c/p>"}},{"@type":"Question","name":"ビットコインのコミュニティではどのような対策が議論されていますか？","acceptedAnswer":{"@type":"Answer","text":"\u003cul>\u003cli>現行ルールでの対策：受取先を毎回変え、長期保管では P2TR と未使用の P2WPKH・P2PKH の露出の違いを理解すること。鍵を保有する古い P2PK 残高も見直せます。任意の対策で、送金には手数料がかかります。\u003c/li>\u003cli>旧方式の段階的制限：将来のブロック高から特定の旧出力を使えなくする案です。移行を促せる反面、鍵を紛失した人や期限に間に合わなかった人の残高まで凍結し得ます。\u003c/li>\u003cli>新方式の追加：ソフトフォークで新しい出力や耐量子署名の検証を導入し、移行期間を設ける案です。BIP-360（P2MR）は Taproot の鍵経路を除いてマークル根にコミットするもので、それ自体は耐量子署名ではありません。P2TRv2 や P2TRH も関連する設計案です。BIP-361 は ECDSA・Schnorr から段階的に移行する枠組みを提案しています。\u003c/li>\u003c/ul>\n\u003cp>BIP は議論のための提案で、自動的に有効になる規則ではありません。合意形成の慎重さは不用意な変更を防ぐ一方、移行にかけられる時間も制約します。\u003c/p>"}},{"@type":"Question","name":"耐量子署名の候補には何があり、採用方式は決まっていますか？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>NIST は 2024 年 8 月に二つの署名標準を公表しました。署名が大きいほどブロックに収まる取引が減るため、安全性だけでなくサイズと検証コストも重要です。\u003c/p>\n\u003cdiv class=\"faq-scroll\">\u003ctable>\u003cthead>\u003ctr>\u003cth scope=\"col\">比較項目\u003c/th>\u003cth scope=\"col\">ML-DSA（Dilithium 系）\u003c/th>\u003cth scope=\"col\">SLH-DSA（SPHINCS+ 系）\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">標準\u003c/th>\u003ctd>FIPS 204\u003c/td>\u003ctd>FIPS 205\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">数学的な基盤\u003c/th>\u003ctd>モジュール格子問題（MLWE・MSIS など）\u003c/td>\u003ctd>ハッシュ木と一度限りの署名など\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">安全性の前提\u003c/th>\u003ctd>格子問題が古典計算・量子計算の両方で難しいことなど\u003c/td>\u003ctd>主にハッシュ関数の安全性\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">設計上の特徴\u003c/th>\u003ctd>格子暗号という比較的新しい前提を使う\u003c/td>\u003ctd>長く研究されてきたハッシュ関数を中心に構成\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">署名サイズ\u003c/th>\u003ctd>2,420～4,627 バイト\u003c/td>\u003ctd>7,856～49,856 バイト\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">検証とトレードオフ\u003c/th>\u003ctd>概して高速で署名も小さい\u003c/td>\u003ctd>署名が大きく、性能はパラメーターに依存\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\n\u003cp>ハッシュベースの候補には、ウォレットが状態を管理するモードで 548 バイト、状態を使わない代替モードで 5,777 バイトを目指す SHRINCS 案もあります。状態管理はバックアップと復旧に新たな条件を課します。ML-DSA や Falcon などの格子方式、従来署名と耐量子署名の両方を要求するハイブリッド方式も候補です。ビットコインでの採用方式に合意はありません。\u003c/p>"}},{"@type":"Question","name":"今後も残る最大の不確実性は何ですか？","acceptedAnswer":{"@type":"Answer","text":"\u003cul>\u003cli>時期：実用化まで 5 年なのか 50 年なのか、信頼できる期限はありません。\u003c/li>\u003cli>公開性：最初の実用機が直ちに公表される保証はありません。これは可能性であって、秘密の装置が存在する証拠ではありません。\u003c/li>\u003cli>新方式の耐久性：標準化後も古典・量子の両面から暗号解析が進み、前提や実装に弱点が見つかる可能性があります。\u003c/li>\u003cli>合意の速度：SegWit や Taproot の導入実績はあっても、次のソフトフォークと資金移行が必要な時期に間に合う保証はありません。\u003c/li>\u003c/ul>\n\u003cp>だからこそ、脅威が目前に迫る前に、公開の場で方式を比較し、移行手順と復旧方法を検証する価値があります。\u003c/p>"}},{"@type":"Question","name":"BNB Smart Chain の 0x アドレスを調べるには？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>アドレスの先頭に bnb: を付けてください。省略すると Ethereum を検索します。同じアドレスでも、取引履歴はネットワークごとに異なります。\u003c/p>"}},{"@type":"Question","name":"Ledger、Trezor、MetaMask、Phantom のウォレットは量子攻撃に耐えられますか？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>公開鍵が見えるかどうかは、ブランドではなくアドレスの種類と署名履歴で決まります。Ledger や Trezor はマルウェアから秘密鍵を守るのに役立ちますが、すでに公開された鍵を隠すことはできません。Bitcoin では P2WPKH アドレスから一度でも支払うと、同じ鍵で守る残高の公開鍵も判明します。Taproot の出力鍵は支払い前から見えます。EVM チェーンで MetaMask を使って署名した送信トランザクションからも公開鍵が分かります。Solana では、Phantom の通常の曲線上のアドレスは作成時から公開鍵そのものです。\u003c/p>"}},{"@type":"Question","name":"Ethereum のアドレスや EIP-7702 アカウントは量子コンピューターに対して脆弱ですか？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>外部所有アカウント（EOA）のアドレスは keccak256(pubkey)[12:]、つまり公開鍵のハッシュの末尾20バイトです。入金だけでは公開鍵は分かりません。一方、署名済みの送信トランザクションからは公開鍵を復元でき、同じ鍵を使った別の EVM チェーンでの送信でも同様です。personal_sign や EIP-712 の署名と対象メッセージが公開された場合も復元できます。コントラクト自体に秘密鍵はありませんが、管理者の公開鍵が露出している可能性はあります。EIP-7702 で実行を委任しても EOA の secp256k1 鍵は残り、公開された委任の承認署名自体から公開鍵が分かります。\u003c/p>"}},{"@type":"Question","name":"Solana には量子耐性がありますか？ 通常のアカウントと PDA はどう違いますか？","acceptedAnswer":{"@type":"Answer","text":"\u003cp>いいえ。ハッシュを使うアドレスとは異なり、Solana の通常のアドレスは Ed25519 公開鍵を直接符号化したものです。入出金がなくても、アドレスを知れば公開鍵が分かります。プログラム派生アドレス（PDA）は曲線上になく、復元の対象となる秘密鍵がありません。ただし、プログラムの規則上誰が資金を動かせるか、誰にプログラムの更新権限があるかは別に確認する必要があります。\u003c/p>"}}]}]}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="brand" href="/ja/">
+    <img class="brand-logo" src="../../assets/logo.svg" alt="" width="48" height="48">
+    <span class="brand-name">BTC Quantum Radar</span>
+  </a>
+  <div class="head-tools">
+    <a class="icon-btn" href="https://github.com/btcquantumradar/btcquantumradar.github.io" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <details class="lang-switch">
+      <summary class="icon-btn" title="Language" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></summary>
+      <nav class="lang-menu" aria-label="Language">
+        <a href="/ethereum-quantum-risk/" hreflang="en"><span>English</span></a>
+        <a href="/zh/ethereum-quantum-risk/" hreflang="zh-Hans"><span>简体中文</span></a>
+        <a href="/zh-hant/ethereum-quantum-risk/" hreflang="zh-Hant"><span>繁體中文</span></a>
+        <a href="/ja/ethereum-quantum-risk/" hreflang="ja" class="is-current" aria-current="page"><span>日本語</span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></a>
+        <a href="/ko/ethereum-quantum-risk/" hreflang="ko"><span>한국어</span></a>
+        <a href="/ru/ethereum-quantum-risk/" hreflang="ru"><span>Русский</span></a>
+        <a href="/es/ethereum-quantum-risk/" hreflang="es"><span>Español</span></a>
+      </nav>
+    </details>
+    <button class="icon-btn" id="theme-toggle" type="button" title="Theme" aria-label="Toggle theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <h1 class="hero-title">自分のイーサリアムの公開鍵は知られている？</h1>
+    <p class="hero-tagline">あなたのアドレスが量子計算のリスクにさらされていないか確認します。</p>
+<p class="section-sub">イーサリアムのウォレットアドレスは公開鍵のハッシュから作られます。受け取りに署名は不要ですが、自分で署名してトランザクションを送ると、その署名から誰でも公開鍵を復元できます。このツールはアカウントの nonce を署名履歴の手がかりにします。nonce がゼロでも、チェーン外で署名が公開された可能性は残ります。コントラクトのアドレス自体は署名者ではありません。</p>
+    <p class="hero-note">検査はブラウザ内で実行されます。照会したアドレスは公開データの提供元に送信されます。コードは公開されています。</p>
+  </section>
+
+  <section class="brut dotted rounded-3xl bg-card tool" id="check">
+    <h2 class="check-title">アドレスチェック <span>(BTC、ETH、BNB、Solana に対応)</span></h2>
+    <form id="form" method="post" autocomplete="off">
+      <label class="hint" for="input">0x で始まる公開アドレスを入力してください。先頭に eth: を付けると、BNB Smart Chain ではなくイーサリアムを指定できます。</label>
+      <textarea id="input" rows="4" spellcheck="false" placeholder="eth:0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"></textarea>
+      <div class="tool-actions">
+        <button class="btn primary" id="check-btn" type="submit">露出をチェック</button>
+        <button class="btn" id="example" type="button">サンプルを読み込む</button>
+        <button class="btn" id="clear" type="button">クリア</button>
+        <span class="gap"></span>
+        <label class="btn file-btn">CSVを読み込む<input id="file" type="file" accept=".csv,text/csv" hidden></label>
+        <button class="btn" id="export" type="button">CSVを書き出す</button>
+      </div>
+      <p class="progress" id="progress" hidden>公開ノードに問い合わせ中…</p>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <section class="summary" id="summary" hidden></section>
+  <section class="results" id="results" aria-live="polite"></section>
+
+  <section class="dash-section" id="dashboard">
+    <h2 class="section-title">ビットコインの量子露出</h2>
+    <p class="section-sub">公開鍵がすでにオンチェーンで公開されているアドレスに、どれだけのBTCが残っているか。</p>
+<div class="dash">
+      <div class="dash-headline">
+        <p class="eyebrow">リスクにさらされているBTCの総額（米ドル）</p>
+        <div class="headline-row">
+          <div class="headline-badge"><span class="headline-usd" data-btc="7223596.085123">≈ $4329.7億</span></div>
+          <div class="plea" hidden data-error="集計できません。もう一度お試しください。">
+            <button type="button" class="btn plea-btn" disabled><span aria-hidden="true">🙏</span> 耐量子対策をお願いします · <span data-count aria-live="polite" aria-atomic="true">—</span></button>
+            <small role="status" aria-live="polite"></small>
+          </div>
+        </div>
+        <p class="headline-formula">7,223,596 BTC × <b data-unit-price>$59,938.80</b> <small data-quote-label data-market="市場価格">(参考価格 · 2026-11-29)</small></p>
+        <p class="headline-sub" data-asof="2026-11-29" data-stale="データが古い可能性があります">スナップショット 2026-11-29 · 前週比 <b>+28,367 BTC</b></p>
+      </div>
+      <div class="stats"><div class="stat"><p class="eyebrow">リスクのあるBTC数量</p><p class="stat-value">7,223,596 BTC</p></div><div class="stat"><p class="eyebrow">流通供給量に占める割合</p><p class="stat-value">35.9%</p></div><div class="stat"><p class="eyebrow">公開鍵が露出したBTCアドレス数</p><p class="stat-value">14,096,812</p><p class="stat-sub"><a href="https://chainquery.com/reports/quantum-exposure">スナップショット 2026-11-29</a></p></div></div>
+      <div class="composition"><p class="eyebrow">公開鍵が露出した理由</p><ul class="reason-list"><li><span>受け取り時から公開</span><span class="legend-value">1,930,815 BTC · 26.7%</span>
+      <span class="reason-track" aria-hidden="true"><i style="width:26.729%"></i></span></li><li><span>過去の支払い時に公開</span><span class="legend-value">5,292,781 BTC · 73.3%</span>
+      <span class="reason-track" aria-hidden="true"><i style="width:73.271%"></i></span></li></ul></div>
+      <p class="fine">出典: ChainQueryの量子露出データセット。数値は推計であり、台帳のリアルタイム集計ではない。 <button type="button" class="copy-btn" data-citation data-copied="コピーしました" hidden>引用をコピー</button> <span role="status" data-copy-status></span></p>
+      <p class="fine" data-citation-text tabindex="-1" hidden>2026-11-29 時点で量子攻撃に対して公開鍵が露出しているビットコイン：7,223,596 BTC（流通量の 35.9%）。出典：BTC Quantum Radar（https://btcquantumradar.com）、ChainQuery のデータセットに基づく。</p>
+    </div>
+  </section>
+
+  <section class="vectors" id="vectors">
+    <h2 class="section-title">鍵が公開される3つの経路</h2>
+    <div class="vector-grid">
+      <article>
+        <p class="eyebrow">01</p>
+        <h3>オンチェーン</h3>
+        <p>公開鍵はブロックチェーン上に永久に書き込まれる。P2PK、P2MS、P2TRは作成時点からこの状態だ。ハッシュ型のアドレスは、初回の支払いで鍵がscriptSigまたはwitnessに載ることで同じ状態になる。</p>
+        <p class="fine">これは「今のうちに集め、後で復号する」ケースだ。今日集めておき、ハードウェアが揃った時点で解く。</p>
+      </article>
+      <article>
+        <p class="eyebrow">02</p>
+        <h3>mempool内</h3>
+        <p>UTXOを支払うには鍵をブロードキャストする必要がある。攻撃者はトランザクションが採掘されるまでに秘密鍵を導出しなければならない。猶予はおよそ1ブロック、約10分だ。</p>
+        <p class="fine">一度承認され、かつアドレスを再利用していなければ、その鍵は未使用のコインを守らなくなる。</p>
+      </article>
+      <article>
+        <p class="eyebrow">03</p>
+        <h3>オフチェーン</h3>
+        <p>秘密鍵でメッセージに署名し、その署名を公開すること — personal_sign、EIP-712、共有されたPSBTなど — は、支払いとまったく同じように鍵を露出させる。</p>
+        <p class="fine">このチェッカーでは検出できないため、「露出なし」という結果は下限値にすぎない。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="method" id="method">
+    <h2 class="section-title">判定の計算方法</h2>
+    <p class="section-sub">アドレスが量子攻撃に弱い理由はただ一つ、公開鍵が公開されてしまったことにある。残高や経過年数、アドレスの新しさは関係ない。したがってすべてのチェックは一つの問いに答える。すなわち、公開鍵はいまどこにあるのか。</p>
+
+    <h3 class="sub-title">アドレス種別ごとのリスク</h3>
+    <div class="table-wrap">
+      <table class="type-table">
+        <thead>
+          <tr>
+            <th>種別</th>
+            <th>鍵が公開される時点</th>
+            <th>判定基準</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2PK</span><span class="t-full">公開鍵宛て送金</span></th><td>出力が作成された時点</td><td>鍵がScriptPubKeyにそのまま記述されている</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2MS</span><span class="t-full">multisig宛て（ベアスクリプト）</span></th><td>出力が作成された時点</td><td>N個の鍵がすべてそのまま記述されている</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">P2TR (bc1p...)</span><span class="t-full">Taproot宛て送金</span></th><td>アドレスが作成された時点</td><td>アドレスがx-only公開鍵そのもの</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2PKH (1...)</span><span class="t-full">公開鍵ハッシュ宛て送金</span></th><td>初回の支払い後</td><td>鍵がscriptSigに載る</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2WPKH (bc1q...)</span><span class="t-full">witness公開鍵ハッシュ宛て送金</span></th><td>初回の支払い後</td><td>鍵がwitnessに載る</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2SH (3...)</span><span class="t-full">スクリプトハッシュ宛て送金</span></th><td>スクリプトが公開された時点</td><td>redeem scriptに鍵が含まれる</td></tr>
+          <tr class="r-reuse"><th scope="row"><span class="t-name">P2WSH</span><span class="t-full">witnessスクリプトハッシュ宛て送金</span></th><td>スクリプトが公開された時点</td><td>witness scriptに鍵が含まれる</td></tr>
+          <tr class="r-eoa"><th scope="row"><span class="t-name">EOA</span><span class="t-full">外部所有アカウント</span></th><td>初回の送信トランザクション後</td><td>アドレスはkeccak256(鍵)の末尾20バイト</td></tr>
+          <tr class="r-na"><th scope="row"><span class="t-name">コントラクト</span><span class="t-full">スマートコントラクトアカウント</span></th><td>該当なし</td><td>秘密鍵が存在しない</td></tr>
+          <tr class="r-always"><th scope="row"><span class="t-name">ソラナのアカウント</span><span class="t-full">Ed25519鍵ペアのアカウント</span></th><td>アカウントが作成された時点</td><td>アドレスがEd25519公開鍵そのもの</td></tr>
+          <tr class="r-na"><th scope="row"><span class="t-name">PDA</span><span class="t-full">プログラム派生アドレス</span></th><td>該当なし</td><td>曲線外であり鍵が存在しない</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">データソースと限界</h3>
+    <ul class="bullets">
+      <li><b>ビットコイン</b> — アドレスのデコードはローカルで行う（bech32、bech32m、base58check）。残高と支払い履歴はmempool.spaceからEsplora経由で取得する。spent出力数が正であれば、鍵はオンチェーンにある。</li>
+      <li><b>イーサリアムと BNB Smart Chain</b> — 選択したネットワークの公開 JSON-RPC で残高、nonce、アカウントのコードを照会する。eth_getCode でコントラクトと EIP-7702 による委任を区別する。nonce が 0 でも、別のネットワークで署名していないとは限らない。イーサリアムの取引日時は Blockscout で照会する。BNB Smart Chain の取引履歴は照会しないため、公開鍵が最初に露出した日時は分からない。</li>
+      <li><b>ソラナ</b> — Ed25519の点の展開をローカルで行い、アドレスが曲線上にあるかを判定する。残高とSPL保有量は公開JSON-RPCから取得する。</li>
+      <li><b>限界</b> — 本ツールの判定は下限値だ。オフチェーンでの署名の漏えいは検出できない。履歴の走査は250トランザクションまでに制限されるため、古いアドレスは最初の露出を下限として報告する。mempoolの状態はノードが見ているリアルタイムの状況に依存する。</li>
+    </ul>
+
+    <h3 class="sub-title">できること</h3>
+    <ul class="bullets">
+      <li>ウォレットのソフトウェアを最新に保つ。</li>
+      <li>シングルシグにはP2WPKH (bc1q...)、multisigにはP2WSHを使う。Taproot (bc1p...)に長期保有の資金を置くのは避ける。</li>
+      <li>アドレスやスクリプトハッシュを決して再利用しない。現時点で実際に効く唯一の防御だ。</li>
+      <li>長期保有の資金を守る秘密鍵でメッセージに署名しない。</li>
+    </ul>
+  </section>
+
+  <section class="method faq" id="faq" aria-labelledby="faq-title">
+    <h2 class="section-title" id="faq-title">よくある質問</h2>
+    <details><summary>「量子コンピューターがビットコインを破壊する」という議論をどう見ればよいですか？</summary><p>「明日にも破られる」と「何十年も先だから何もしなくてよい」は、どちらも根拠を欠きます。十分な性能の量子コンピューターが署名を脅かす理論は確立していますが、その性能がいつ実現するかは分かっていません。ビットコインのルールは更新できます。ただし、新しい署名方式を選び、利用者やノードが合意し、古い資金を移すには時間が必要です。準備を始める理由は、危機が目前だからではなく、移行に時間がかかるからです。</p></details>
+<details><summary>公開鍵が露出していると、資産はすでに盗まれたのですか？</summary><p>いいえ。量子攻撃を試みる第三者が公開鍵を取得できるという意味で、盗難の証拠ではありません。</p></details>
+<details><summary>保有者は今、具体的に何ができますか？</summary><ul><li>ウォレットの未使用取引出力（UTXO）を調べ、P2PK、P2TR、過去に使った鍵に結び付く残高を把握します。公開鍵の露出は盗難の証拠ではありません。</li><li>受け取りにはウォレットが生成する新しいアドレスを使い、古い受取先を再利用しないでください。未使用の P2WPKH や P2PKH は、他で鍵を公開していなければ、支払いまで公開鍵を隠せます。</li><li>長期保管では Taproot が受け取り時から出力鍵を示す点も考慮します。ただし方式名だけで保管先の安全性は決まりません。</li><li>資金を動かす前にバックアップ、送金先、手数料を確認します。慌てて多数の UTXO をまとめると、操作ミスやプライバシーの損失につながります。</li><li>BIP の議論と利用中のウォレットの正式な更新情報を追いましょう。診断サイトに秘密鍵や復元フレーズを入力する必要はありません。</li></ul></details>
+<details><summary>量子計算が脅かすのは署名ですか、それとも SHA-256 ですか？</summary><p>ショアのアルゴリズムは、十分に大きな誤り訂正付き量子コンピューターがあれば、公開鍵から楕円曲線の秘密鍵を求められます。ビットコインでは secp256k1 上の ECDSA と Schnorr の両方が対象です。</p>
+<p>グローバーのアルゴリズムは探索を二次的に高速化します。理想モデルで SHA-256 の特定の出力に対応する入力を探すには、約 2 の 128 乗回の量子問い合わせが必要です。これは SHA-256 が破られたという意味ではなく、より短い HASH160 や採掘の難易度にそのまま当てはまる数字でもありません。採掘への影響は別問題で、速く採掘しても発行上限のルールを書き換えることはできません。優先課題は署名の更新です。</p></details>
+<details><summary>ビットコインの鍵を解ける量子コンピューターはいつ登場しますか？</summary><p>暗号解読に使える規模の量子コンピューター（CRQC）がビットコインの鍵を解いたという公開実証はありません。装置が持つ物理量子ビットと、多数の物理量子ビットで誤りを訂正して作る論理量子ビットは別物です。必要数は誤り率、実装、許される計算時間に左右されます。数千の論理量子ビット、数百万の物理量子ビットを見込む試算も、普遍的なしきい値ではありません。</p>
+<p>試作機の量子ビット数から完成年を外挿することはできません。10～30 年という見通し、2040 年代以降という想定、BIP-361 の議論で引用される 2027～2030 年という早期シナリオも、確定した期限ではありません。移行計画は複数の時間軸で検討する方が堅実です。</p></details>
+<details><summary>どれだけの BTC が量子リスクにさらされていますか？ 推計値が上方修正された理由は？</summary><p>ChainQuery の 2026 年 10 月 11 日の集計（ブロック高 970,878）では、14,053,432 アドレスの計 7,105,243 BTC、当時の流通量の約 35.4% が該当しました。これは公開鍵が分かる出力の残高で、盗難額ではありません。最新の集計日はページ上部に表示しています。</p>
+<ul><li>2026 年第 2 四半期の当初推計は 5,071,264 BTC（25.3%）でした。</li><li>6 月の v1.1 では、再利用されたネスト型 SegWit アドレスの解析漏れを修正し、約 104 万 BTC を追加。比率は約 30.5% になりました。</li><li>翌週の v1.2 では、Wicked Smart Bitcoin の独立集計との照合で、非圧縮公開鍵の照合処理が初期の P2PK 残高の約半分を見落としていたと判明。P2PK の推計は約 85 万 BTC から約 172 万 BTC に増えました。</li></ul>
+<p>こうした集計方法の修正と、その後の残高変動は別物です。比率の急上昇は、それだけの BTC の公開鍵が一斉に露出したことを意味しません。</p></details>
+<details><summary>公開鍵はどんな場合に露出しますか？ 最大の内訳はサトシのコインですか？</summary><p>2026 年 10 月 11 日の集計では、最大の単一項目は再利用された P2WPKH の 2,081,021 BTC です。SegWit ウォレットそのものが原因ではなく、一度公開された鍵を保有残高が引き続き使っていることが問題です。</p>
+<p>受け取り時から露出する出力は約 193 万 BTC です。</p>
+<ul><li>P2PK は 1,714,876 BTC（集計上 39,458 アドレス）。初期の採掘報酬が多く含まれます。報告では約6割が「Patoshi パターン」に当てはまるとされています。このパターンはサトシ・ナカモトと結び付けられることが多いものの、初期の採掘者についての推定であり、特定の人物が鍵を持つ証拠ではありません。</li><li>P2TR は 217,771 BTC（5,080,376 アドレス）。Taproot の出力には調整済み公開鍵が最初から記録されます。</li><li>ベア・マルチシグも公開鍵を直接格納しますが、この集計での割合はごくわずかです。</li></ul>
+<p>再利用による露出は計 5,172,596 BTC。初回の支払いで鍵または署名用スクリプトが明らかになると、同じ条件でロックされた別の残高にも影響します。</p>
+<ul><li>P2WPKH：2,081,021 BTC。ネイティブ SegWit のうち公開鍵ハッシュを使う出力です。</li><li>P2SH：1,193,585 BTC。多くはネスト型 SegWit です。</li><li>P2PKH：1,187,424 BTC。従来の「1」で始まるアドレスです。</li><li>P2WSH：710,566 BTC。2-of-3 などのマルチシグにも用いられます。</li></ul><figure class="faq-chart"><figcaption>出力形式別の公開鍵露出額 · 2026-10-11 · <a href="https://chainquery.com/reports/data/quantum_exposure.json">ChainQuery</a></figcaption><table><tbody><tr title="P2WPKH: 2,081,021 BTC"><th scope="row">P2WPKH</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="100" height="8" rx="1"/></svg></td><td>2,081,021 BTC</td></tr><tr title="P2PK: 1,714,876 BTC"><th scope="row">P2PK</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="82.40551152535222" height="8" rx="1"/></svg></td><td>1,714,876 BTC</td></tr><tr title="P2SH: 1,193,585 BTC"><th scope="row">P2SH</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="57.35574028325519" height="8" rx="1"/></svg></td><td>1,193,585 BTC</td></tr><tr title="P2PKH: 1,187,424 BTC"><th scope="row">P2PKH</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="57.059683684114674" height="8" rx="1"/></svg></td><td>1,187,424 BTC</td></tr><tr title="P2WSH: 710,566 BTC"><th scope="row">P2WSH</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="34.14506629197879" height="8" rx="1"/></svg></td><td>710,566 BTC</td></tr><tr title="P2TR: 217,771 BTC"><th scope="row">P2TR</th><td><svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect width="10.464622894242778" height="8" rx="1"/></svg></td><td>217,771 BTC</td></tr></tbody></table></figure></details>
+<details><summary>「供給量の 3 分の 1 超」という推計にはどんな裏付けがありますか？</summary><ul><li>BIP-361 の提案文は、2026 年 3 月 1 日時点で 34% 超の BTC の公開鍵が露出していたという推計を挙げています。提案文の引用は、独立した再測定とは限りません。</li><li>Wicked Smart Bitcoin は、P2SH や P2WSH で使用条件となるスクリプトが公開された場合を広く含め、5 月に 34.45%、8 月に 35.19% と推計しました。</li><li>ChainQuery は、公開されたスクリプトに公開鍵と CHECKSIG 系の署名検証命令がある場合に絞ります。タイムロックやハッシュの原像だけで使える出力は、それだけでは鍵の露出を意味しません。</li></ul>
+<p>同じ時点での比較では、この条件の違いによる差は数十 BTC 程度と報告されています。数値の近さは規模を裏付けますが、厳密に比較するにはブロック高、流通量の定義、集計コードの版もそろえる必要があります。</p></details>
+<details><summary>今すぐ全員が新しいアドレスに移せば解決しませんか？</summary><ul><li>秘密鍵を失った人は、初期の P2PK などの残高を移せません。鍵を持つ人は未使用のハッシュ型アドレスに移して長期の露出を減らせますが、既存の署名方式そのものが耐量子になるわけではありません。</li><li>ハッシュ型出力を使う際も、取引の公開からブロック承認までの間に公開鍵が見えます。将来、その短い時間内に鍵を解ける装置ができれば、この待ち時間もリスクになります。承認までの時間は一定ではありません。</li><li>一斉移動は手数料と混雑を招き、多くの未使用取引出力（UTXO）が同時に承認待ちになります。慌てて送金先やバックアップを誤る危険もあります。</li></ul>
+<p>個人ができるのは自分の露出を減らすことです。ネットワーク全体では新しい支払い方式と段階的な移行が必要です。</p></details>
+<details><summary>ビットコインのコミュニティではどのような対策が議論されていますか？</summary><ul><li>現行ルールでの対策：受取先を毎回変え、長期保管では P2TR と未使用の P2WPKH・P2PKH の露出の違いを理解すること。鍵を保有する古い P2PK 残高も見直せます。任意の対策で、送金には手数料がかかります。</li><li>旧方式の段階的制限：将来のブロック高から特定の旧出力を使えなくする案です。移行を促せる反面、鍵を紛失した人や期限に間に合わなかった人の残高まで凍結し得ます。</li><li>新方式の追加：ソフトフォークで新しい出力や耐量子署名の検証を導入し、移行期間を設ける案です。BIP-360（P2MR）は Taproot の鍵経路を除いてマークル根にコミットするもので、それ自体は耐量子署名ではありません。P2TRv2 や P2TRH も関連する設計案です。BIP-361 は ECDSA・Schnorr から段階的に移行する枠組みを提案しています。</li></ul>
+<p>BIP は議論のための提案で、自動的に有効になる規則ではありません。合意形成の慎重さは不用意な変更を防ぐ一方、移行にかけられる時間も制約します。</p></details>
+<details><summary>耐量子署名の候補には何があり、採用方式は決まっていますか？</summary><p>NIST は 2024 年 8 月に二つの署名標準を公表しました。署名が大きいほどブロックに収まる取引が減るため、安全性だけでなくサイズと検証コストも重要です。</p>
+<div class="faq-scroll"><table><thead><tr><th scope="col">比較項目</th><th scope="col">ML-DSA（Dilithium 系）</th><th scope="col">SLH-DSA（SPHINCS+ 系）</th></tr></thead><tbody><tr><th scope="row">標準</th><td>FIPS 204</td><td>FIPS 205</td></tr><tr><th scope="row">数学的な基盤</th><td>モジュール格子問題（MLWE・MSIS など）</td><td>ハッシュ木と一度限りの署名など</td></tr><tr><th scope="row">安全性の前提</th><td>格子問題が古典計算・量子計算の両方で難しいことなど</td><td>主にハッシュ関数の安全性</td></tr><tr><th scope="row">設計上の特徴</th><td>格子暗号という比較的新しい前提を使う</td><td>長く研究されてきたハッシュ関数を中心に構成</td></tr><tr><th scope="row">署名サイズ</th><td>2,420～4,627 バイト</td><td>7,856～49,856 バイト</td></tr><tr><th scope="row">検証とトレードオフ</th><td>概して高速で署名も小さい</td><td>署名が大きく、性能はパラメーターに依存</td></tr></tbody></table></div>
+<p>ハッシュベースの候補には、ウォレットが状態を管理するモードで 548 バイト、状態を使わない代替モードで 5,777 バイトを目指す SHRINCS 案もあります。状態管理はバックアップと復旧に新たな条件を課します。ML-DSA や Falcon などの格子方式、従来署名と耐量子署名の両方を要求するハイブリッド方式も候補です。ビットコインでの採用方式に合意はありません。</p></details>
+<details><summary>今後も残る最大の不確実性は何ですか？</summary><ul><li>時期：実用化まで 5 年なのか 50 年なのか、信頼できる期限はありません。</li><li>公開性：最初の実用機が直ちに公表される保証はありません。これは可能性であって、秘密の装置が存在する証拠ではありません。</li><li>新方式の耐久性：標準化後も古典・量子の両面から暗号解析が進み、前提や実装に弱点が見つかる可能性があります。</li><li>合意の速度：SegWit や Taproot の導入実績はあっても、次のソフトフォークと資金移行が必要な時期に間に合う保証はありません。</li></ul>
+<p>だからこそ、脅威が目前に迫る前に、公開の場で方式を比較し、移行手順と復旧方法を検証する価値があります。</p></details>
+<details><summary>BNB Smart Chain の 0x アドレスを調べるには？</summary><p>アドレスの先頭に bnb: を付けてください。省略すると Ethereum を検索します。同じアドレスでも、取引履歴はネットワークごとに異なります。</p></details>
+<details><summary>Ledger、Trezor、MetaMask、Phantom のウォレットは量子攻撃に耐えられますか？</summary><p>公開鍵が見えるかどうかは、ブランドではなくアドレスの種類と署名履歴で決まります。Ledger や Trezor はマルウェアから秘密鍵を守るのに役立ちますが、すでに公開された鍵を隠すことはできません。Bitcoin では P2WPKH アドレスから一度でも支払うと、同じ鍵で守る残高の公開鍵も判明します。Taproot の出力鍵は支払い前から見えます。EVM チェーンで MetaMask を使って署名した送信トランザクションからも公開鍵が分かります。Solana では、Phantom の通常の曲線上のアドレスは作成時から公開鍵そのものです。</p></details>
+<details><summary>Ethereum のアドレスや EIP-7702 アカウントは量子コンピューターに対して脆弱ですか？</summary><p>外部所有アカウント（EOA）のアドレスは keccak256(pubkey)[12:]、つまり公開鍵のハッシュの末尾20バイトです。入金だけでは公開鍵は分かりません。一方、署名済みの送信トランザクションからは公開鍵を復元でき、同じ鍵を使った別の EVM チェーンでの送信でも同様です。personal_sign や EIP-712 の署名と対象メッセージが公開された場合も復元できます。コントラクト自体に秘密鍵はありませんが、管理者の公開鍵が露出している可能性はあります。EIP-7702 で実行を委任しても EOA の secp256k1 鍵は残り、公開された委任の承認署名自体から公開鍵が分かります。</p></details>
+<details><summary>Solana には量子耐性がありますか？ 通常のアカウントと PDA はどう違いますか？</summary><p>いいえ。ハッシュを使うアドレスとは異なり、Solana の通常のアドレスは Ed25519 公開鍵を直接符号化したものです。入出金がなくても、アドレスを知れば公開鍵が分かります。プログラム派生アドレス（PDA）は曲線上になく、復元の対象となる秘密鍵がありません。ただし、プログラムの規則上誰が資金を動かせるか、誰にプログラムの更新権限があるかは別に確認する必要があります。</p></details>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>「露出なし」という結果は、公開鍵がオンチェーンに現れていないという意味にすぎない。安全を保証するものではない。量子コンピュータの実現時期は予測できない。ここに書かれた内容は投資助言でも法的助言でもない。</p>
+  <p class="fine">
+    <a href="https://github.com/btcquantumradar/btcquantumradar.github.io" target="_blank" rel="noopener">MITライセンス · オープンソース</a>
+    — 露出モデルは、ChainQueryの量子露出レポートと、BIP-361における公開鍵の列挙に基づいている。
+  </p>
+<nav class="topic-links foot-lang" aria-labelledby="topic-links-title"><strong id="topic-links-title">アドレスの種類と公開鍵の見え方</strong>
+<a href="/ja/ethereum-quantum-risk/" aria-current="page">イーサリアムのアカウントを調べる</a>
+<a href="/ja/solana-quantum-risk/">Solana のウォレットやトークン口座を調べる</a>
+<a href="/ja/taproot-quantum-risk/">ビットコインの Taproot アドレスを調べる</a>
+  </nav>
+  <nav class="foot-lang" aria-label="言語">
+    <a href="/ethereum-quantum-risk/" hreflang="en" lang="en">English</a>
+    <a href="/zh/ethereum-quantum-risk/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+    <a href="/zh-hant/ethereum-quantum-risk/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+    <strong aria-current="page">日本語</strong>
+    <a href="/ko/ethereum-quantum-risk/" hreflang="ko" lang="ko">한국어</a>
+    <a href="/ru/ethereum-quantum-risk/" hreflang="ru" lang="ru">Русский</a>
+    <a href="/es/ethereum-quantum-risk/" hreflang="es" lang="es">Español</a>
+  </nav>
+</footer>
+
+<script type="module" src="../../assets/js/app.js"></script>
+<script type="module" src="../../assets/js/plea.js"></script>
+</body>
+</html>

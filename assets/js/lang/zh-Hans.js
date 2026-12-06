@@ -65,21 +65,21 @@ export const DICT = {
       "action": "改用新生成的密钥，迁移到 P2WSH 多签。"
     },
     "p2pkh": {
-      "name": "P2PKH",
+      "name": "P2PKH (1...)",
       "full": "支付到公钥哈希",
       "headline": "有哈希保护——但只到第一次花费之前",
       "why": "地址是公钥的 HASH160。未花费时，公钥保持隐藏。这个地址一旦花费过一次，公钥就永久留在 scriptSig 里，此后发往它的每一笔币都失去了这层保护。",
       "action": "不要再在这里收款。把余额扫到一个从未用过的地址。"
     },
     "p2wpkh": {
-      "name": "P2WPKH",
+      "name": "P2WPKH (bc1q...)",
       "full": "支付到见证公钥哈希",
       "headline": "同样的哈希保护，公钥经 witness 泄露",
       "why": "保护机制与 P2PKH 相同，区别只在于花费时公钥出现在 witness 字段而不是 scriptSig。这个地址只要被复用过的，就应当把公钥视为已公开。",
       "action": "停止复用。新的收款应发往全新的 P2WPKH 地址——单签场景下的正确选择。"
     },
     "p2sh": {
-      "name": "P2SH",
+      "name": "P2SH (3...)",
       "full": "支付到脚本哈希",
       "headline": "花费时会暴露 redeem script",
       "why": "一次花费会揭示整个 redeem script，包括其中的任何公钥。多签与单钥 CHECKSIG 脚本都会泄露；纯时间锁或纯哈希锁脚本则未必，但这类脚本今天已很罕见。",
@@ -93,7 +93,7 @@ export const DICT = {
       "action": "迁移到重新构建的 P2WSH 脚本，并轮换其中每一把密钥。"
     },
     "p2tr": {
-      "name": "P2TR",
+      "name": "P2TR (bc1p...)",
       "full": "支付到 Taproot",
       "headline": "地址本身就是公钥",
       "why": "BIP-341 直接把经过 tweak 的 32 字节 x-only 公钥用作地址。没有哈希层，因此仅凭地址就能重建公钥——既不需要花费，也不需要任何交易。",

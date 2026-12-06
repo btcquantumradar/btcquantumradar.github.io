@@ -36,7 +36,7 @@
       {
         "q": "Which outputs are exposed, and are early miners’ coins the largest group?",
         "exposureChart": "Exposed BTC by output type · 2026-10-11",
-        "a": "No. On 11 October 2026 the largest single category was reused native SegWit (P2WPKH), not early mining rewards. SegWit itself is not the reason: it is using the same key to receive more funds after a spend has revealed it.\n\n- Exposed from receipt: about 1.93 million BTC. P2PK accounted for 1,714,876 BTC (39,458 addresses in the report); Taproot (P2TR) for 217,771 BTC (5,080,376 addresses). A Taproot output publishes its tweaked output key. Bare multisig also publishes keys but is not a separate series in this breakdown.\n- Many early P2PK rewards have not moved since 2009–10. The reported Patoshi-pattern attribution of roughly 60% is an inference about an early miner, not proof that a particular person owns the keys.\n- Exposed through reuse: 5,172,596 BTC. Of this, 2,081,021 BTC was P2WPKH; 1,193,585 BTC was P2SH, including nested SegWit; 1,187,424 BTC was P2PKH; and 710,566 BTC was P2WSH, which can include multisig cold storage."
+        "a": "No. On 11 October 2026 the largest single category was reused native SegWit (P2WPKH), not early mining rewards. SegWit itself is not the reason: it is using the same key to receive more funds after a spend has revealed it.\n\n- Exposed from receipt: about 1.93 million BTC. P2PK accounted for 1,714,876 BTC (39,458 addresses in the report); Taproot (P2TR) for 217,771 BTC (5,080,376 addresses). A Taproot output publishes its tweaked output key. Bare multisig also publishes keys but is not a separate series in this breakdown.\n- Many early P2PK rewards have not moved since 2009–10. The reported Patoshi-pattern attribution (often attributed to Satoshi Nakamoto) of roughly 60% is an inference about an early miner, not proof that a particular person owns the keys.\n- Exposed through reuse: 5,172,596 BTC. Of this, 2,081,021 BTC was P2WPKH; 1,193,585 BTC was P2SH, including nested SegWit; 1,187,424 BTC was P2PKH; and 710,566 BTC was P2WSH, which can include multisig cold storage."
       },
       {
         "q": "Why take the estimate of more than one-third of supply seriously?",
@@ -61,6 +61,18 @@
       {
         "q": "How do I check a 0x address on BNB Smart Chain?",
         "a": "Enter bnb: followed by the address. Without a prefix, the checker looks up a 0x address on Ethereum. The same address can have different activity on each network."
+      },
+      {
+        "q": "Is my Ledger, Trezor, MetaMask, or Phantom wallet quantum safe?",
+        "a": "What matters is the address type and what you have signed, not the wallet brand. A Ledger or Trezor helps protect private keys from malware; it cannot hide a public key that is already visible. On Bitcoin, spending from a P2WPKH address reveals the key for any funds still using it. Taproot exposes its output key even before a spend. On an EVM chain, a signed outgoing MetaMask transaction reveals the public key. A standard on-curve Phantom address on Solana is the public key from creation."
+      },
+      {
+        "q": "Are Ethereum addresses and EIP-7702 accounts vulnerable to quantum computers?",
+        "a": "An externally owned account (EOA) address is keccak256(pubkey)[12:], the last 20 bytes of the public key’s hash. Receiving funds alone does not reveal the key. A signed outgoing transaction does, even on another EVM chain using the same key. A published personal_sign or EIP-712 signature with its signed message also lets anyone recover the public key. A contract account has no private key of its own, but its administrators may have exposed keys. EIP-7702 delegation does not remove the EOA’s secp256k1 key; the published authorization signature itself reveals its public key."
+      },
+      {
+        "q": "Is Solana quantum resistant? What is the difference between a normal account and a PDA?",
+        "a": "No. Unlike a hash-based address, a standard Solana address directly encodes the raw Ed25519 public key. It need not spend or even receive funds for someone who sees the address to know the key. A program-derived address (PDA) is off the curve and has no private key to recover. That does not guarantee its funds are safe: check who can move them under the program’s rules and who can upgrade the program."
       }
     ]
   },
@@ -150,6 +162,9 @@
     "weekly": "week-over-week",
     "of_exposure": "of the exposed total",
     "source": "Source: ChainQuery quantum-exposure dataset. Figures are an estimate, not a real-time ledger count.",
+    "copy_citation": "Copy citation",
+    "copied": "Copied",
+    "citation": "Bitcoin quantum exposure: {btc} BTC ({share} of circulating supply) as of {date}. Source: BTC Quantum Radar ({site}), based on ChainQuery dataset.",
     "stale": "data may be stale",
     "other_kind": "Other exposure",
     "btc_count": "BTC at risk",
@@ -180,21 +195,21 @@
       "action": "Migrate to P2WSH multisig using freshly generated keys."
     },
     "p2pkh": {
-      "name": "P2PKH",
+      "name": "P2PKH (1...)",
       "full": "Pay-to-Public-Key-Hash",
       "headline": "Hash-protected — but only until the first spend",
       "why": "The address is HASH160 of the key. While unspent, the key stays hidden. The moment this address spends once, the key is permanently in the scriptSig, and every coin sent to it afterwards loses that protection.",
       "action": "Stop receiving here. Sweep the balance to an address that has never been used."
     },
     "p2wpkh": {
-      "name": "P2WPKH",
+      "name": "P2WPKH (bc1q...)",
       "full": "Pay-to-Witness-Public-Key-Hash",
       "headline": "Same hash protection, key leaks via the witness",
       "why": "Identical protection to P2PKH, except the key appears in the witness field instead of the scriptSig when spent. If the address has ever been reused, treat the key as public.",
       "action": "Stop reusing it. New payments should go to a fresh P2WPKH address — the right choice for single-sig."
     },
     "p2sh": {
-      "name": "P2SH",
+      "name": "P2SH (3...)",
       "full": "Pay-to-Script-Hash",
       "headline": "Spending reveals the redeem script",
       "why": "A spend reveals the whole redeem script, including any public keys inside it. Multisig and single-key CHECKSIG scripts leak; pure timelock or pure hashlock scripts may not, but those are rare today.",
@@ -208,7 +223,7 @@
       "action": "Migrate to a freshly built P2WSH script and rotate every constituent key."
     },
     "p2tr": {
-      "name": "P2TR",
+      "name": "P2TR (bc1p...)",
       "full": "Pay-to-Taproot",
       "headline": "The address is the public key",
       "why": "BIP-341 uses the tweaked 32-byte x-only public key itself as the address. There is no hash layer, so the key can be reconstructed from the address alone — no spend and no transaction required.",
@@ -352,7 +367,7 @@
     "todo_title": "What you can do",
     "todo": [
       "Keep wallet software up to date.",
-      "Use P2WPKH for single-sig and P2WSH for multisig. Avoid holding long-term funds in Taproot.",
+      "Use P2WPKH (bc1q...) for single-sig and P2WSH for multisig. Avoid holding long-term funds in Taproot (bc1p...).",
       "Never reuse an address or a script hash — it is the only protection that actually works today.",
       "Do not sign messages with a private key that guards long-term holdings."
     ]

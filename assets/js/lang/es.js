@@ -65,21 +65,21 @@ export const DICT = {
       "action": "Migra a multisig P2WSH con claves recién generadas."
     },
     "p2pkh": {
-      "name": "P2PKH",
+      "name": "P2PKH (1...)",
       "full": "Pay-to-Public-Key-Hash",
       "headline": "Protegida por hash, pero solo hasta el primer gasto",
       "why": "La dirección es el HASH160 de la clave. Mientras no se gaste, la clave permanece oculta. En el momento en que esta dirección gasta una vez, la clave queda permanentemente en el scriptSig, y todas las monedas que se le envíen después pierden esa protección.",
       "action": "Deja de recibir fondos aquí. Barre el saldo a una dirección que nunca se haya usado."
     },
     "p2wpkh": {
-      "name": "P2WPKH",
+      "name": "P2WPKH (bc1q...)",
       "full": "Pay-to-Witness-Public-Key-Hash",
       "headline": "La misma protección por hash; la clave se filtra por el witness",
       "why": "Protección idéntica a la de P2PKH, salvo que la clave aparece en el campo witness en lugar del scriptSig al gastar. Si la dirección se ha reutilizado alguna vez, trata la clave como pública.",
       "action": "Deja de reutilizarla. Los nuevos pagos deberían ir a una dirección P2WPKH nueva: la opción correcta para una sola firma."
     },
     "p2sh": {
-      "name": "P2SH",
+      "name": "P2SH (3...)",
       "full": "Pay-to-Script-Hash",
       "headline": "Gastar revela el redeem script",
       "why": "Un gasto revela todo el redeem script, incluidas las claves públicas que contenga. Los scripts multisig y los CHECKSIG de una sola clave se filtran; los de solo timelock o solo hashlock puede que no, pero hoy son poco frecuentes.",
@@ -93,7 +93,7 @@ export const DICT = {
       "action": "Migra a un script P2WSH construido desde cero y rota todas las claves que lo componen."
     },
     "p2tr": {
-      "name": "P2TR",
+      "name": "P2TR (bc1p...)",
       "full": "Pay-to-Taproot",
       "headline": "La dirección es la clave pública",
       "why": "BIP-341 usa como dirección la propia clave pública x-only de 32 bytes, ya ajustada. No hay capa de hash, así que la clave se puede reconstruir solo con la dirección: no hace falta ningún gasto ni ninguna transacción.",

@@ -65,21 +65,21 @@ export const DICT = {
       "action": "改用全新產生的金鑰，遷移到 P2WSH 多簽。"
     },
     "p2pkh": {
-      "name": "P2PKH",
+      "name": "P2PKH (1...)",
       "full": "Pay-to-Public-Key-Hash（付給公鑰雜湊）",
       "headline": "有雜湊保護——但只到第一次花費為止",
       "why": "地址是公鑰的 HASH160。在尚未花費之前，公鑰保持隱藏。這個地址一旦花費過一次，公鑰就會永久留在 scriptSig 裡，之後再送進來的每一筆幣都失去這層保護。",
       "action": "停止在此地址收款。把餘額掃到從未使用過的地址。"
     },
     "p2wpkh": {
-      "name": "P2WPKH",
+      "name": "P2WPKH (bc1q...)",
       "full": "Pay-to-Witness-Public-Key-Hash（付給 witness 公鑰雜湊）",
       "headline": "同樣的雜湊保護，公鑰改從 witness 洩漏",
       "why": "保護方式與 P2PKH 完全相同，差別只在花費時公鑰出現在 witness 欄位，而不是 scriptSig。只要這個地址曾被重複使用，就該把公鑰視為已經公開。",
       "action": "停止重複使用。新的付款應導向全新的 P2WPKH 地址——這是單簽的正確選擇。"
     },
     "p2sh": {
-      "name": "P2SH",
+      "name": "P2SH (3...)",
       "full": "Pay-to-Script-Hash（付給腳本雜湊）",
       "headline": "花費時會揭露 redeem script",
       "why": "一次花費會揭露整份 redeem script，包括其中所有的公鑰。多簽與單鑰 CHECKSIG 的腳本都會洩漏；純時間鎖或純雜湊鎖的腳本未必會，但這類用法今日已很罕見。",
@@ -93,7 +93,7 @@ export const DICT = {
       "action": "遷移到重新建構的 P2WSH 腳本，並輪替所有組成金鑰。"
     },
     "p2tr": {
-      "name": "P2TR",
+      "name": "P2TR (bc1p...)",
       "full": "Pay-to-Taproot（付給 Taproot）",
       "headline": "地址本身就是公鑰",
       "why": "BIP-341 直接把經過 tweak 的 32 位元組 x-only 公鑰當作地址。中間沒有雜湊層，因此光憑地址就能重建公鑰——不需要花費，也不需要任何交易。",

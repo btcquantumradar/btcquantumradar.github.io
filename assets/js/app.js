@@ -15,6 +15,7 @@ import { renderNote } from './core/notes.js';
 import { checkBtc } from './chains/btc.js';
 import { checkEth } from './chains/eth.js';
 import { checkSol } from './chains/sol.js';
+import { initCitation } from './citation.js';
 import { initThemeToggle, initLangSwitch } from './chrome.js';
 
 const CHECKERS = { btc: checkBtc, eth: checkEth, bnb: checkBnb, sol: checkSol };
@@ -437,8 +438,9 @@ function initChrome() {
   initThemeToggle();
   initLangSwitch();
 
+  initCitation(document.querySelector('.dash'));
   document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.copy-btn');
+    const btn = e.target.closest('[data-copy]');
     if (btn) copy(btn.dataset.copy, btn);
   });
 
