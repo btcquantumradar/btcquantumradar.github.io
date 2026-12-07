@@ -403,8 +403,7 @@
   "footer": {
     "lang": "Language",
     "disclaimer": "A result of 'not exposed' means only that the public key has not appeared on-chain. It is not a security guarantee. Quantum timelines are unpredictable; nothing here is investment or legal advice.",
-    "license": "MIT licensed · open source",
-    "credit": "Exposure model informed by ChainQuery's quantum-exposure report and the public-key enumeration in BIP-361."
+    "license": "MIT licensed · open source"
   },
   "notfound": {
     "title": "This page doesn't exist",

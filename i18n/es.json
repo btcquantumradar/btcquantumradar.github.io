@@ -403,8 +403,7 @@
   "footer": {
     "lang": "Idioma",
     "disclaimer": "Un resultado de «no expuesta» significa únicamente que la clave pública no ha aparecido en la cadena. No es una garantía de seguridad. Los plazos de la computación cuántica son impredecibles; nada de esto es asesoramiento financiero ni jurídico.",
-    "license": "Licencia MIT · código abierto",
-    "credit": "El modelo de exposición se basa en el informe de exposición cuántica de ChainQuery y en la enumeración de claves públicas del BIP-361."
+    "license": "Licencia MIT · código abierto"
   },
   "notfound": {
     "title": "Esta página no existe",
