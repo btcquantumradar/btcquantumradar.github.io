@@ -43,7 +43,7 @@ answers one question — where is the public key right now.
 
 ## Quantum threat index
 
-- Current network level: L3 of 10 (Watch), assessed 2026-12-08; dataset updated 2026-12-08.
+- Current network level: L3 of 10 (Watch), assessed 2026-12-09; dataset updated 2026-12-09.
 - Composite score: 28.7/100, not a probability. Each score is the share of the gap already closed, measured on a logarithmic scale. The level is the geometric mean of the five scores, because a cryptographically relevant quantum computer needs all five at once. Scores change only on published evidence.
 - Dimensions: Hardware scale, Logical qubits, Error correction, Falling threshold, Demonstrated breaks.
 - Data file: `content/threat.json`; the pages are rebuilt when it changes.
