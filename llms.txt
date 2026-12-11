@@ -37,13 +37,13 @@ answers one question — where is the public key right now.
 
 ## Current figures
 
-- Snapshot date: 2026-12-09
-- Bitcoin already exposed: 6,839,891 BTC (34.0% of the 20,123,148 BTC supply) sits in outputs whose public keys are already visible on-chain.
+- Snapshot date: 2026-12-10
+- Bitcoin already exposed: 6,637,537 BTC (33.0% of the 20,123,579 BTC supply) sits in outputs whose public keys are already visible on-chain.
 - Source of the figure: Bitcoin Years, from Bitview data (https://bitcoinyears.com/), https://bitcoinyears.com/data/quantum/daily.json — recomputed by a scheduled build, so the number on the site is the number in this file.
 
 ## Quantum threat index
 
-- Current network level: L3 of 10 (Watch), assessed 2026-12-11; dataset updated 2026-12-11.
+- Current network level: L3 of 10 (Watch), assessed 2026-12-12; dataset updated 2026-12-12.
 - Composite score: 28.7/100, not a probability. Each score is the share of the gap already closed, measured on a logarithmic scale. The level is the geometric mean of the five scores, because a cryptographically relevant quantum computer needs all five at once. Scores change only on published evidence.
 - Dimensions: Hardware scale, Logical qubits, Error correction, Falling threshold, Demonstrated breaks.
 - Data file: `content/threat.json`; the pages are rebuilt when it changes.
