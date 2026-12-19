@@ -37,8 +37,8 @@ answers one question — where is the public key right now.
 
 ## Current figures
 
-- Snapshot date: 2026-12-16
-- Bitcoin already exposed: 6,105,272 BTC (30.3% of the 20,126,273 BTC supply) sits in outputs whose public keys are already visible on-chain.
+- Snapshot date: 2026-12-17
+- Bitcoin already exposed: 5,727,427 BTC (28.5% of the 20,126,670 BTC supply) sits in outputs whose public keys are already visible on-chain.
 - Source of the figure: Bitcoin Years, from Bitview data (https://bitcoinyears.com/), https://bitcoinyears.com/data/quantum/daily.json — recomputed by a scheduled build, so the number on the site is the number in this file.
 
 ## Quantum threat index
